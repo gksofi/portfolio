@@ -1,0 +1,791 @@
+/* ============================================================
+   Sofía García Katz — portfolio
+   1) TEXTOS (es / en)   2) PROYECTOS   3) CV
+   Para cambiar contenido, editá solo estas tres partes.
+   ============================================================ */
+
+const I18N = {
+  es: {
+    'nav.reel': 'reel', 'nav.work': 'trabajos', 'nav.about': 'sobre mí', 'nav.contact': 'contacto', 'nav.menu': 'menú',
+    'hero.kicker': 'diseñadora multimedial', 'hero.year': 'portfolio ✶ 2026',
+    'hero.disc': 'motion graphics ✶ posters ✶ fotografía', 'hero.scroll': 'scrolleá ↓', 'hero.touch': 'pasá el mouse por el metal ✶',
+    'sticker.burst': 'motion!', 'sticker.pill': 'posters', 'sticker.star': 'foto', 'sticker.hi': '¡hola!',
+    'tape.a': ['exceso', '*abundancia', 'motion', '*posters', 'fotografía', '*tipografía'],
+    'tape.b': ['sofía garcía katz', '*portfolio', 'diseño multimedial', '*2026'],
+    'reel.title': 'reel', 'reel.ring': 'play reel ✶ play reel ✶ play reel ✶ play reel ✶',
+    'reel.meta': 'reel 2026 ✶ motion / tipografía / edición',
+    'reel.hint': 'scrolleá para abrir ↓', 'reel.sound': '▶ ver reel',
+    'reel.note': 'Acá va tu reel → reemplazá este bloque por tu video (mp4, Vimeo o YouTube).',
+    'work.title': 'trabajos', 'work.sub': 'selección de proyectos — hacé click en cada uno',
+    'work.all': 'todo', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
+    'work.ph': 'placeholder',
+    'about.title': 'sobre mí', 'about.photo': 'tu foto acá', 'about.hi': '¡hola!',
+    'about.lead': 'Soy Sofía, diseñadora multimedial. Trabajo entre el <em>movimiento</em>, el papel y la cámara.',
+    'about.p1': '[Texto de ejemplo: contá de dónde sos, cómo llegaste al diseño y qué te mueve. Dos o tres líneas alcanzan.]',
+    'about.p2': '[Texto de ejemplo: qué tipo de proyectos te interesan y con quién te gustaría trabajar.]',
+    'cv.exp': 'experiencia', 'cv.edu': 'educación', 'cv.tools': 'herramientas', 'cv.download': 'descargar cv ↓',
+    'contact.big': 'hablemos',
+    'contact.sub': '¿Un proyecto, una colaboración o solo decir hola? Escribime.',
+    'footer.made': 'hecho con exceso ✶', 'footer.top': 'volver arriba ↑',
+    'modal.role': 'rol', 'modal.tools': 'herramientas', 'modal.year': 'año',
+    'modal.prev': '← anterior', 'modal.next': 'siguiente →', 'modal.close': 'cerrar ✕',
+    'modal.ph': ['imagen / video 01', 'imagen 02', 'imagen / video 03'],
+    'cursor.view': 'ver proyecto', 'cursor.play': '▶ play', 'cursor.close': 'cerrar', 'cursor.hi': '¡escribime!',
+  },
+  en: {
+    'nav.reel': 'reel', 'nav.work': 'work', 'nav.about': 'about', 'nav.contact': 'contact', 'nav.menu': 'menu',
+    'hero.kicker': 'multimedia designer', 'hero.year': 'portfolio ✶ 2026',
+    'hero.disc': 'motion graphics ✶ posters ✶ photography', 'hero.scroll': 'scroll ↓', 'hero.touch': 'run your mouse over the metal ✶',
+    'sticker.burst': 'motion!', 'sticker.pill': 'posters', 'sticker.star': 'photo', 'sticker.hi': 'say hi!',
+    'tape.a': ['excess', '*abundance', 'motion', '*posters', 'photography', '*type'],
+    'tape.b': ['sofía garcía katz', '*portfolio', 'multimedia design', '*2026'],
+    'reel.title': 'reel', 'reel.ring': 'play reel ✶ play reel ✶ play reel ✶ play reel ✶',
+    'reel.meta': 'reel 2026 ✶ motion / type / editing',
+    'reel.hint': 'scroll to open ↓', 'reel.sound': '▶ play reel',
+    'reel.note': 'Your reel goes here → replace this block with your video (mp4, Vimeo or YouTube).',
+    'work.title': 'work', 'work.sub': 'selected projects — click to open each one',
+    'work.all': 'all', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
+    'work.ph': 'placeholder',
+    'about.title': 'about me', 'about.photo': 'your photo here', 'about.hi': 'hi!',
+    'about.lead': 'I’m Sofía, a multimedia designer. I work between <em>motion</em>, paper and the camera.',
+    'about.p1': '[Sample text: where you’re from, how you got into design and what drives you. Two or three lines are enough.]',
+    'about.p2': '[Sample text: the kind of projects you’re into and who you’d love to work with.]',
+    'cv.exp': 'experience', 'cv.edu': 'education', 'cv.tools': 'tools', 'cv.download': 'download cv ↓',
+    'contact.big': 'let’s talk',
+    'contact.sub': 'A project, a collab or just saying hi? Write me.',
+    'footer.made': 'made with excess ✶', 'footer.top': 'back to top ↑',
+    'modal.role': 'role', 'modal.tools': 'tools', 'modal.year': 'year',
+    'modal.prev': '← previous', 'modal.next': 'next →', 'modal.close': 'close ✕',
+    'modal.ph': ['image / video 01', 'image 02', 'image / video 03'],
+    'cursor.view': 'view project', 'cursor.play': '▶ play', 'cursor.close': 'close', 'cursor.hi': 'write me!',
+  },
+};
+
+/* cat: 'motion' | 'posters' | 'foto'
+   art: cómo se ve el placeholder (fondo, color, palabra y tipografía).
+   Cuando tengas imágenes, se puede cambiar por una foto real. */
+const PROJECTS = [
+  {
+    cat: 'motion', year: '2026',
+    title: { es: 'Glitch Season', en: 'Glitch Season' },
+    desc: { es: 'Texto de ejemplo. Secuencia de títulos animada con tipografía rota, ruido digital y loops cortos pensados para redes.', en: 'Sample text. Animated title sequence with broken type, digital noise and short loops made for social.' },
+    role: { es: 'Dirección de arte, animación', en: 'Art direction, animation' }, tools: 'After Effects · Premiere',
+    art: { bg: 'repeating-linear-gradient(0deg,#0b0b0c 0 7px,#1d1d22 7px 9px)', fg: '#c6ff2e', font: "'Rubik Glitch'", word: 'glitch' },
+  },
+  {
+    cat: 'posters', year: '2026',
+    title: { es: 'Exceso / Abundancia', en: 'Excess / Abundance' },
+    desc: { es: 'Texto de ejemplo. Serie de posters tipográficos que juegan con la saturación de mensajes, colores y capas.', en: 'Sample text. Typographic poster series playing with saturation of messages, colors and layers.' },
+    role: { es: 'Diseño gráfico', en: 'Graphic design' }, tools: 'Illustrator · Photoshop',
+    art: { bg: 'linear-gradient(160deg,#ffe500 0 46%,#ff3fa4 46% 100%)', fg: '#0b0b0c', font: "'Anybody'", fv: "'wdth' 50,'wght' 900", word: 'EXCESO' },
+  },
+  {
+    cat: 'foto', year: '2025',
+    title: { es: 'Cuerpos Cromo', en: 'Chrome Bodies' },
+    desc: { es: 'Texto de ejemplo. Serie fotográfica con superficies espejadas, luz dura y retoque metálico.', en: 'Sample text. Photo series with mirrored surfaces, hard light and metallic retouching.' },
+    role: { es: 'Fotografía, retoque', en: 'Photography, retouching' }, tools: 'Lightroom · Photoshop',
+    art: { bg: 'conic-gradient(from 200deg at 40% 60%,#fff,#8a9099,#f5f6f8,#50555c,#e8eaed,#fff)', fg: '#0b0b0c', font: "'Instrument Serif'", style: 'italic', word: 'cromo' },
+  },
+  {
+    cat: 'motion', year: '2025',
+    title: { es: 'Loop Ácido', en: 'Acid Loop' },
+    desc: { es: 'Texto de ejemplo. Paquete de loops animados para una marca, con formas blandas y paleta ácida.', en: 'Sample text. Set of animated loops for a brand, with soft shapes and an acid palette.' },
+    role: { es: 'Motion design', en: 'Motion design' }, tools: 'After Effects · Cinema 4D',
+    art: { bg: 'radial-gradient(circle at 28% 32%,#ff3fa4 0 22%,transparent 23%),radial-gradient(circle at 72% 70%,#c6ff2e 0 26%,transparent 27%),#2340ff', fg: '#ffe500', font: "'Bagel Fat One'", word: 'loop' },
+  },
+  {
+    cat: 'posters', year: '2025',
+    title: { es: 'Tones', en: 'Tones' },
+    desc: { es: 'Texto de ejemplo. Poster experimental basado en la repetición de una palabra y sus variaciones de peso.', en: 'Sample text. Experimental poster built on the repetition of a single word and its weight variations.' },
+    role: { es: 'Diseño tipográfico', en: 'Type design' }, tools: 'Illustrator',
+    art: { bg: '#efece4', fg: '#3a2418', font: "'Anybody'", fv: "'wdth' 150,'wght' 900", word: 'tones' },
+  },
+  {
+    cat: 'foto', year: '2025',
+    title: { es: 'Noche Lima', en: 'Lime Night' },
+    desc: { es: 'Texto de ejemplo. Fotografía nocturna con flash y gelatinas de color en la ciudad.', en: 'Sample text. Night photography with flash and color gels around the city.' },
+    role: { es: 'Fotografía', en: 'Photography' }, tools: 'Lightroom',
+    art: { bg: 'radial-gradient(circle at 50% 120%,#c6ff2e,#0b0b0c 62%)', fg: '#c6ff2e', font: "'Monoton'", word: 'noche' },
+  },
+  {
+    cat: 'posters', year: '2024',
+    title: { es: 'Forever Young', en: 'Forever Young' },
+    desc: { es: 'Texto de ejemplo. Afiche para un ciclo de música, mezclando caligrafía con fotografía intervenida.', en: 'Sample text. Poster for a music series, mixing calligraphy with altered photography.' },
+    role: { es: 'Diseño gráfico, lettering', en: 'Graphic design, lettering' }, tools: 'Photoshop · Procreate',
+    art: { bg: 'linear-gradient(180deg,#5b6b2c,#2e3a14)', fg: '#ffb6dd', font: "'Pinyon Script'", word: 'Forever' },
+  },
+  {
+    cat: 'motion', year: '2024',
+    title: { es: 'Ruido Blanco', en: 'White Noise' },
+    desc: { es: 'Texto de ejemplo. Lyric video con tipografía cinética sincronizada al ritmo de la canción.', en: 'Sample text. Lyric video with kinetic type synced to the beat of the song.' },
+    role: { es: 'Animación tipográfica', en: 'Kinetic typography' }, tools: 'After Effects',
+    art: { bg: 'linear-gradient(135deg,#d9dce1,#6d727a 40%,#f5f6f8 55%,#8a9099)', fg: '#0b0b0c', font: "'Major Mono Display'", word: 'ruido' },
+  },
+  {
+    cat: 'foto', year: '2024',
+    title: { es: 'Sonrisa', en: 'Smile' },
+    desc: { es: 'Texto de ejemplo. Retratos en estudio con props, color plano y mucho humor.', en: 'Sample text. Studio portraits with props, flat color and plenty of humor.' },
+    role: { es: 'Fotografía, producción', en: 'Photography, production' }, tools: 'Lightroom · Photoshop',
+    art: { bg: '#ff2d2d', fg: '#efece4', font: "'Silkscreen'", word: 'smile' },
+  },
+];
+
+const CV = {
+  exp: [
+    { y: '20XX — hoy', r: { es: 'Diseñadora de motion', en: 'Motion designer' }, p: '[Estudio / empresa]' },
+    { y: '20XX — 20XX', r: { es: 'Diseño de posters y piezas gráficas', en: 'Poster & graphic design' }, p: '[Freelance / cliente]' },
+    { y: '20XX', r: { es: 'Fotografía', en: 'Photography' }, p: '[Cliente / proyecto]' },
+  ],
+  edu: [
+    { y: '20XX — 20XX', r: { es: 'Diseño Multimedial', en: 'Multimedia Design' }, p: '[Universidad]' },
+    { y: '20XX', r: { es: '[Curso / workshop]', en: '[Course / workshop]' }, p: '[Institución]' },
+  ],
+  tools: ['After Effects', 'Premiere', 'Photoshop', 'Illustrator', 'Lightroom', '[otra]'],
+};
+
+/* ============================================================
+   Lo de abajo es el motor del sitio
+   ============================================================ */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  const FONTS = [
+    "'Instrument Serif', serif", "'Pinyon Script', cursive", "'Silkscreen', monospace",
+    "'Rubik Glitch', sans-serif", "'Bagel Fat One', sans-serif", "'Major Mono Display', monospace", "'Monoton', sans-serif",
+  ];
+  const rnd = a => a[Math.random() * a.length | 0];
+
+  let lang = 'es';
+  try { lang = localStorage.getItem('sgk-lang') || 'es'; } catch (e) {}
+  const t = k => (I18N[lang][k] ?? I18N.es[k] ?? k);
+
+  /* ---------- partir texto en letras ---------- */
+  function split(el, text = el.textContent) {
+    el.textContent = '';
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+    const wrap = document.createElement('span'); wrap.setAttribute('aria-hidden', 'true');
+    text.split(' ').forEach((word, wi) => {
+      if (wi) { const sp = document.createElement('span'); sp.className = 'ch sp'; sp.textContent = ' '; wrap.append(sp); }
+      const w = document.createElement('span'); w.className = 'word';
+      for (const c of word) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.append(s); }
+      wrap.append(w);
+    });
+    el.append(sr, wrap);
+    el._chs = null;
+  }
+
+  /* ---------- idioma ---------- */
+  function renderTexts() {
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach(el => {
+      const v = t(el.dataset.i18n);
+      if (Array.isArray(v)) return;
+      if (el.hasAttribute('data-split')) split(el, v);
+      else if (v.includes('<')) el.innerHTML = v;
+      else el.textContent = v;
+    });
+    $$('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+    renderTapes(); renderCards(); renderCV();
+    if (current > -1) fillModal();
+  }
+
+  function renderTapes() {
+    const make = words => words.map(w => w.startsWith('*') ? `<em>${w.slice(1)}</em><span>✶</span>` : `<span>${w}</span><span>✶</span>`).join('');
+    const a = make([...t('tape.a'), ...t('tape.a')]), b = make([...t('tape.b'), ...t('tape.b'), ...t('tape.b')]);
+    $$('.tape-a .tape-track').forEach(el => el.innerHTML = a);
+    $$('.tape-b .tape-track').forEach(el => el.innerHTML = b);
+  }
+
+  const catLabel = c => t(c === 'foto' ? 'work.photo' : 'work.' + c);
+  const artStyle = a => `--bg:${a.bg};--fg:${a.fg}`;
+  const wordStyle = a => `font-family:${a.font};${a.fv ? `font-variation-settings:${a.fv};` : ''}${a.style ? `font-style:${a.style};` : ''}`;
+
+  function renderCards() {
+    $('#grid').innerHTML = PROJECTS.map((p, i) => `
+      <article class="card reveal" data-cat="${p.cat}">
+        <button class="card-btn" data-cursor="view" data-i="${i}">
+          <span class="art liquid" data-liquid="30" style="${artStyle(p.art)}">
+            <span class="art-word" style="${wordStyle(p.art)}">${p.art.word}</span>
+            <span class="art-tag">${String(i + 1).padStart(2, '0')}</span>
+            <span class="art-ph">${t('work.ph')}</span>
+          </span>
+          <span class="card-meta">
+            <span class="card-title">${p.title[lang]}</span>
+            <span class="card-cat label">${catLabel(p.cat)} · ${p.year}</span>
+          </span>
+        </button>
+      </article>`).join('');
+    applyFilter();
+    observeReveals();
+  }
+
+  function renderCV() {
+    const li = x => `<li><span class="y">${x.y}</span><span class="r">${x.r[lang]}</span><span class="p">${x.p}</span></li>`;
+    $('#cvExp').innerHTML = CV.exp.map(li).join('');
+    $('#cvEdu').innerHTML = CV.edu.map(li).join('');
+    $('#cvTools').innerHTML = CV.tools.map(x => `<li>${x}</li>`).join('');
+  }
+
+  $('#lang').addEventListener('click', () => {
+    lang = lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('sgk-lang', lang); } catch (e) {}
+    renderTexts();
+  });
+
+  /* ---------- filtros ---------- */
+  let filter = 'all';
+  const SPANS = [7, 5, 5, 7, 4, 4, 4, 6, 6];
+  function applyFilter() {
+    let k = 0;
+    $$('.card').forEach(c => {
+      const show = filter === 'all' || c.dataset.cat === filter;
+      c.hidden = !show;
+      if (show) {
+        const s = filter === 'all' ? SPANS[k % SPANS.length] : [7, 5, 12][k % 3];
+        c.style.setProperty('--span', s);
+        c.classList.toggle('tall', s === 5 || s === 4);
+        k++;
+      }
+    });
+  }
+  $$('.chip').forEach(ch => ch.addEventListener('click', () => {
+    filter = ch.dataset.filter;
+    $$('.chip').forEach(c => c.classList.toggle('is-active', c === ch));
+    applyFilter();
+  }));
+
+  /* ---------- modal de proyecto ---------- */
+  const modal = $('#modal');
+  let current = -1, lastFocus = null;
+  function fillModal() {
+    const p = PROJECTS[current];
+    $('#mNum').textContent = `${String(current + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+    split($('#mTitle'), p.title[lang]);
+    $('#mCat').textContent = catLabel(p.cat);
+    $('#mYear').textContent = p.year;
+    $('#mYear2').textContent = p.year;
+    const hero = $('#mHero'); hero.setAttribute('style', artStyle(p.art));
+    const w = $('#mWord'); w.textContent = p.art.word; w.setAttribute('style', wordStyle(p.art));
+    $('#mDesc').textContent = p.desc[lang];
+    $('#mRole').textContent = p.role[lang];
+    $('#mTools').textContent = p.tools;
+    $('#mGallery').innerHTML = t('modal.ph').map(x => `<div class="g" style="${artStyle(p.art)}">${x}</div>`).join('');
+  }
+  function openModal(i) {
+    current = i; fillModal();
+    lastFocus = document.activeElement;
+    modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lock');
+    $('.modal-panel').scrollTop = 0;
+    setTimeout(() => $('#mClose').focus({ preventScroll: true }), 50);
+  }
+  function closeModal() {
+    modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lock');
+    current = -1;
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  function step(d) {
+    // navega solo entre los proyectos visibles con el filtro actual
+    const vis = PROJECTS.map((p, i) => i).filter(i => filter === 'all' || PROJECTS[i].cat === filter);
+    const pos = vis.indexOf(current);
+    current = vis[(pos + d + vis.length) % vis.length];
+    fillModal(); $('.modal-panel').scrollTop = 0;
+  }
+  $('#grid').addEventListener('click', e => { const b = e.target.closest('.card-btn'); if (b) openModal(+b.dataset.i); });
+  $('#mClose').addEventListener('click', closeModal);
+  $('#mPrev').addEventListener('click', () => step(-1));
+  $('#mNext').addEventListener('click', () => step(1));
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  addEventListener('keydown', e => {
+    if (current < 0) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+
+  /* ---------- reel: partículas líquidas que se juntan y forman el reel ----------
+     Cada partícula es un "pixel" de la portada del reel. Al principio están desparramadas
+     formando manchas líquidas iridiscentes (oscuro, oliva, dorado, rosa, lila); al scrollear
+     viajan con un remolino hasta su lugar y arman la imagen. Ahí aparece la portada nítida y el play. */
+  const reelSec = $('#reel'), reelStage = $('#reelStage');
+  const ASSEMBLED_AT = .78;   // a qué parte del scroll la imagen queda formada
+  const SHOW_PLAY_AT = .55;   // desde dónde se ve el botón de play
+
+  const reelTick = (() => {
+    if (!reelSec) return () => {};
+    const cvs = $('#reelParticles'), poster = $('#reelPoster');
+    const gl = cvs.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false });
+
+    // rectángulo donde se arma el reel
+    let rect = { x: 0, y: 0, w: 0, h: 0 };
+    function layout() {
+      const W = innerWidth, H = innerHeight;
+      const w = Math.min(W * .86, H * .72 * 16 / 9), h = w * 9 / 16;
+      rect = { x: (W - w) / 2, y: (H - h) / 2 + H * .03, w, h };
+      reelSec.style.setProperty('--sx', rect.x + 'px'); reelSec.style.setProperty('--sy', rect.y + 'px');
+      reelSec.style.setProperty('--sw', rect.w + 'px'); reelSec.style.setProperty('--sh', rect.h + 'px');
+    }
+    layout();
+
+    // ruido para las manchas (value noise + fbm con "domain warp" para que se vean líquidas)
+    let seed = 20; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const perm = new Uint8Array(512); for (let i = 0; i < 256; i++) perm[i] = i;
+    for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+    for (let i = 0; i < 256; i++) perm[i + 256] = perm[i];
+    const hsh = (i, j) => perm[(perm[i & 255] + j) & 255] / 255;
+    function vnoise(x, y) {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      const a = hsh(xi, yi), b = hsh(xi + 1, yi), c = hsh(xi, yi + 1), d = hsh(xi + 1, yi + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    }
+    function fbm(x, y) { let s = 0, a = .5; for (let o = 0; o < 4; o++) { s += a * vnoise(x, y); x = x * 2.03 + 5.1; y = y * 2.03 + 1.7; a *= .5; } return s / .9375; }
+    function field(x, y) {
+      const qx = fbm(x, y), qy = fbm(x + 5.2, y + 1.3);
+      const rx = fbm(x + 3.2 * qx + 1.7, y + 3.2 * qy + 9.2), ry = fbm(x + 3.2 * qx + 8.3, y + 3.2 * qy + 2.8);
+      return [fbm(x + 2.6 * rx, y + 2.6 * ry), rx, ry];
+    }
+    // paleta de la referencia: muy oscuro, oliva, dorado, rosa, lila, celeste
+    // (los oscuros ocupan más rango: el dorado, el rosa y el lila quedan como vetas finas)
+    const PAL = [[0, [12, 14, 11]], [.22, [36, 44, 28]], [.34, [92, 82, 44]], [.42, [214, 172, 70]], [.47, [240, 222, 150]],
+                 [.53, [200, 78, 122]], [.6, [126, 106, 156]], [.66, [156, 176, 200]], [.76, [40, 46, 38]], [1, [12, 14, 11]]];
+    function pal(t) {
+      t = ((t % 1) + 1) % 1;
+      for (let i = 1; i < PAL.length; i++) if (t <= PAL[i][0]) {
+        const [t0, c0] = PAL[i - 1], [t1, c1] = PAL[i], k = (t - t0) / (t1 - t0);
+        return c0.map((c, j) => (c + (c1[j] - c) * k) / 255);
+      }
+      return PAL[0][1].map(c => c / 255);
+    }
+
+    if (!gl) return () => {};
+    const VS = `
+      attribute vec2 aStart; attribute vec2 aUV; attribute vec3 aCol; attribute vec2 aR;
+      uniform vec2 uRes; uniform vec4 uRect; uniform float uP, uT, uDpr, uCell;
+      varying vec2 vUV; varying vec3 vCol; varying float vK;
+      void main(){
+        float k = clamp((uP - aR.x * .42) / .58, 0., 1.);
+        k = k * k * (3. - 2. * k);
+        vec2 tgt = uRect.xy + aUV * uRect.zw;
+        // mientras están sueltas, las manchas se mueven despacio como líquido
+        vec2 drift = vec2(sin(uT * .55 + aR.y * 6.28 + aStart.y * .012), cos(uT * .47 + aR.y * 6.28 + aStart.x * .012)) * 7.;
+        vec2 from = aStart + drift;
+        vec2 dir = tgt - from;
+        vec2 pos = mix(from, tgt, k) + vec2(-dir.y, dir.x) * sin(k * 3.14159) * .22 * (aR.y - .5);   // remolino en el viaje
+        vec2 clip = pos / uRes * 2. - 1.;
+        gl_Position = vec4(clip.x, -clip.y, 0., 1.);
+        gl_PointSize = mix(2.6 + aR.y * 2.8, uCell + .8, k) * uDpr;
+        vUV = aUV; vCol = aCol; vK = k;
+      }`;
+    const FS = `precision mediump float;
+      uniform sampler2D uImg; uniform float uHasImg;
+      varying vec2 vUV; varying vec3 vCol; varying float vK;
+      void main(){
+        // sueltas: granos redondos; ya formando la imagen: cuadraditos que se tocan
+        vec2 c = gl_PointCoord - .5;
+        if (vK < .55 && dot(c, c) > .25) discard;
+        vec3 img = mix(vCol, texture2D(uImg, vUV).rgb, uHasImg);
+        gl_FragColor = vec4(mix(vCol, img, smoothstep(.25, .95, vK)), 1.);
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
+    let prog;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw gl.getProgramInfoLog(prog);
+    } catch (err) { console.warn('reel particles', err); return () => {}; }
+    gl.useProgram(prog);
+    const U = n => gl.getUniformLocation(prog, n);
+    const attrs = { aStart: 2, aUV: 2, aCol: 3, aR: 2 }, bufs = {};
+    for (const n in attrs) { bufs[n] = gl.createBuffer(); const l = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(l); bufs[n].loc = l; }
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE));
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(f => gl.texParameteri(gl.TEXTURE_2D, f, gl.LINEAR));
+    gl.uniform1i(U('uImg'), 0); gl.uniform1f(U('uHasImg'), 0);
+    function loadImg() {
+      try { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, poster); gl.uniform1f(U('uHasImg'), 1); }
+      catch (err) { console.warn('reel poster', err); }
+    }
+    poster.addEventListener('load', () => { if (poster.naturalWidth <= 120) poster.src = 'https://i.ytimg.com/vi/nstePKdipyI/hqdefault.jpg'; else loadImg(); });
+    if (poster.complete && poster.naturalWidth > 120) loadImg();
+
+    let N = 0, cols = 0, built = false, dpr = 1;
+    function build() {
+      layout();
+      const W = innerWidth, H = innerHeight;
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+      gl.viewport(0, 0, cvs.width, cvs.height);
+      cols = W < 700 ? 190 : 290; const rows = Math.round(cols * 9 / 16); N = cols * rows;
+      const start = new Float32Array(N * 2), uv = new Float32Array(N * 2), col = new Float32Array(N * 3), rr = new Float32Array(N * 2);
+      const sc = 2.3 / H, THR = .57;
+      for (let i = 0; i < N; i++) {
+        const c = i % cols, r = (i / cols) | 0;
+        uv[i * 2] = (c + .5) / cols; uv[i * 2 + 1] = (r + .5) / rows;
+        // busca un lugar dentro de una mancha
+        let x, y, f, tries = 0;
+        do { x = rnd() * W; y = rnd() * H; f = field(x * sc, y * sc); } while (f[0] < THR && ++tries < 60);
+        start[i * 2] = x; start[i * 2 + 1] = y;
+        // color en anillos desde el borde de la mancha hacia adentro: oscuro → oliva → dorado → rosa → lila
+        const depth = Math.min(1, Math.max(0, (f[0] - THR) / .2));
+        let rgb = pal(depth * 1.55 + (f[1] - .5) * .5 + .05);
+        const edge = Math.min(1, Math.max(0, (f[0] - THR) / .035));   // filo de la mancha, casi negro
+        const g = .8 + rnd() * .35;                                   // grano
+        rgb = rgb.map(v => Math.min(1, v * (.25 + .75 * edge) * g));
+        col.set(rgb, i * 3);
+        rr[i * 2] = rnd(); rr[i * 2 + 1] = rnd();
+      }
+      const put = (n, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[n]); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.vertexAttribPointer(bufs[n].loc, attrs[n], gl.FLOAT, false, 0, 0); };
+      put('aStart', start); put('aUV', uv); put('aCol', col); put('aR', rr);
+      gl.uniform2f(U('uRes'), W, H); gl.uniform1f(U('uDpr'), dpr);
+      built = true;
+    }
+    // se arma recién cuando la sección se está por ver (no frena la carga de la página)
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !built) build(); }, { rootMargin: '100% 0px' }).observe(reelSec);
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (built) build(); else layout(); }, 200); });
+
+    return function tick(now) {
+      const r = reelSec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = reduce ? 1 : Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+      reelSec.style.setProperty('--p', p.toFixed(4));
+      const open = p >= ASSEMBLED_AT;
+      reelSec.classList.toggle('is-open', open);
+      reelSec.classList.toggle('show-play', p >= SHOW_PLAY_AT);
+      if (open && !reelSec.classList.contains('has-sound')) reelStage.dataset.cursor = 'play';
+      else delete reelStage.dataset.cursor;
+      // si vuelven a subir y la imagen se desarma, el video se quita
+      if (!open && reelSec.classList.contains('has-sound')) { $('#reelFrame')?.remove(); reelSec.classList.remove('has-sound'); }
+      if (!built) return;
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform4f(U('uRect'), rect.x, rect.y, rect.w, rect.h);
+      gl.uniform1f(U('uCell'), rect.w / cols);
+      gl.uniform1f(U('uP'), Math.min(1, p / ASSEMBLED_AT));
+      gl.uniform1f(U('uT'), now / 1000);
+      gl.drawArrays(gl.POINTS, 0, N);
+    };
+  })();
+
+  // click en la imagen formada, en el botón grande o en el de abajo: arranca el video
+  reelStage?.addEventListener('click', () => playReel());
+  $('#reelPlayBig')?.addEventListener('click', () => playReel());
+  $('#reelSound')?.addEventListener('click', () => playReel());
+  function playReel() {
+    if (!reelSec.classList.contains('is-open')) {
+      // si todavía se está armando: termina con un scroll suave y recién ahí arranca
+      if (!reelSec.classList.contains('show-play')) return;
+      const target = reelSec.getBoundingClientRect().top + scrollY + (reelSec.offsetHeight - innerHeight) * (ASSEMBLED_AT + .04);
+      scrollTo({ top: target, behavior: 'smooth' });
+      const t0 = performance.now();
+      const wait = () => {
+        if (reelSec.classList.contains('is-open')) playReel();
+        else if (performance.now() - t0 < 2000) requestAnimationFrame(wait);
+      };
+      requestAnimationFrame(wait);
+      return;
+    }
+    // el video se carga recién acá: nada de autoplay
+    if (!$('#reelFrame')) {
+      const f = document.createElement('iframe');
+      f.id = 'reelFrame'; f.title = 'Reel 2026 — Sofía García Katz';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.src = 'https://www.youtube-nocookie.com/embed/nstePKdipyI?autoplay=1&controls=1&modestbranding=1&playsinline=1&rel=0';
+      reelStage.append(f);
+    }
+    reelSec.classList.add('has-sound');
+  }
+
+  /* ---------- menú mobile ---------- */
+  const mm = $('#mmenu'), mb = $('#menuBtn');
+  const setMenu = open => { mm.hidden = !open; mb.setAttribute('aria-expanded', open); document.body.classList.toggle('lock', open); };
+  mb.addEventListener('click', () => setMenu(mm.hidden));
+  $$('a', mm).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* ---------- estrellas / estallidos ---------- */
+  $$('.burst polygon').forEach(p => {
+    const n = +p.dataset.n || 14, r2 = +p.dataset.r || 75, pts = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = Math.PI * i / n - Math.PI / 2, r = i % 2 ? r2 : 100;
+      pts.push(`${(100 + r * Math.cos(a)).toFixed(1)},${(100 + r * Math.sin(a)).toFixed(1)}`);
+    }
+    p.setAttribute('points', pts.join(' '));
+  });
+
+  /* ---------- letras que cambian de tipografía ---------- */
+  function swapLetter(ch) {
+    if (!ch || ch.classList.contains('sp') || !ch.closest('.swap')) return;
+    ch.style.fontFamily = rnd(FONTS);
+    ch.classList.add('swapped');
+    clearTimeout(ch._t);
+    ch._t = setTimeout(() => { ch.style.fontFamily = ''; ch.classList.remove('swapped'); }, 1200);
+  }
+  document.addEventListener('pointerover', e => { if (e.target.classList?.contains('ch')) swapLetter(e.target); });
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'touch') return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (el?.classList.contains('ch')) swapLetter(el);
+  }, { passive: true });
+
+  // palabras enteras (links): ciclan tipografías al pasar
+  document.addEventListener('pointerover', e => {
+    const el = e.target.closest?.('.swap-word');
+    if (!el || el._iv || el.contains(e.relatedTarget)) return;
+    let n = 0;
+    el._iv = setInterval(() => {
+      el.style.fontFamily = rnd(FONTS);
+      if (++n > 5) { clearInterval(el._iv); el._iv = null; }
+    }, 70);
+  });
+  document.addEventListener('pointerout', e => {
+    const el = e.target.closest?.('.swap-word');
+    if (!el || el.contains(e.relatedTarget)) return;
+    clearInterval(el._iv); el._iv = null; el.style.fontFamily = '';
+  });
+
+  /* ---------- cursor ---------- */
+  const cur = $('.cursor'), curLabel = $('.cursor-label');
+  let mx = -1e4, my = -1e4, cx = -1e4, cy = -1e4, lastMouse = -1e4;
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (e.pointerType === 'mouse') {
+      lastMouse = performance.now();
+      if (cx < -1e3) { cx = mx; cy = my; }
+      cur.classList.add('is-on');
+    }
+  }, { passive: true });
+  document.addEventListener('pointerover', e => {
+    const lbl = e.target.closest?.('[data-cursor]');
+    const link = e.target.closest?.('a, button');
+    if (lbl) { curLabel.textContent = t('cursor.' + lbl.dataset.cursor); cur.classList.add('has-label'); cur.classList.remove('on-link'); }
+    else { cur.classList.remove('has-label'); cur.classList.toggle('on-link', !!link); }
+  });
+  addEventListener('pointerdown', () => cur.classList.add('is-down'));
+  addEventListener('pointerup', () => cur.classList.remove('is-down'));
+  document.documentElement.addEventListener('mouseleave', () => cur.classList.remove('is-on'));
+
+  /* ---------- distorsión líquida ---------- */
+  const disp = $('#liquid feDisplacementMap'), turb = $('#liquid feTurbulence');
+  let liqEl = null, liqTarget = 0, liqVal = 0;
+  document.addEventListener('pointerover', e => {
+    const el = e.target.closest?.('.liquid');
+    if (el) {
+      if (liqEl && liqEl !== el) liqEl.classList.remove('is-liquid');
+      liqEl = el; el.classList.add('is-liquid'); liqTarget = +el.dataset.liquid || 30;
+    } else liqTarget = 0;
+  });
+
+  /* ---------- letras que se deforman ---------- */
+  const visible = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+  $$('.deform').forEach(el => io.observe(el));
+
+  function deform(now) {
+    const idle = now - lastMouse > 2200;
+    for (const el of visible) {
+      const chs = el._chs || (el._chs = $$('.ch', el));
+      const R = el.getBoundingClientRect();
+      let px = mx, py = my;
+      if (idle) { // sin mouse (o en celular): una onda que recorre la palabra sola
+        px = R.left + R.width * (.5 + .55 * Math.sin(now / 1500 + R.top * .002));
+        py = R.top + R.height * .5;
+      }
+      const radius = Math.max(160, R.height * 1.15);
+      const bw = +el.dataset.wdth || 120, bg = +el.dataset.wght || 900;
+      const rects = chs.map(c => c.getBoundingClientRect());
+      chs.forEach((c, i) => {
+        const r = rects[i];
+        let f = Math.max(0, 1 - Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py) / radius);
+        f = f * f * (3 - 2 * f);
+        c._f = (c._f || 0) + (f - (c._f || 0)) * .16;
+        const k = c._f;
+        c.style.fontVariationSettings = `'wdth' ${(bw - (bw - 50) * k).toFixed(1)}, 'wght' ${Math.round(bg - (bg - 120) * k)}`;
+        c.style.transform = `scaleY(${(1 + .32 * k).toFixed(3)}) skewX(${(-8 * k).toFixed(2)}deg)`;
+      });
+    }
+  }
+
+  /* ---------- hero: el metal se hunde donde pasa el mouse (WebGL) ----------
+     Un mapa de alturas (canvas chico) guarda las "marcas" del mouse y se va
+     aplanando solo. El shader usa ese mapa para doblar la foto y darle luz y sombra. */
+  const foilTick = (() => {
+    const hero = $('.hero-foil'); if (!hero || reduce) return () => {};
+    const img = $('.foil-img', hero), cvs = $('.foil-gl', hero);
+    const gl = cvs.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return () => {};
+
+    const VS = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
+    const FS = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      varying vec2 v;
+      uniform sampler2D uImg, uH;
+      uniform vec2 uRes, uTexel;
+      uniform float uImgAspect;
+
+      // recorte: se descartan los bordes originales de la foto (la línea del corte del papel)
+      const float CX0 = .03, CX1 = .97, CY0 = .035, CY1 = .962;
+
+      // pliega un valor dentro de [a, b] ida y vuelta (espejo sin saltos)
+      float fold(float x, float a, float b){ float w = b - a, t = mod(x - a, 2. * w); return a + (t < w ? t : 2. * w - t); }
+
+      // la foto, extendida sin costuras arriba y abajo con arrugas de la misma foto
+      vec3 photo(vec2 u){
+        float t = 0., edge = CY0, dir = 1., bA = CY0, bB = .2;      // franja lisa de arriba (sin letras)
+        if (u.y < CY0) { t = CY0 - u.y; edge = CY0 + .01; dir = 1.; }
+        else if (u.y > CY1) { t = u.y - CY1; edge = CY1 - .01; dir = -1.; bA = .8; bB = CY1; }  // franja de abajo
+        if (t <= 0.) return texture2D(uImg, clamp(u, vec2(CX0, CY0), vec2(CX1, CY1))).rgb;
+
+        // 1) pegado al borde: espejo continuo, así no hay línea de corte
+        vec3 c1 = texture2D(uImg, vec2(fold(u.x + t * .35, CX0, CX1), fold(edge + dir * t, bA, bB))).rgb;
+        // 2) más lejos: dos capas de arrugas de la franja lisa, a otra escala y corridas, para que no se repita
+        vec3 c2 = texture2D(uImg, vec2(fold(u.x * .42 + .31 + t * .12, CX0, CX1), fold(t * .26 + bA + .02, bA, bB))).rgb;
+        vec3 c3 = texture2D(uImg, vec2(fold(u.x * .55 + .57 - t * .1, CX0, CX1), fold(bB - .01 - t * .19, bA, bB))).rgb;
+        // tono promedio del borde, para empalmar el brillo
+        vec3 avg = vec3(0.);
+        for (int k = -3; k <= 3; k++) avg += texture2D(uImg, vec2(clamp(u.x + float(k) * .05, CX0, CX1), edge)).rgb;
+        avg /= 7.;
+        vec3 ext = (c2 + c3) * .5;
+        ext = avg + (ext - avg) * 1.45;                               // recupera contraste de las arrugas
+        return mix(c1, ext, smoothstep(.04, .22, t));
+      }
+      float H(vec2 s){ return max(texture2D(uH, s).r - .06, 0.) / .94; }
+      void main(){
+        vec2 s = vec2(v.x, 1. - v.y);
+        vec2 d = uTexel * 3.;
+        float h = H(s);
+        vec2 g = vec2(H(s + vec2(d.x, 0.)) - H(s - vec2(d.x, 0.)), H(s + vec2(0., d.y)) - H(s - vec2(0., d.y)));
+        // la foto (recortada) entra completa a lo ancho; si sobra alto, sigue el papel
+        float viewAspect = uRes.x / uRes.y;
+        float cw = CX1 - CX0;
+        vec2 iu = vec2(CX0 + s.x * cw, (s.y - .5) * (cw * uImgAspect / viewAspect) + .5);
+        iu -= g * .055;                               // el metal se dobla
+        vec3 col = photo(iu);
+        vec3 n = normalize(vec3(g * 6.5, 1.));        // normal de la superficie hundida
+        vec3 L = normalize(vec3(-.55, -.65, .6));     // luz de arriba a la izquierda
+        float shade = dot(n, L) - L.z;
+        float spec = pow(max(dot(reflect(-L, n), vec3(0., 0., 1.)), 0.), 18.);
+        col *= clamp(1. + shade * 1.25, .55, 1.55);
+        col += spec * .25 * smoothstep(.01, .08, length(g));
+        col *= 1. - h * .06;                          // fondo del hundido, apenas más oscuro
+        gl_FragColor = vec4(col, 1.);
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
+    let prog;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw gl.getProgramInfoLog(prog);
+    } catch (err) { console.warn('foil shader', err); return () => {}; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(prog, n);
+    const tex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE));
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(f => gl.texParameteri(gl.TEXTURE_2D, f, gl.LINEAR)); return t; };
+    const tImg = tex(0), tH = tex(1);
+    gl.uniform1i(U('uImg'), 0); gl.uniform1i(U('uH'), 1);
+
+    // mapa de alturas: blanco = hundido
+    const hc = document.createElement('canvas'), hx = hc.getContext('2d');
+    const SCALE = .4;
+    let W = 0, Hh = 0, ready = false, active = 0, inside = false, px = null, py = null;
+
+    function resize() {
+      const r = hero.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = r.width; Hh = r.height;
+      cvs.width = Math.round(W * dpr); cvs.height = Math.round(Hh * dpr);
+      hc.width = Math.max(2, Math.round(W * SCALE)); hc.height = Math.max(2, Math.round(Hh * SCALE));
+      hx.fillStyle = '#000'; hx.fillRect(0, 0, hc.width, hc.height);
+      gl.viewport(0, 0, cvs.width, cvs.height);
+      gl.uniform2f(U('uRes'), cvs.width, cvs.height);
+      gl.uniform2f(U('uTexel'), 1 / hc.width, 1 / hc.height);
+      active = 2;
+    }
+    function stamp(x, y, strength, radius) {
+      const R = radius * SCALE, g = hx.createRadialGradient(x * SCALE, y * SCALE, 0, x * SCALE, y * SCALE, R);
+      g.addColorStop(0, `rgba(255,255,255,${strength})`);
+      g.addColorStop(.45, `rgba(255,255,255,${strength * .55})`);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      hx.fillStyle = g; hx.beginPath(); hx.arc(x * SCALE, y * SCALE, R, 0, 7); hx.fill();
+    }
+    const radius = () => Math.max(26, Math.min(W, Hh) * .038);
+
+    function start() {
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tImg);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); }
+      catch (err) { console.warn('foil image', err); return; }   // p.ej. abierto como archivo local
+      gl.uniform1f(U('uImgAspect'), img.naturalWidth / img.naturalHeight);
+      resize(); ready = true; hero.classList.add('gl-on');
+    }
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
+    new ResizeObserver(() => ready && resize()).observe(hero);
+
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (px !== null) { // rellena el camino para que la marca sea continua
+        const dist = Math.hypot(x - px, y - py), steps = Math.min(30, Math.ceil(dist / (radius() * .25)));
+        for (let i = 1; i <= steps; i++) stamp(px + (x - px) * i / steps, py + (y - py) * i / steps, .1, radius());
+      } else stamp(x, y, .1, radius());
+      px = x; py = y; inside = true; active = 90;   // ~1,5 s después del último movimiento queda liso
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { px = py = null; inside = false; });
+    hero.addEventListener('pointerdown', e => { // click: apretón más fuerte
+      const r = hero.getBoundingClientRect();
+      stamp(e.clientX - r.left, e.clientY - r.top, .7, radius() * 1.6); active = 90;
+    });
+
+    return function tick() {
+      if (!ready || active <= 0) return;
+      // el metal vuelve solo: la marca se borra en ~1 segundo y la palabra queda limpia
+      active--;
+      if (active <= 0) { hx.fillStyle = '#000'; hx.fillRect(0, 0, hc.width, hc.height); }  // borrado total al final
+      else { hx.fillStyle = 'rgba(0,0,0,.06)'; hx.fillRect(0, 0, hc.width, hc.height); }
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tH);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, hc);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+  })();
+
+  /* ---------- loop principal ---------- */
+  function frame(now) {
+    foilTick();
+    reelTick(now);
+    if (fine) {
+      cx += (mx - cx) * .22; cy += (my - cy) * .22;
+      cur.style.transform = `translate(${cx}px, ${cy}px)`;
+    }
+    if (!reduce) deform(now);
+    liqVal += (liqTarget - liqVal) * .1;
+    if (liqEl) {
+      disp.setAttribute('scale', liqVal.toFixed(1));
+      turb.setAttribute('baseFrequency', `${(.011 + .004 * Math.sin(now / 500)).toFixed(4)} ${(.028 + .008 * Math.cos(now / 650)).toFixed(4)}`);
+      if (liqTarget === 0 && liqVal < .3) { liqEl.classList.remove('is-liquid'); liqEl = null; }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- aparición al scrollear ---------- */
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
+  function observeReveals() { $$('.reveal:not(.in)').forEach(el => rio.observe(el)); }
+  $$('.reel-frame, .about-grid, .cv, .links, .section-head').forEach(el => el.classList.add('reveal'));
+
+  /* ---------- arranque ---------- */
+  $$('[data-split]:not([data-i18n])').forEach(el => { if (el.textContent.trim()) split(el); });
+  $('#yr').textContent = new Date().getFullYear();
+  renderTexts();
+  observeReveals();
+  // link directo a un proyecto: tusitio.com/#proyecto-3
+  const m = location.hash.match(/^#proyecto-(\d+)$/);
+  if (m && PROJECTS[m[1] - 1]) openModal(m[1] - 1);
+  requestAnimationFrame(frame);
+})();

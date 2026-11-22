@@ -1,0 +1,7 @@
+# capturas de prueba de versiones anteriores (no son parte del sitio)
+pantallas/
+
+# archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
