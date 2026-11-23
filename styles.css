@@ -350,6 +350,7 @@ ul { list-style: none; }
   font-variation-settings: 'wdth' 118, 'wght' 900;
 }
 .reel-title-big .ch { display: inline-block; transform-origin: 50% 100%; }
+.reel-title-big .ch.sp { width: .3em; }   /* espacio entre REEL y 2026 */
 .reel-title-name { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
 .reel-x.is-open .reel-title { opacity: 1; transform: none; }
 .reel-x.has-sound .reel-title { opacity: 0; transform: translateY(24px); }
