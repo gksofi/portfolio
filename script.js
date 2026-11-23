@@ -581,6 +581,7 @@ const CV = {
     const link = e.target.closest?.('a, button');
     if (lbl) { curLabel.textContent = t('cursor.' + lbl.dataset.cursor); cur.classList.add('has-label'); cur.classList.remove('on-link'); }
     else { cur.classList.remove('has-label'); cur.classList.toggle('on-link', !!link); }
+    if (lbl) cur.classList.toggle('is-play', lbl.dataset.cursor === 'play');   // al salir mantiene el estilo mientras se achica
   });
   addEventListener('pointerdown', () => cur.classList.add('is-down'));
   addEventListener('pointerup', () => cur.classList.remove('is-down'));

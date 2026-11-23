@@ -78,6 +78,13 @@ ul { list-style: none; }
   transition: transform .35s var(--ease);
 }
 .cursor.has-label .cursor-label { transform: translate(-50%, -50%) scale(1) rotate(-8deg); }
+/* sobre el reel, la etiqueta "▶ play" va igual que el botón: vidrio blanco, sin rosa */
+.cursor.is-play .cursor-label {
+  background: rgba(255, 255, 255, .2); color: #fff; border: 1.5px solid rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transform: translate(-50%, -50%) scale(0);
+}
+.cursor.is-play.has-label .cursor-label { transform: translate(-50%, -50%) scale(1); }
 @media (pointer: coarse) { .cursor { display: none; } }
 
 /* ---------- grano ---------- */
@@ -368,18 +375,21 @@ ul { list-style: none; }
   position: absolute; z-index: 4;
   left: 50%; top: calc(var(--sy, 15vh) + var(--sh, 48vw) / 2);
   width: clamp(84px, 11vw, 140px); aspect-ratio: 1; border-radius: 50%;
-  background: var(--pink); box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  /* play "normal": círculo de vidrio blanco esmerilado con triángulo blanco */
+  background: rgba(255, 255, 255, .2); border: 1.5px solid rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.25);
   display: grid; place-items: center;
   transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none;
   transition: opacity .35s, transform .45s var(--ease), background .2s;
 }
 .reel-play-big span {
   width: 0; height: 0; margin-left: 10%;
-  border-left: clamp(24px, 3vw, 38px) solid var(--ink);
+  border-left: clamp(24px, 3vw, 38px) solid #fff;
   border-top: clamp(15px, 1.9vw, 24px) solid transparent; border-bottom: clamp(15px, 1.9vw, 24px) solid transparent;
 }
 .reel-x.show-play .reel-play-big { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
-.reel-x.show-play .reel-play-big:hover { background: var(--lime); transform: translate(-50%, -50%) scale(1.08); }
+.reel-x.show-play .reel-play-big:hover { background: rgba(255, 255, 255, .34); transform: translate(-50%, -50%) scale(1.08); }
 .reel-x.has-sound .reel-play-big { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .reel-x { height: auto; }
