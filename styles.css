@@ -328,6 +328,25 @@ ul { list-style: none; }
   position: absolute; z-index: 3; top: 78px; left: var(--gutter); right: var(--gutter);
   display: flex; justify-content: space-between; color: #26282d;
 }
+/* título grande "REEL 2026": aparece cuando el video está formado, se va al dar play */
+.reel-title {
+  position: absolute; z-index: 3; left: var(--gutter); bottom: 96px;
+  display: flex; flex-direction: column; gap: 6px;
+  color: #fff; text-shadow: 0 4px 30px rgba(0, 0, 0, .45);
+  pointer-events: none;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .5s, transform .6s var(--ease);
+}
+.reel-title-big {
+  font-family: var(--f-display); font-size: clamp(56px, 11vw, 190px);
+  line-height: .82; text-transform: uppercase; letter-spacing: -.01em;
+  font-variation-settings: 'wdth' 118, 'wght' 900;
+}
+.reel-title-big .ch { display: inline-block; transform-origin: 50% 100%; }
+.reel-title-name { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.reel-x.is-open .reel-title { opacity: 1; transform: none; }
+.reel-x.has-sound .reel-title { opacity: 0; transform: translateY(24px); }
+@media (max-width: 700px) { .reel-title { bottom: 100px; } }
 .reel-hint {
   position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 3;
   color: #26282d; opacity: clamp(0, calc(1 - var(--p) * 5), 1);

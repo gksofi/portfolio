@@ -366,6 +366,7 @@ const CV = {
     const VS = `
       attribute vec2 aStart; attribute vec2 aUV; attribute vec3 aCol; attribute vec2 aR;
       uniform vec2 uRes; uniform vec4 uRect; uniform float uP, uT, uDpr, uCell;
+      uniform vec3 uMouse;   // x, y, fuerza (0 = mouse fuera)
       varying vec2 vUV; varying vec3 vCol; varying float vK;
       void main(){
         float k = clamp((uP - aR.x * .42) / .58, 0., 1.);
@@ -376,6 +377,10 @@ const CV = {
         vec2 from = aStart + drift;
         vec2 dir = tgt - from;
         vec2 pos = mix(from, tgt, k) + vec2(-dir.y, dir.x) * sin(k * 3.14159) * .22 * (aR.y - .5);   // remolino en el viaje
+        // el mouse empuja un poco las manchas sueltas (con un leve giro); ya formada la imagen, no
+        vec2 dm = pos - uMouse.xy; float dd = length(dm) + .001;
+        float push = exp(-dd * dd / 9000.) * uMouse.z * (1. - smoothstep(.0, .35, k)) * (.6 + .8 * aR.y);
+        pos += (dm / dd + vec2(-dm.y, dm.x) / dd * .45) * push * 26.;
         vec2 clip = pos / uRes * 2. - 1.;
         gl_Position = vec4(clip.x, -clip.y, 0., 1.);
         gl_PointSize = mix(2.6 + aR.y * 2.8, uCell + .8, k) * uDpr;
@@ -414,6 +419,7 @@ const CV = {
     if (poster.complete && poster.naturalWidth > 120) loadImg();
 
     let N = 0, cols = 0, built = false, dpr = 1;
+    let msx = -1e4, msy = -1e4, mStr = 0;   // mouse suavizado para empujar partículas
     function build() {
       layout();
       const W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight;
@@ -472,6 +478,13 @@ const CV = {
       gl.uniform1f(U('uCell'), rect.w / cols);
       gl.uniform1f(U('uP'), Math.min(1, p / ASSEMBLED_AT));
       gl.uniform1f(U('uT'), now / 1000);
+      // posición del mouse suavizada (las manchas se corren y vuelven despacio)
+      const br = box.getBoundingClientRect();
+      const inside = !reduce && mx >= br.left && mx <= br.right && my >= br.top && my <= br.bottom;
+      if (inside && msx < -1e3) { msx = mx - br.left; msy = my - br.top; }
+      msx += (mx - br.left - msx) * .12; msy += (my - br.top - msy) * .12;
+      mStr += ((inside ? 1 : 0) - mStr) * .06;
+      gl.uniform3f(U('uMouse'), msx, msy, mStr);
       gl.drawArrays(gl.POINTS, 0, N);
     };
   })();
