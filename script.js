@@ -87,6 +87,18 @@ const PROJECTS = [
     art: { bg: '#efe6d8', fg: '#7a5a3a', font: "'Pinyon Script'", word: 'Ethel Cain' },
   },
   {
+    cat: 'posters', year: '2025',
+    title: { es: 'La Buena Fortuna', en: 'La Buena Fortuna' },
+    desc: {
+      es: 'Posters para el cuarto de la protagonista en el videoclip de «La Buena Fortuna» de Avril Lerman, pensados para darle vida al set y sumar capas al universo del video. Una estética Y2K de revista adolescente —maneki-neko, galletas de la fortuna, burbujas, stickers holográficos y estrellas— en la paleta turquesa y naranja de la escenografía. También diseñé la revista y las piezas de papel que aparecen en escena.',
+      en: 'Posters for the lead’s bedroom in Avril Lerman’s «La Buena Fortuna» music video, made to bring the set to life and add layers to the video’s world. A Y2K teen-magazine look — maneki-neko, fortune cookies, bubbles, holographic stickers and stars — in the set’s turquoise and orange palette. I also designed the magazine and paper props seen on screen.',
+    },
+    role: { es: 'Diseño de posters y piezas para el set', en: 'Poster and set prop design' }, tools: 'Photoshop',
+    imgs: ['assets/la-buena-fortuna/01.jpg', 'assets/la-buena-fortuna/02.jpg', 'assets/la-buena-fortuna/03.jpg',
+           'assets/la-buena-fortuna/04.jpg', 'assets/la-buena-fortuna/05.jpg', 'assets/la-buena-fortuna/06.jpg'],
+    art: { bg: '#8fd8dc', fg: '#e8562a', font: "'Bagel Fat One'", word: 'AVRU' },
+  },
+  {
     cat: 'posters', year: '2026',
     title: { es: 'Exceso / Abundancia', en: 'Excess / Abundance' },
     desc: { es: 'Texto de ejemplo. Serie de posters tipográficos que juegan con la saturación de mensajes, colores y capas.', en: 'Sample text. Typographic poster series playing with saturation of messages, colors and layers.' },
@@ -286,7 +298,7 @@ const CV = {
       if (show) {
         let s = filter === 'all' ? SPANS[k % SPANS.length] : [5, 7, 12][k % 3];
         const photo = c.dataset.photo === '1';
-        if (photo) s = Math.min(s, 6);           // con foto real: vertical (como los posters) y no gigante
+        if (photo) s = 6;                        // con foto real: vertical (como los posters), de a dos por fila
         c.style.setProperty('--span', s);
         c.classList.toggle('tall', photo || s === 5 || s === 4);
         k++;

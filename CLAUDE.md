@@ -100,7 +100,9 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   Al recibirlas: sacar el recorte de bordes del shader (`CX0…CY1`) si no hace falta y cargar una u otra según la pantalla.
 - Reel 2026 (link de YouTube nuevo).
 - `PROJECTS`: el **primero real** es "Ethel Cain" (posters, 4 imágenes en `assets/ethel-cain/`, bajadas del carrusel de
-  Pinterest de Sofía; año 2025 y herramienta Photoshop confirmados por ella). Los otros 9 siguen inventados
+  Pinterest de Sofía; año 2025 y herramienta Photoshop confirmados por ella). Segundo real: "La Buena Fortuna"
+  (posters, 6 imágenes en `assets/la-buena-fortuna/`, slides 1–5 y 7 de su post de Instagram; posters para el cuarto
+  del videoclip de Avril Lerman + revista; año 2025 = fecha del post y Photoshop supuestos). Los otros 9 siguen inventados
   (textos "Texto de ejemplo", arte generado con CSS). Para sumar uno real: agregar `imgs: [...]` (la 1.ª = miniatura;
   en el modal se ven todas, de a dos). Las miniaturas del selector de la home se eligen en `COVERS` (posters = imágenes 1–3 de Ethel Cain).
 - `CV` (años "20XX", lugares entre corchetes), bio (`about.p1/p2`), foto de "sobre mí", `cv.pdf`.
