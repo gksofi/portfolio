@@ -72,8 +72,8 @@ const PROJECTS = [
     cat: 'motion', year: '2026',
     title: { es: 'Lemon — Tarjeta de crédito', en: 'Lemon — Credit Card' },
     desc: {
-      es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash. Una pieza oscura y metálica que recorre la tarjeta en primerísimos planos —el bitcoin en relieve, el filo naranja, el emblema del limón— hasta una lluvia de monedas que presenta la tarjeta y cierra con la marca.',
-      en: 'A 3D animation for the launch of the Lemon Cash credit card. A dark, metallic piece that travels across the card in extreme close-ups — the embossed bitcoin, the orange edge, the lemon emblem — into a rain of coins that reveals the card and ends on the brand.',
+      es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash.',
+      en: 'A 3D animation for the launch of the Lemon Cash credit card.',
     },
     role: { es: 'Animación 3D', en: '3D animation' }, tools: 'After Effects · Blender',
     video: 'assets/lemon/lemon.mp4',
