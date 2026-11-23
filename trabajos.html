@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabajos — Sofía García Katz</title>
+<meta name="description" content="Trabajos de Sofía García Katz: motion graphics, posters y fotografía.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Major+Mono+Display&family=Monoton&family=Pinyon+Script&family=Rubik+Glitch&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Página de una categoría: trabajos.html?c=motion | posters | foto (sin ?c = todos).
+     Se llega haciendo click en el selector de la home. Los proyectos salen de PROJECTS (script.js). -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="cursor" aria-hidden="true">
+  <span class="cursor-star"><svg viewBox="0 0 100 100"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg></span>
+  <span class="cursor-label"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="index.html" class="logo" aria-label="Inicio">sgk<sup>✶</sup></a>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html#reel" class="swap-word" data-i18n="nav.reel">reel</a></li>
+      <li><a href="index.html#trabajos" class="swap-word" data-i18n="nav.work">trabajos</a></li>
+      <li><a href="index.html#sobre" class="swap-word" data-i18n="nav.about">sobre mí</a></li>
+      <li><a href="index.html#contacto" class="swap-word" data-i18n="nav.contact">contacto</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <button class="lang" id="lang" aria-label="Cambiar idioma / Change language"><b data-l="es">es</b>/<b data-l="en">en</b></button>
+  </div>
+</header>
+
+<main>
+  <section class="section work cat-page" id="categoria">
+    <div class="cat-bar">
+      <a class="cat-back" id="catBack" href="index.html#trabajos" data-i18n="work.back">← trabajos</a>
+      <nav class="cat-tabs" id="catTabs"></nav>
+    </div>
+    <div class="cat-head">
+      <h1 class="cat-title swap" id="catTitle" data-split></h1>
+      <span class="label idx" id="catCount"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="label">© <span id="yr">2026</span> Sofía García Katz</span>
+  <span class="label" data-i18n="footer.made">hecho con exceso ✶</span>
+  <a href="#categoria" class="label swap-word" data-i18n="footer.top">volver arriba ↑</a>
+</footer>
+
+<!-- MODAL DE PROYECTO -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-top">
+      <span class="label" id="mNum"></span>
+      <button class="m-close label" id="mClose" data-cursor="close" data-i18n="modal.close">cerrar ✕</button>
+    </div>
+    <h3 class="m-title swap" id="mTitle" data-split></h3>
+    <div class="m-tags"><span class="tag" id="mCat"></span><span class="tag" id="mYear"></span></div>
+    <div class="m-hero liquid" data-liquid="34" id="mHero"><span class="art-word" id="mWord"></span></div>
+    <div class="m-body">
+      <p class="m-desc" id="mDesc"></p>
+      <dl class="m-meta">
+        <div><dt class="label" data-i18n="modal.role">rol</dt><dd id="mRole"></dd></div>
+        <div><dt class="label" data-i18n="modal.tools">herramientas</dt><dd id="mTools"></dd></div>
+        <div><dt class="label" data-i18n="modal.year">año</dt><dd id="mYear2"></dd></div>
+      </dl>
+    </div>
+    <div class="m-gallery" id="mGallery"></div>
+    <div class="m-nav">
+      <button class="m-prev" id="mPrev" data-i18n="modal.prev">← anterior</button>
+      <button class="m-next" id="mNext" data-i18n="modal.next">siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

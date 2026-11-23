@@ -97,22 +97,16 @@
     </div>
   </section>
 
-  <!-- TRABAJOS -->
-  <section class="section work" id="trabajos">
-    <div class="section-head">
-      <h2 class="title swap" data-split data-i18n="work.title">trabajos</h2>
-      <div class="head-side">
-        <span class="idx label">(02)</span>
-        <p class="label" data-i18n="work.sub"></p>
-        <div class="filters" role="group" aria-label="Filtrar">
-          <button class="chip is-active" data-filter="all" data-i18n="work.all">todo</button>
-          <button class="chip" data-filter="motion" data-i18n="work.motion">motion</button>
-          <button class="chip" data-filter="posters" data-i18n="work.posters">posters</button>
-          <button class="chip" data-filter="foto" data-i18n="work.photo">fotografía</button>
-        </div>
-      </div>
+  <!-- TRABAJOS: selector por categoría. Cada categoría es un "paquete" de 3 imágenes
+       (1 adelante, 2 atrás borrosas). Las flechas cambian de categoría; click = entra a trabajos.html -->
+  <section class="work-sel" id="trabajos">
+    <h2 class="sr" data-i18n="work.title">trabajos</h2>
+    <div class="sel-row">
+      <button class="sel-arrow prev" id="selPrev" aria-label="Anterior / Previous"><span></span></button>
+      <div class="sel-stage" id="selStage"></div>
+      <button class="sel-arrow next" id="selNext" aria-label="Siguiente / Next"><span></span></button>
     </div>
-    <div class="grid" id="grid"></div>
+    <h3 class="sel-cat" id="selCat" aria-live="polite">motion</h3>
   </section>
 
   <!-- SOBRE MÍ + CV -->
@@ -171,32 +165,6 @@
   <span class="label" data-i18n="footer.made">hecho con exceso ✶</span>
   <a href="#inicio" class="label swap-word" data-i18n="footer.top">volver arriba ↑</a>
 </footer>
-
-<!-- MODAL DE PROYECTO -->
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="m-top">
-      <span class="label" id="mNum"></span>
-      <button class="m-close label" id="mClose" data-cursor="close" data-i18n="modal.close">cerrar ✕</button>
-    </div>
-    <h3 class="m-title swap" id="mTitle" data-split></h3>
-    <div class="m-tags"><span class="tag" id="mCat"></span><span class="tag" id="mYear"></span></div>
-    <div class="m-hero liquid" data-liquid="34" id="mHero"><span class="art-word" id="mWord"></span></div>
-    <div class="m-body">
-      <p class="m-desc" id="mDesc"></p>
-      <dl class="m-meta">
-        <div><dt class="label" data-i18n="modal.role">rol</dt><dd id="mRole"></dd></div>
-        <div><dt class="label" data-i18n="modal.tools">herramientas</dt><dd id="mTools"></dd></div>
-        <div><dt class="label" data-i18n="modal.year">año</dt><dd id="mYear2"></dd></div>
-      </dl>
-    </div>
-    <div class="m-gallery" id="mGallery"></div>
-    <div class="m-nav">
-      <button class="m-prev" id="mPrev" data-i18n="modal.prev">← anterior</button>
-      <button class="m-next" id="mNext" data-i18n="modal.next">siguiente →</button>
-    </div>
-  </div>
-</div>
 
 <script src="script.js"></script>
 </body>

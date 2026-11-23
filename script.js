@@ -19,6 +19,7 @@ const I18N = {
     'work.title': 'trabajos', 'work.sub': 'selección de proyectos — hacé click en cada uno',
     'work.all': 'todo', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
     'work.ph': 'placeholder',
+    'work.back': '← trabajos', 'work.projects': 'proyectos',
     'about.title': 'sobre mí', 'about.photo': 'tu foto acá', 'about.hi': '¡hola!',
     'about.lead': 'Soy Sofía, diseñadora multimedial. Trabajo entre el <em>movimiento</em>, el papel y la cámara.',
     'about.p1': '[Texto de ejemplo: contá de dónde sos, cómo llegaste al diseño y qué te mueve. Dos o tres líneas alcanzan.]',
@@ -30,7 +31,7 @@ const I18N = {
     'modal.role': 'rol', 'modal.tools': 'herramientas', 'modal.year': 'año',
     'modal.prev': '← anterior', 'modal.next': 'siguiente →', 'modal.close': 'cerrar ✕',
     'modal.ph': ['imagen / video 01', 'imagen 02', 'imagen / video 03'],
-    'cursor.view': 'ver proyecto', 'cursor.play': '▶ play', 'cursor.close': 'cerrar', 'cursor.hi': '¡escribime!',
+    'cursor.view': 'ver proyecto', 'cursor.play': '▶ play', 'cursor.close': 'cerrar', 'cursor.hi': '¡escribime!', 'cursor.enter': 'entrar →',
   },
   en: {
     'nav.reel': 'reel', 'nav.work': 'work', 'nav.about': 'about', 'nav.contact': 'contact', 'nav.menu': 'menu',
@@ -46,6 +47,7 @@ const I18N = {
     'work.title': 'work', 'work.sub': 'selected projects — click to open each one',
     'work.all': 'all', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
     'work.ph': 'placeholder',
+    'work.back': '← work', 'work.projects': 'projects',
     'about.title': 'about me', 'about.photo': 'your photo here', 'about.hi': 'hi!',
     'about.lead': 'I’m Sofía, a multimedia designer. I work between <em>motion</em>, paper and the camera.',
     'about.p1': '[Sample text: where you’re from, how you got into design and what drives you. Two or three lines are enough.]',
@@ -57,7 +59,7 @@ const I18N = {
     'modal.role': 'role', 'modal.tools': 'tools', 'modal.year': 'year',
     'modal.prev': '← previous', 'modal.next': 'next →', 'modal.close': 'close ✕',
     'modal.ph': ['image / video 01', 'image 02', 'image / video 03'],
-    'cursor.view': 'view project', 'cursor.play': '▶ play', 'cursor.close': 'close', 'cursor.hi': 'write me!',
+    'cursor.view': 'view project', 'cursor.play': '▶ play', 'cursor.close': 'close', 'cursor.hi': 'write me!', 'cursor.enter': 'enter →',
   },
 };
 
@@ -188,7 +190,7 @@ const CV = {
       else el.textContent = v;
     });
     $$('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
-    renderTapes(); renderCards(); renderCV();
+    renderTapes(); renderCards(); renderCV(); renderSelLabel(); renderCatPage();
     if (current > -1) fillModal();
   }
 
@@ -204,6 +206,7 @@ const CV = {
   const wordStyle = a => `font-family:${a.font};${a.fv ? `font-variation-settings:${a.fv};` : ''}${a.style ? `font-style:${a.style};` : ''}`;
 
   function renderCards() {
+    if (!$('#grid')) return;   // la grilla está solo en trabajos.html
     $('#grid').innerHTML = PROJECTS.map((p, i) => `
       <article class="card reveal" data-cat="${p.cat}">
         <button class="card-btn" data-cursor="view" data-i="${i}">
@@ -223,6 +226,7 @@ const CV = {
   }
 
   function renderCV() {
+    if (!$('#cvExp')) return;
     const li = x => `<li><span class="y">${x.y}</span><span class="r">${x.r[lang]}</span><span class="p">${x.p}</span></li>`;
     $('#cvExp').innerHTML = CV.exp.map(li).join('');
     $('#cvEdu').innerHTML = CV.edu.map(li).join('');
@@ -235,8 +239,10 @@ const CV = {
     renderTexts();
   });
 
-  /* ---------- filtros ---------- */
-  let filter = 'all';
+  /* ---------- filtros (en trabajos.html la categoría viene en la dirección: ?c=motion) ---------- */
+  const CATS = ['motion', 'posters', 'foto'];
+  const urlCat = new URLSearchParams(location.search).get('c');
+  let filter = CATS.includes(urlCat) ? urlCat : 'all';
   const SPANS = [7, 5, 5, 7, 4, 4, 4, 6, 6];
   function applyFilter() {
     let k = 0;
@@ -251,11 +257,62 @@ const CV = {
       }
     });
   }
-  $$('.chip').forEach(ch => ch.addEventListener('click', () => {
-    filter = ch.dataset.filter;
-    $$('.chip').forEach(c => c.classList.toggle('is-active', c === ch));
-    applyFilter();
-  }));
+  /* ---------- página de categoría: título, cantidad y pestañas ---------- */
+  function renderCatPage() {
+    if (!$('#catTitle')) return;
+    const n = filter === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === filter).length;
+    split($('#catTitle'), filter === 'all' ? t('work.all') : catLabel(filter));
+    $('#catCount').textContent = `(${String(n).padStart(2, '0')} ${t('work.projects')})`;
+    $('#catBack').href = 'index.html' + (filter === 'all' ? '' : `?c=${filter}`) + '#trabajos';
+    $('#catTabs').innerHTML = ['all', ...CATS].map(c =>
+      `<a href="trabajos.html${c === 'all' ? '' : `?c=${c}`}" class="${c === filter ? 'on' : ''}">${c === 'all' ? t('work.all') : catLabel(c)}</a>`).join('');
+    document.title = `${filter === 'all' ? t('work.title') : catLabel(filter)} — Sofía García Katz`;
+  }
+
+  /* ---------- home: selector de categorías ----------
+     Cada categoría = un paquete con las imágenes de sus 3 primeros proyectos
+     (adelante la del primero, atrás las otras dos). Flechas / ← → / deslizar = cambia; click = entra. */
+  const selStage = $('#selStage');
+  let selPos = Math.max(0, CATS.indexOf(urlCat)), selCurrent = null;
+  function renderSelLabel() {
+    if (!selStage) return;
+    $('#selCat').textContent = catLabel(CATS[selPos]);
+    if (selCurrent) selCurrent.setAttribute('aria-label', catLabel(CATS[selPos]));
+  }
+  function showSel(dir = 0) {
+    const c = CATS[selPos];
+    const imgs = PROJECTS.filter(p => p.cat === c).slice(0, 3).map(p => p.art);
+    while (imgs.length < 3) imgs.push(imgs[0]);
+    const sq = (a, cls) => `<span class="sq ${cls}" style="${artStyle(a)}"><span class="art-word" style="${wordStyle(a)}">${a.word}</span></span>`;
+    const b = document.createElement('a');
+    b.className = 'bundle' + (dir ? ' is-in' : '');
+    b.href = `trabajos.html?c=${c}`; b.dataset.cursor = 'enter';
+    b.innerHTML = sq(imgs[1], 'back-l') + sq(imgs[2], 'back-r') + sq(imgs[0], 'front');
+    selStage.append(b);
+    if (selCurrent) { const old = selCurrent; old.classList.add('is-gone'); setTimeout(() => old.remove(), 900); }
+    selCurrent = b;
+    if (dir) { b.offsetWidth; requestAnimationFrame(() => b.classList.remove('is-in')); }
+    renderSelLabel();
+    const label = $('#selCat'); label.classList.remove('flip'); void label.offsetWidth; if (dir) label.classList.add('flip');
+  }
+  if (selStage) {
+    const go = d => { selPos = (selPos + d + CATS.length) % CATS.length; showSel(d); };
+    $('#selPrev').addEventListener('click', () => go(-1));
+    $('#selNext').addEventListener('click', () => go(1));
+    // teclado: solo si el selector está en pantalla
+    addEventListener('keydown', e => {
+      const r = selStage.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+    // deslizar con el dedo (y que no cuente como click)
+    let sx = null, dragged = false;
+    selStage.addEventListener('pointerdown', e => { sx = e.clientX; dragged = false; });
+    addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) { dragged = true; go(dx < 0 ? 1 : -1); } });
+    selStage.addEventListener('click', e => { if (dragged) e.preventDefault(); }, true);
+    showSel();
+  }
 
   /* ---------- modal de proyecto ---------- */
   const modal = $('#modal');
@@ -295,11 +352,13 @@ const CV = {
     current = vis[(pos + d + vis.length) % vis.length];
     fillModal(); $('.modal-panel').scrollTop = 0;
   }
-  $('#grid').addEventListener('click', e => { const b = e.target.closest('.card-btn'); if (b) openModal(+b.dataset.i); });
-  $('#mClose').addEventListener('click', closeModal);
-  $('#mPrev').addEventListener('click', () => step(-1));
-  $('#mNext').addEventListener('click', () => step(1));
-  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  if (modal) {   // el modal está solo en trabajos.html
+    $('#grid').addEventListener('click', e => { const b = e.target.closest('.card-btn'); if (b) openModal(+b.dataset.i); });
+    $('#mClose').addEventListener('click', closeModal);
+    $('#mPrev').addEventListener('click', () => step(-1));
+    $('#mNext').addEventListener('click', () => step(1));
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  }
   addEventListener('keydown', e => {
     if (current < 0) return;
     if (e.key === 'Escape') closeModal();
@@ -521,8 +580,10 @@ const CV = {
   /* ---------- menú mobile ---------- */
   const mm = $('#mmenu'), mb = $('#menuBtn');
   const setMenu = open => { mm.hidden = !open; mb.setAttribute('aria-expanded', open); document.body.classList.toggle('lock', open); };
-  mb.addEventListener('click', () => setMenu(mm.hidden));
-  $$('a', mm).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  if (mm && mb) {
+    mb.addEventListener('click', () => setMenu(mm.hidden));
+    $$('a', mm).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  }
 
   /* ---------- estrellas / estallidos ---------- */
   $$('.burst polygon').forEach(p => {
@@ -801,11 +862,15 @@ const CV = {
 
   /* ---------- arranque ---------- */
   $$('[data-split]:not([data-i18n])').forEach(el => { if (el.textContent.trim()) split(el); });
-  $('#yr').textContent = new Date().getFullYear();
+  if ($('#yr')) $('#yr').textContent = new Date().getFullYear();
   renderTexts();
   observeReveals();
-  // link directo a un proyecto: tusitio.com/#proyecto-3
+  // link directo a un proyecto: tusitio.com/trabajos.html#proyecto-3
+  // (si llega a la home con #proyecto-3, lo manda a la página de su categoría)
   const m = location.hash.match(/^#proyecto-(\d+)$/);
-  if (m && PROJECTS[m[1] - 1]) openModal(m[1] - 1);
+  if (m && PROJECTS[m[1] - 1]) {
+    if (modal) openModal(m[1] - 1);
+    else location.replace(`trabajos.html?c=${PROJECTS[m[1] - 1].cat}${location.hash}`);
+  }
   requestAnimationFrame(frame);
 })();

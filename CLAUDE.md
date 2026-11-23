@@ -32,7 +32,8 @@ y gimmicks interactivos. Sitio **estático**: HTML + CSS + JS puro, sin framewor
 
 | Archivo | Qué tiene |
 |---|---|
-| `index.html` | Estructura de todas las secciones + filtros SVG (`#liquid`, `#goo`) + modal de proyecto |
+| `index.html` | Home: estructura de todas las secciones + filtros SVG (`#liquid`, `#goo`) |
+| `trabajos.html` | Página de una categoría (`?c=motion|posters|foto`, sin `?c` = todo): grilla de proyectos + modal de proyecto. Usa el mismo `styles.css` y `script.js` |
 | `styles.css` | Tokens arriba (`:root`: colores, fuentes, `--gutter`), luego un bloque por sección con comentario `/* ---------- nombre ---------- */` |
 | `script.js` | **Arriba: contenido editable** (`I18N`, `PROJECTS`, `CV`). Abajo, dentro de un IIFE, el "motor" con un bloque por efecto |
 | `assets/hero-foil.webp` | Foto del hero (papel metalizado con el nombre en relieve, 1920×1080) |
@@ -66,9 +67,15 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
      formarse, scrollea hasta el final y arranca. Si se vuelve a subir, se quita el video.
    - Video actual: YouTube `nstePKdipyI` (es un **placeholder** hasta que Sofía suba su reel 2026). Para cambiarlo,
      reemplazar el ID en `index.html` (`#reelPoster`) y `script.js` (busca `nstePKdipyI`, aparece 2 veces).
-4. **Trabajos** (`#trabajos`, fondo lima): grilla editorial generada desde `PROJECTS`, filtros (todo/motion/posters/foto),
-   tamaños de tarjeta según `SPANS`. Click → **modal** lateral con descripción, rol, herramientas, galería placeholder,
-   anterior/siguiente (respeta el filtro). Link directo: `#proyecto-3`.
+4. **Trabajos** (`#trabajos`, `.work-sel`, **fondo blanco**): **selector por categoría** (motion / posters / fotografía).
+   Cada categoría es un "paquete" con el arte de sus 3 primeros proyectos de `PROJECTS`: 1 cuadrado adelante que
+   **levita siempre** (hover = escala 1.04 + sombra), 2 atrás más chicos (`scale(.68)`), girados y con blur.
+   Flechas triangulares (y ← → / deslizar) cambian de categoría con la "animación B": lo viejo se desenfoca en el lugar,
+   lo nuevo enfoca y las de atrás se abren desde atrás; el nombre grande de la categoría entra junto con el de adelante.
+   Click en el paquete → `trabajos.html?c=…`. Volver ("← trabajos") regresa a `index.html?c=…#trabajos` con esa categoría elegida.
+   **`trabajos.html`** (fondo lima): título grande de la categoría, cantidad, pestañas todo/motion/posters/fotografía,
+   grilla de tarjetas (`SPANS`) y **modal** lateral (anterior/siguiente respeta la categoría). Link directo:
+   `trabajos.html#proyecto-3` (si llega `index.html#proyecto-3`, redirige a la categoría del proyecto).
 5. **Sobre mí + CV** (`#sobre`, fondo crema): "sobre mí" repetido en cascada (como el póster "tones"), foto placeholder
    con cinta, bio, botón "descargar cv" (`cv.pdf`, **no existe todavía**), columnas desde `CV`.
 6. **Contacto** (`#contacto`, fondo rosa): "hablemos" gigante que se deforma, filas mail/Instagram/LinkedIn,
@@ -104,6 +111,13 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   **Actual: partículas líquidas que forman el reel** (inspirado en una imagen de manchas iridiscentes sobre gris).
 - Sofía quiere: llegar rápido al trabajo (reel temprano), letras de "REEL" no muy separadas, nada de autoplay,
   que nunca quede la imagen a pantalla completa sin nada encima (play visible), poco scroll para revelar.
+- Reel (nov 2026): la portada formada ocupa **toda la pantalla** (recorte tipo cover); título grande "REEL 2026" + nombre;
+  las partículas sueltas se corren un poco con el mouse (formadas, no); botón de play **vidrio blanco** (sin rosa),
+  y la etiqueta "▶ play" del cursor igual solo en el reel (las otras etiquetas siguen rosas).
+- Trabajos: probado y **descartado** — carrusel tipo CD/cover-flow con 2 por lado; panel tipo "Wii Disc Channel"
+  (contenedor, discos redondos, botones abajo); cuadrados de categorías distintas sobre lima; animación "A"
+  (el paquete se desliza de costado). **Actual**: paquetes de 3 imágenes sobre blanco + animación B (ver Secciones).
+  Para probar diseños nuevos, Sofía prefiere ver primero una página de prueba aparte antes de tocar el sitio.
 
 ## Código muerto (se puede limpiar con cuidado)
 
@@ -111,3 +125,5 @@ En `styles.css` quedan bloques de versiones anteriores sin uso: `.hero-name`, `.
 `.reel` (viejo, `.reel-frame`, `.play-ring`…), `.reel-meta`, `.mmenu`. En `script.js`: `renderTapes()` (no hay cintas),
 claves de `I18N` viejas (`tape.*`, `reel.ring`, `reel.note`, `reel.meta`, `sticker.burst/pill/star`, `hero.kicker`, `hero.touch`),
 `#mmenu`/`#menuBtn`. (`.sticker`, `.burst` y `sticker.hi` **sí** se usan en Contacto.)
+Desde el selector de trabajos tampoco se usan: `.chip`, `.filters`, `.head-side` (CSS), los listeners de `.chip` ya no
+existen, y la clave `work.sub`.
