@@ -149,7 +149,7 @@ const PHOTOS = [
    Si una categoría no está acá, usa las imágenes de sus 3 primeros proyectos. */
 const COVERS = {
   posters: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg'],
-  foto: ['assets/fotografia/04.jpg', 'assets/fotografia/08.jpg', 'assets/fotografia/06.jpg'],
+  foto: ['assets/fotografia/08.jpg', 'assets/fotografia/04.jpg', 'assets/fotografia/06.jpg'],
 };
 
 const CV = {

@@ -105,7 +105,7 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   del videoclip de Avril Lerman + revista; año 2025 y Photoshop confirmados por ella). **Fotografía no usa proyectos**:
   fotos sueltas en `PHOTOS` (10 de Buenos Aires Extremo 4 / Billboard AR, nov 2024, en `assets/fotografia/`, de su post
   de Instagram); en `trabajos.html?c=foto` se ven en grilla de 4 con 6 px de separación y click = visor grande
-  (`.lightbox`, flechas, ← →, Esc, deslizar). Miniatura del selector `COVERS.foto` = fotos 04 (confeti), 08 (Mundo Grosso), 06.
+  (`.lightbox`, flechas, ← →, Esc, deslizar). Miniatura del selector `COVERS.foto` = fotos 08 (Mundo Grosso, adelante), 04 (confeti), 06.
   Se borraron los 3 proyectos inventados de foto. Los demás proyectos siguen inventados
   (textos "Texto de ejemplo", arte generado con CSS). Para sumar uno real: agregar `imgs: [...]` (la 1.ª = miniatura;
   en el modal se ven todas, de a dos). Las miniaturas del selector de la home se eligen en `COVERS` (posters = imágenes 1–3 de Ethel Cain).
