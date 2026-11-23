@@ -522,7 +522,7 @@ ul { list-style: none; }
 .cat-back:hover, .cat-tabs a:hover, .cat-tabs a.on { background: var(--ink); color: var(--lime); }
 .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .cat-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(30px, 5vw, 70px); }
-.cat-title { font-size: clamp(64px, 15vw, 240px); line-height: .8; text-transform: lowercase; font-weight: 400; font-variation-settings: 'wdth' 120, 'wght' 900; letter-spacing: -.02em; }
+.cat-title { font-size: clamp(44px, 15vw, 240px); line-height: .8; text-transform: lowercase; font-weight: 400; font-variation-settings: 'wdth' 120, 'wght' 900; letter-spacing: -.02em; }
 
 /* ---------- sobre mí ---------- */
 .about { background: var(--paper); color: var(--brown); --swap: var(--pink); }
@@ -684,6 +684,9 @@ ul { list-style: none; }
 }
 @media (max-width: 600px) {
   .card { grid-column: span 12; }
+  .cat-page .card { grid-column: span 6; }            /* en las categorías: de a dos */
+  .cat-page .card.tall .art { aspect-ratio: 4 / 5; }
+  .cat-page .card-meta { flex-direction: column; gap: 2px; }
   .card.tall .art { aspect-ratio: 4 / 4.4; }
   .head-side { align-items: flex-start; text-align: left; }
   .filters { justify-content: flex-start; }

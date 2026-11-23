@@ -74,7 +74,7 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    lo nuevo enfoca y las de atrás se abren desde atrás; el nombre grande de la categoría entra junto con el de adelante.
    Click en el paquete → `trabajos.html?c=…`. Volver ("← trabajos") regresa a `index.html?c=…#trabajos` con esa categoría elegida.
    **`trabajos.html`** (**fondo blanco**): título grande de la categoría, cantidad, pestañas todo/motion/posters/fotografía,
-   grilla de tarjetas (`SPANS`, espacios chicos entre proyectos; tarjetas con fotos = verticales 4:5).
+   grilla de miniaturas **parejas, 3 por fila** (2 en tablet y celular), todas verticales 4:5, espacios chicos entre proyectos.
    **Hover** en tarjetas: sin giro ni distorsión líquida; si el proyecto tiene `imgs`, las fotos se cambian rápido
    (`FLIP_MS = 170` ms) y al salir vuelve a la primera. Click → **modal** lateral (anterior/siguiente respeta la categoría). Link directo:
    `trabajos.html#proyecto-3` (si llega `index.html#proyecto-3`, redirige a la categoría del proyecto).

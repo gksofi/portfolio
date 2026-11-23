@@ -289,18 +289,16 @@ const CV = {
   const CATS = ['motion', 'posters', 'foto'];
   const urlCat = new URLSearchParams(location.search).get('c');
   let filter = CATS.includes(urlCat) ? urlCat : 'all';
-  const SPANS = [7, 5, 5, 7, 4, 4, 4, 6, 6];
   function applyFilter() {
     let k = 0;
     $$('.card').forEach(c => {
       const show = filter === 'all' || c.dataset.cat === filter;
       c.hidden = !show;
       if (show) {
-        let s = filter === 'all' ? SPANS[k % SPANS.length] : [5, 7, 12][k % 3];
-        const photo = c.dataset.photo === '1';
-        if (photo) s = 6;                        // con foto real: vertical (como los posters), de a dos por fila
+        // miniaturas parejas: 3 por fila (12 columnas / 4), todas verticales como los posters
+        const s = 4;
         c.style.setProperty('--span', s);
-        c.classList.toggle('tall', photo || s === 5 || s === 4);
+        c.classList.add('tall');
         k++;
       }
     });
