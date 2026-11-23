@@ -109,8 +109,9 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   Se borraron los 3 proyectos inventados de foto. **Motion real**: "Lemon — Tarjeta de crédito" (animación 3D para el
   lanzamiento de la tarjeta de Lemon Cash, TikTok de @lemonapp_ar, ene 2026). Video propio en `assets/lemon/lemon.mp4`
   (H.264 576×1024; la versión 720p de TikTok es H.265 y no anda en todos los navegadores) + 6 capturas `01–06.jpg`.
-  Campo `video` en `PROJECTS`: en el modal va arriba (con controles, sin autoplay) y se pausa al cerrar. `COVERS.motion` = 01, 05, 06.
-  Herramientas: `[completar]` (preguntarle). El server local ahora sirve `.mp4` con soporte de rangos (para poder adelantar).
+  Campo `video` en `PROJECTS`: en el modal (`.modal-panel.has-video`, `#mVideo`) el video va **arriba a la izquierda**
+  y el título + texto + datos **a la derecha** (pedido de Sofía); capturas abajo de a tres; en celular, una columna.
+  Con controles, sin autoplay, se pausa al cerrar. `COVERS.motion` = 01, 05, 06. Herramientas: After Effects · Blender. El server local ahora sirve `.mp4` con soporte de rangos (para poder adelantar).
   Los demás proyectos siguen inventados
   (textos "Texto de ejemplo", arte generado con CSS). Para sumar uno real: agregar `imgs: [...]` (la 1.ª = miniatura;
   en el modal se ven todas, de a dos). Las miniaturas del selector de la home se eligen en `COVERS` (posters = imágenes 1–3 de Ethel Cain).

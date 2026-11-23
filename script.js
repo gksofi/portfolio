@@ -75,7 +75,7 @@ const PROJECTS = [
       es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash. Una pieza oscura y metálica que recorre la tarjeta en primerísimos planos —el bitcoin en relieve, el filo naranja, el emblema del limón— hasta una lluvia de monedas que presenta la tarjeta y cierra con la marca.',
       en: 'A 3D animation for the launch of the Lemon Cash credit card. A dark, metallic piece that travels across the card in extreme close-ups — the embossed bitcoin, the orange edge, the lemon emblem — into a rain of coins that reveals the card and ends on the brand.',
     },
-    role: { es: 'Animación 3D', en: '3D animation' }, tools: '[completar]',
+    role: { es: 'Animación 3D', en: '3D animation' }, tools: 'After Effects · Blender',
     video: 'assets/lemon/lemon.mp4',
     imgs: ['assets/lemon/01.jpg', 'assets/lemon/02.jpg', 'assets/lemon/03.jpg',
            'assets/lemon/04.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
@@ -430,9 +430,12 @@ const CV = {
     const gal = $('#mGallery');
     gal.classList.toggle('photos', !!p.imgs);
     gal.classList.toggle('with-video', !!p.video);
-    // si tiene video: arriba el video (sin autoplay, con controles) y abajo las capturas
-    gal.innerHTML = (p.video ? `<video class="m-video" src="${p.video}" poster="${p.imgs?.[0] || ''}" controls playsinline preload="metadata"></video>` : '')
-      + (p.imgs
+    // si tiene video: arriba a la izquierda el video (sin autoplay, con controles), a la derecha título y texto; abajo las capturas
+    $('.modal-panel').classList.toggle('has-video', !!p.video);
+    const vid = $('#mVideo');
+    vid.hidden = !p.video;
+    vid.innerHTML = p.video ? `<video class="m-video" src="${p.video}" poster="${p.imgs?.[0] || ''}" controls playsinline preload="metadata"></video>` : '';
+    gal.innerHTML = (p.imgs
         ? p.imgs.map((src, k) => `<img src="${src}" alt="${p.title[lang]} — ${k + 1}" loading="lazy">`).join('')
         : t('modal.ph').map(x => `<div class="g" style="${artStyle(p.art)}">${x}</div>`).join(''));
   }
