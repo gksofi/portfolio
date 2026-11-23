@@ -19,7 +19,7 @@ const I18N = {
     'work.title': 'trabajos', 'work.sub': 'selección de proyectos — hacé click en cada uno',
     'work.all': 'todo', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
     'work.ph': 'placeholder',
-    'work.back': '← trabajos', 'work.projects': 'proyectos',
+    'work.back': '← trabajos', 'work.projects': 'proyectos', 'work.photos': 'fotos', 'photo.close': 'cerrar ✕',
     'about.title': 'sobre mí', 'about.photo': 'tu foto acá', 'about.hi': '¡hola!',
     'about.lead': 'Soy Sofía, diseñadora multimedial. Trabajo entre el <em>movimiento</em>, el papel y la cámara.',
     'about.p1': '[Texto de ejemplo: contá de dónde sos, cómo llegaste al diseño y qué te mueve. Dos o tres líneas alcanzan.]',
@@ -31,7 +31,7 @@ const I18N = {
     'modal.role': 'rol', 'modal.tools': 'herramientas', 'modal.year': 'año',
     'modal.prev': '← anterior', 'modal.next': 'siguiente →', 'modal.close': 'cerrar ✕',
     'modal.ph': ['imagen / video 01', 'imagen 02', 'imagen / video 03'],
-    'cursor.view': 'ver proyecto', 'cursor.play': '▶ play', 'cursor.close': 'cerrar', 'cursor.hi': '¡escribime!', 'cursor.enter': 'entrar →',
+    'cursor.view': 'ver proyecto', 'cursor.play': '▶ play', 'cursor.close': 'cerrar', 'cursor.hi': '¡escribime!', 'cursor.enter': 'entrar →', 'cursor.zoom': 'ver grande',
   },
   en: {
     'nav.reel': 'reel', 'nav.work': 'work', 'nav.about': 'about', 'nav.contact': 'contact', 'nav.menu': 'menu',
@@ -47,7 +47,7 @@ const I18N = {
     'work.title': 'work', 'work.sub': 'selected projects — click to open each one',
     'work.all': 'all', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
     'work.ph': 'placeholder',
-    'work.back': '← work', 'work.projects': 'projects',
+    'work.back': '← work', 'work.projects': 'projects', 'work.photos': 'photos', 'photo.close': 'close ✕',
     'about.title': 'about me', 'about.photo': 'your photo here', 'about.hi': 'hi!',
     'about.lead': 'I’m Sofía, a multimedia designer. I work between <em>motion</em>, paper and the camera.',
     'about.p1': '[Sample text: where you’re from, how you got into design and what drives you. Two or three lines are enough.]',
@@ -59,7 +59,7 @@ const I18N = {
     'modal.role': 'role', 'modal.tools': 'tools', 'modal.year': 'year',
     'modal.prev': '← previous', 'modal.next': 'next →', 'modal.close': 'close ✕',
     'modal.ph': ['image / video 01', 'image 02', 'image / video 03'],
-    'cursor.view': 'view project', 'cursor.play': '▶ play', 'cursor.close': 'close', 'cursor.hi': 'write me!', 'cursor.enter': 'enter →',
+    'cursor.view': 'view project', 'cursor.play': '▶ play', 'cursor.close': 'close', 'cursor.hi': 'write me!', 'cursor.enter': 'enter →', 'cursor.zoom': 'view larger',
   },
 };
 
@@ -106,13 +106,6 @@ const PROJECTS = [
     art: { bg: 'linear-gradient(160deg,#ffe500 0 46%,#ff3fa4 46% 100%)', fg: '#0b0b0c', font: "'Anybody'", fv: "'wdth' 50,'wght' 900", word: 'EXCESO' },
   },
   {
-    cat: 'foto', year: '2025',
-    title: { es: 'Cuerpos Cromo', en: 'Chrome Bodies' },
-    desc: { es: 'Texto de ejemplo. Serie fotográfica con superficies espejadas, luz dura y retoque metálico.', en: 'Sample text. Photo series with mirrored surfaces, hard light and metallic retouching.' },
-    role: { es: 'Fotografía, retoque', en: 'Photography, retouching' }, tools: 'Lightroom · Photoshop',
-    art: { bg: 'conic-gradient(from 200deg at 40% 60%,#fff,#8a9099,#f5f6f8,#50555c,#e8eaed,#fff)', fg: '#0b0b0c', font: "'Instrument Serif'", style: 'italic', word: 'cromo' },
-  },
-  {
     cat: 'motion', year: '2025',
     title: { es: 'Loop Ácido', en: 'Acid Loop' },
     desc: { es: 'Texto de ejemplo. Paquete de loops animados para una marca, con formas blandas y paleta ácida.', en: 'Sample text. Set of animated loops for a brand, with soft shapes and an acid palette.' },
@@ -125,13 +118,6 @@ const PROJECTS = [
     desc: { es: 'Texto de ejemplo. Poster experimental basado en la repetición de una palabra y sus variaciones de peso.', en: 'Sample text. Experimental poster built on the repetition of a single word and its weight variations.' },
     role: { es: 'Diseño tipográfico', en: 'Type design' }, tools: 'Illustrator',
     art: { bg: '#efece4', fg: '#3a2418', font: "'Anybody'", fv: "'wdth' 150,'wght' 900", word: 'tones' },
-  },
-  {
-    cat: 'foto', year: '2025',
-    title: { es: 'Noche Lima', en: 'Lime Night' },
-    desc: { es: 'Texto de ejemplo. Fotografía nocturna con flash y gelatinas de color en la ciudad.', en: 'Sample text. Night photography with flash and color gels around the city.' },
-    role: { es: 'Fotografía', en: 'Photography' }, tools: 'Lightroom',
-    art: { bg: 'radial-gradient(circle at 50% 120%,#c6ff2e,#0b0b0c 62%)', fg: '#c6ff2e', font: "'Monoton'", word: 'noche' },
   },
   {
     cat: 'posters', year: '2024',
@@ -147,19 +133,23 @@ const PROJECTS = [
     role: { es: 'Animación tipográfica', en: 'Kinetic typography' }, tools: 'After Effects',
     art: { bg: 'linear-gradient(135deg,#d9dce1,#6d727a 40%,#f5f6f8 55%,#8a9099)', fg: '#0b0b0c', font: "'Major Mono Display'", word: 'ruido' },
   },
-  {
-    cat: 'foto', year: '2024',
-    title: { es: 'Sonrisa', en: 'Smile' },
-    desc: { es: 'Texto de ejemplo. Retratos en estudio con props, color plano y mucho humor.', en: 'Sample text. Studio portraits with props, flat color and plenty of humor.' },
-    role: { es: 'Fotografía, producción', en: 'Photography, production' }, tools: 'Lightroom · Photoshop',
-    art: { bg: '#ff2d2d', fg: '#efece4', font: "'Silkscreen'", word: 'smile' },
-  },
+];
+
+/* FOTOGRAFÍA: cada foto va suelta (no son proyectos). En trabajos.html?c=foto se ven en una grilla
+   con poco espacio y, al hacer click, se abren grandes (con flechas para pasar).
+   Para sumar fotos: agregarlas a la lista. */
+const PHOTOS = [
+  // Buenos Aires Extremo 4 (Billboard AR) — noviembre 2024
+  'assets/fotografia/01.jpg', 'assets/fotografia/02.jpg', 'assets/fotografia/03.jpg', 'assets/fotografia/04.jpg',
+  'assets/fotografia/05.jpg', 'assets/fotografia/06.jpg', 'assets/fotografia/07.jpg', 'assets/fotografia/08.jpg',
+  'assets/fotografia/09.jpg', 'assets/fotografia/10.jpg',
 ];
 
 /* Miniaturas del selector de la home (3 imágenes por categoría: adelante, atrás izq., atrás der.).
    Si una categoría no está acá, usa las imágenes de sus 3 primeros proyectos. */
 const COVERS = {
   posters: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg'],
+  foto: ['assets/fotografia/04.jpg', 'assets/fotografia/08.jpg', 'assets/fotografia/06.jpg'],
 };
 
 const CV = {
@@ -237,6 +227,13 @@ const CV = {
 
   function renderCards() {
     if (!$('#grid')) return;   // la grilla está solo en trabajos.html
+    // fotografía: fotos sueltas, grilla apretada; click = se ven grandes
+    $('#grid').classList.toggle('photo-grid', filter === 'foto');
+    if (filter === 'foto') {
+      $('#grid').innerHTML = PHOTOS.map((src, k) =>
+        `<button class="ph" data-k="${k}" data-cursor="zoom" aria-label="${t('work.photo')} ${k + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
+      return;
+    }
     $('#grid').innerHTML = PROJECTS.map((p, i) => `
       <article class="card reveal" data-cat="${p.cat}" data-photo="${p.imgs ? 1 : 0}">
         <button class="card-btn" data-cursor="view" data-i="${i}">
@@ -269,6 +266,40 @@ const CV = {
     };
     $('#grid').addEventListener('pointerover', e => { const b = e.target.closest('.card-btn'); if (b && !b.contains(e.relatedTarget)) flip(b, true); });
     $('#grid').addEventListener('pointerout', e => { const b = e.target.closest('.card-btn'); if (b && !b.contains(e.relatedTarget)) flip(b, false); });
+
+    /* visor de fotos grandes (fotografía): click en una foto, flechas / ← → para pasar, Esc o click afuera para cerrar */
+    const lb = document.createElement('div');
+    lb.className = 'lightbox'; lb.hidden = true;
+    lb.innerHTML = `<button class="lb-close label" data-cursor="close"></button>
+      <button class="lb-arrow prev" aria-label="←"><span></span></button>
+      <img class="lb-img" alt="">
+      <button class="lb-arrow next" aria-label="→"><span></span></button>
+      <span class="lb-count label"></span>`;
+    document.body.append(lb);
+    let lbK = -1;
+    const lbShow = k => {
+      lbK = (k + PHOTOS.length) % PHOTOS.length;
+      $('.lb-img', lb).src = PHOTOS[lbK];
+      $('.lb-count', lb).textContent = `${String(lbK + 1).padStart(2, '0')} / ${String(PHOTOS.length).padStart(2, '0')}`;
+      $('.lb-close', lb).textContent = t('photo.close');
+    };
+    const lbOpen = k => { lbShow(k); lb.hidden = false; document.body.classList.add('lock'); requestAnimationFrame(() => lb.classList.add('is-open')); };
+    const lbClose = () => { lb.classList.remove('is-open'); document.body.classList.remove('lock'); lbK = -1; setTimeout(() => { if (lbK < 0) lb.hidden = true; }, 250); };
+    $('#grid').addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) lbOpen(+b.dataset.k); });
+    $('.lb-close', lb).addEventListener('click', lbClose);
+    $('.lb-arrow.prev', lb).addEventListener('click', () => lbShow(lbK - 1));
+    $('.lb-arrow.next', lb).addEventListener('click', () => lbShow(lbK + 1));
+    lb.addEventListener('click', e => { if (e.target === lb && !lbSwiped) lbClose(); lbSwiped = false; });
+    addEventListener('keydown', e => {
+      if (lbK < 0) return;
+      if (e.key === 'Escape') lbClose();
+      if (e.key === 'ArrowRight') lbShow(lbK + 1);
+      if (e.key === 'ArrowLeft') lbShow(lbK - 1);
+    });
+    // deslizar con el dedo en el visor
+    let lx = null, lbSwiped = false;
+    lb.addEventListener('pointerdown', e => { lx = e.clientX; lbSwiped = false; });
+    lb.addEventListener('pointerup', e => { if (lx === null) return; const dx = e.clientX - lx; lx = null; if (Math.abs(dx) > 50) { lbSwiped = true; lbShow(lbK + (dx < 0 ? 1 : -1)); } });
   }
 
   function renderCV() {
@@ -306,9 +337,12 @@ const CV = {
   /* ---------- página de categoría: título, cantidad y pestañas ---------- */
   function renderCatPage() {
     if (!$('#catTitle')) return;
-    const n = filter === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === filter).length;
-    split($('#catTitle'), filter === 'all' ? t('work.all') : catLabel(filter));
-    $('#catCount').textContent = `(${String(n).padStart(2, '0')} ${t('work.projects')})`;
+    const n = filter === 'foto' ? PHOTOS.length : filter === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === filter).length;
+    const title = filter === 'all' ? t('work.all') : catLabel(filter);
+    split($('#catTitle'), title);
+    // palabras largas ("fotografía", "photography") van más chicas para que entren en una línea
+    $('#catTitle').style.setProperty('--fit', `${Math.min(15, 105 / title.length).toFixed(2)}vw`);
+    $('#catCount').textContent = `(${String(n).padStart(2, '0')} ${t(filter === 'foto' ? 'work.photos' : 'work.projects')})`;
     $('#catBack').href = 'index.html' + (filter === 'all' ? '' : `?c=${filter}`) + '#trabajos';
     $('#catTabs').innerHTML = ['all', ...CATS].map(c =>
       `<a href="trabajos.html${c === 'all' ? '' : `?c=${c}`}" class="${c === filter ? 'on' : ''}">${c === 'all' ? t('work.all') : catLabel(c)}</a>`).join('');
