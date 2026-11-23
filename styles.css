@@ -319,7 +319,6 @@ ul { list-style: none; }
   position: absolute; z-index: 2;
   left: var(--sx, 7vw); top: var(--sy, 15vh); width: var(--sw, 86vw); height: var(--sh, 48vw);
   opacity: 0; pointer-events: none; transition: opacity .6s;
-  box-shadow: 0 24px 70px rgba(20, 22, 26, .3);
 }
 .reel-x.is-open .reel-stage { opacity: 1; pointer-events: auto; cursor: pointer; }
 .reel-poster, .reel-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }

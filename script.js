@@ -317,15 +317,15 @@ const CV = {
 
   const reelTick = (() => {
     if (!reelSec) return () => {};
-    const cvs = $('#reelParticles'), poster = $('#reelPoster');
+    const cvs = $('#reelParticles'), poster = $('#reelPoster'), box = $('.reel-sticky');
     const gl = cvs.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false });
 
     // rectángulo donde se arma el reel
     let rect = { x: 0, y: 0, w: 0, h: 0 };
     function layout() {
-      const W = innerWidth, H = innerHeight;
-      const w = Math.min(W * .86, H * .72 * 16 / 9), h = w * 9 / 16;
-      rect = { x: (W - w) / 2, y: (H - h) / 2 + H * .03, w, h };
+      // el reel formado ocupa toda la pantalla (la imagen se recorta tipo "cover", sin deformarse)
+      const W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight;
+      rect = { x: 0, y: 0, w: W, h: H };
       reelSec.style.setProperty('--sx', rect.x + 'px'); reelSec.style.setProperty('--sy', rect.y + 'px');
       reelSec.style.setProperty('--sw', rect.w + 'px'); reelSec.style.setProperty('--sh', rect.h + 'px');
     }
@@ -382,13 +382,13 @@ const CV = {
         vUV = aUV; vCol = aCol; vK = k;
       }`;
     const FS = `precision mediump float;
-      uniform sampler2D uImg; uniform float uHasImg;
+      uniform sampler2D uImg; uniform float uHasImg; uniform vec4 uCrop;
       varying vec2 vUV; varying vec3 vCol; varying float vK;
       void main(){
         // sueltas: granos redondos; ya formando la imagen: cuadraditos que se tocan
         vec2 c = gl_PointCoord - .5;
         if (vK < .55 && dot(c, c) > .25) discard;
-        vec3 img = mix(vCol, texture2D(uImg, vUV).rgb, uHasImg);
+        vec3 img = mix(vCol, texture2D(uImg, uCrop.xy + vUV * uCrop.zw).rgb, uHasImg);
         gl_FragColor = vec4(mix(vCol, img, smoothstep(.25, .95, vK)), 1.);
       }`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
@@ -416,11 +416,17 @@ const CV = {
     let N = 0, cols = 0, built = false, dpr = 1;
     function build() {
       layout();
-      const W = innerWidth, H = innerHeight;
+      const W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight;
       dpr = Math.min(devicePixelRatio || 1, 1.5);
       cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
       gl.viewport(0, 0, cvs.width, cvs.height);
-      cols = W < 700 ? 190 : 290; const rows = Math.round(cols * 9 / 16); N = cols * rows;
+      // grilla con la forma de la pantalla y más o menos la misma cantidad de partículas que antes
+      const target = W < 700 ? 20000 : 47000;
+      cols = Math.max(40, Math.round(Math.sqrt(target * W / H))); const rows = Math.max(40, Math.round(cols * H / W)); N = cols * rows;
+      // recorte "cover" de la portada 16:9 para que llene la pantalla sin deformarse
+      const a = W / H, IMG = 16 / 9;
+      if (a > IMG) { const s = IMG / a; gl.uniform4f(U('uCrop'), 0, (1 - s) / 2, 1, s); }
+      else { const s = a / IMG; gl.uniform4f(U('uCrop'), (1 - s) / 2, 0, s, 1); }
       const start = new Float32Array(N * 2), uv = new Float32Array(N * 2), col = new Float32Array(N * 3), rr = new Float32Array(N * 2);
       const sc = 2.3 / H, THR = .57;
       for (let i = 0; i < N; i++) {
