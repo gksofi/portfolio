@@ -689,6 +689,10 @@ ul { list-style: none; }
 .m-gallery.photos { grid-template-columns: repeat(2, 1fr); }
 .m-gallery.photos img { width: 100%; height: auto; display: block; border-radius: 12px; }
 @media (max-width: 600px) { .m-gallery.photos { grid-template-columns: 1fr; } }
+/* proyecto con video: video vertical arriba, capturas de a tres abajo */
+.m-gallery.with-video { grid-template-columns: repeat(3, 1fr); }
+.m-video { grid-column: 1 / -1; justify-self: center; width: auto; max-width: 100%; max-height: 80vh; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; }
+@media (max-width: 600px) { .m-gallery.with-video { grid-template-columns: repeat(2, 1fr); } }
 /* foto real dentro de una tarjeta o un cuadrado del selector */
 .art > img, .sq > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .art > img + .art-tag { z-index: 1; }

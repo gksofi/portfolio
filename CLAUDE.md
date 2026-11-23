@@ -106,7 +106,12 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   fotos sueltas en `PHOTOS` (10 de Buenos Aires Extremo 4 / Billboard AR, nov 2024, en `assets/fotografia/`, de su post
   de Instagram); en `trabajos.html?c=foto` se ven en grilla de 4 con 6 px de separación y click = visor grande
   (`.lightbox`, flechas, ← →, Esc, deslizar). Miniatura del selector `COVERS.foto` = fotos 08 (Mundo Grosso, adelante), 04 (confeti), 06.
-  Se borraron los 3 proyectos inventados de foto. Los demás proyectos siguen inventados
+  Se borraron los 3 proyectos inventados de foto. **Motion real**: "Lemon — Tarjeta de crédito" (animación 3D para el
+  lanzamiento de la tarjeta de Lemon Cash, TikTok de @lemonapp_ar, ene 2026). Video propio en `assets/lemon/lemon.mp4`
+  (H.264 576×1024; la versión 720p de TikTok es H.265 y no anda en todos los navegadores) + 6 capturas `01–06.jpg`.
+  Campo `video` en `PROJECTS`: en el modal va arriba (con controles, sin autoplay) y se pausa al cerrar. `COVERS.motion` = 01, 05, 06.
+  Herramientas: `[completar]` (preguntarle). El server local ahora sirve `.mp4` con soporte de rangos (para poder adelantar).
+  Los demás proyectos siguen inventados
   (textos "Texto de ejemplo", arte generado con CSS). Para sumar uno real: agregar `imgs: [...]` (la 1.ª = miniatura;
   en el modal se ven todas, de a dos). Las miniaturas del selector de la home se eligen en `COVERS` (posters = imágenes 1–3 de Ethel Cain).
 - `CV` (años "20XX", lugares entre corchetes), bio (`about.p1/p2`), foto de "sobre mí", `cv.pdf`.

@@ -70,6 +70,19 @@ const I18N = {
 const PROJECTS = [
   {
     cat: 'motion', year: '2026',
+    title: { es: 'Lemon — Tarjeta de crédito', en: 'Lemon — Credit Card' },
+    desc: {
+      es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash. Una pieza oscura y metálica que recorre la tarjeta en primerísimos planos —el bitcoin en relieve, el filo naranja, el emblema del limón— hasta una lluvia de monedas que presenta la tarjeta y cierra con la marca.',
+      en: 'A 3D animation for the launch of the Lemon Cash credit card. A dark, metallic piece that travels across the card in extreme close-ups — the embossed bitcoin, the orange edge, the lemon emblem — into a rain of coins that reveals the card and ends on the brand.',
+    },
+    role: { es: 'Animación 3D', en: '3D animation' }, tools: '[completar]',
+    video: 'assets/lemon/lemon.mp4',
+    imgs: ['assets/lemon/01.jpg', 'assets/lemon/02.jpg', 'assets/lemon/03.jpg',
+           'assets/lemon/04.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
+    art: { bg: '#0b0b0c', fg: '#00f076', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'LEMON' },
+  },
+  {
+    cat: 'motion', year: '2026',
     title: { es: 'Glitch Season', en: 'Glitch Season' },
     desc: { es: 'Texto de ejemplo. Secuencia de títulos animada con tipografía rota, ruido digital y loops cortos pensados para redes.', en: 'Sample text. Animated title sequence with broken type, digital noise and short loops made for social.' },
     role: { es: 'Dirección de arte, animación', en: 'Art direction, animation' }, tools: 'After Effects · Premiere',
@@ -150,6 +163,7 @@ const PHOTOS = [
 const COVERS = {
   posters: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg'],
   foto: ['assets/fotografia/08.jpg', 'assets/fotografia/04.jpg', 'assets/fotografia/06.jpg'],
+  motion: ['assets/lemon/01.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
 };
 
 const CV = {
@@ -415,9 +429,12 @@ const CV = {
     $('#mTools').textContent = p.tools;
     const gal = $('#mGallery');
     gal.classList.toggle('photos', !!p.imgs);
-    gal.innerHTML = p.imgs
-      ? p.imgs.map((src, k) => `<img src="${src}" alt="${p.title[lang]} — ${k + 1}" loading="lazy">`).join('')
-      : t('modal.ph').map(x => `<div class="g" style="${artStyle(p.art)}">${x}</div>`).join('');
+    gal.classList.toggle('with-video', !!p.video);
+    // si tiene video: arriba el video (sin autoplay, con controles) y abajo las capturas
+    gal.innerHTML = (p.video ? `<video class="m-video" src="${p.video}" poster="${p.imgs?.[0] || ''}" controls playsinline preload="metadata"></video>` : '')
+      + (p.imgs
+        ? p.imgs.map((src, k) => `<img src="${src}" alt="${p.title[lang]} — ${k + 1}" loading="lazy">`).join('')
+        : t('modal.ph').map(x => `<div class="g" style="${artStyle(p.art)}">${x}</div>`).join(''));
   }
   function openModal(i) {
     current = i; fillModal();
@@ -430,6 +447,7 @@ const CV = {
   function closeModal() {
     modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lock');
+    $$('video', modal).forEach(v => v.pause());   // que no siga sonando el video al cerrar
     current = -1;
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
