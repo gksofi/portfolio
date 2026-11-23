@@ -65,7 +65,8 @@ const I18N = {
 
 /* cat: 'motion' | 'posters' | 'foto'
    art: cómo se ve el placeholder (fondo, color, palabra y tipografía).
-   Cuando tengas imágenes, se puede cambiar por una foto real. */
+   imgs: (opcional) fotos reales del proyecto. La primera es la miniatura; al abrirlo se ven todas.
+   Si un proyecto tiene imgs, se usan en vez del placeholder. */
 const PROJECTS = [
   {
     cat: 'motion', year: '2026',
@@ -73,6 +74,17 @@ const PROJECTS = [
     desc: { es: 'Texto de ejemplo. Secuencia de títulos animada con tipografía rota, ruido digital y loops cortos pensados para redes.', en: 'Sample text. Animated title sequence with broken type, digital noise and short loops made for social.' },
     role: { es: 'Dirección de arte, animación', en: 'Art direction, animation' }, tools: 'After Effects · Premiere',
     art: { bg: 'repeating-linear-gradient(0deg,#0b0b0c 0 7px,#1d1d22 7px 9px)', fg: '#c6ff2e', font: "'Rubik Glitch'", word: 'glitch' },
+  },
+  {
+    cat: 'posters', year: '2025',
+    title: { es: 'Ethel Cain', en: 'Ethel Cain' },
+    desc: {
+      es: 'Serie de cuatro posters inspirados en la música de Ethel Cain y su disco Preacher’s Daughter. Encaje, piel de ciervo, papel en relieve y caligrafía, en una paleta cálida y gastada de gótico americano.',
+      en: 'A series of four posters inspired by Ethel Cain’s music and her album Preacher’s Daughter. Lace, deer hide, embossed paper and calligraphy in a warm, worn Southern Gothic palette.',
+    },
+    role: { es: 'Diseño de posters, tipografía', en: 'Poster design, typography' }, tools: 'Photoshop',
+    imgs: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg', 'assets/ethel-cain/04.jpg'],
+    art: { bg: '#efe6d8', fg: '#7a5a3a', font: "'Pinyon Script'", word: 'Ethel Cain' },
   },
   {
     cat: 'posters', year: '2026',
@@ -131,6 +143,12 @@ const PROJECTS = [
     art: { bg: '#ff2d2d', fg: '#efece4', font: "'Silkscreen'", word: 'smile' },
   },
 ];
+
+/* Miniaturas del selector de la home (3 imágenes por categoría: adelante, atrás izq., atrás der.).
+   Si una categoría no está acá, usa las imágenes de sus 3 primeros proyectos. */
+const COVERS = {
+  posters: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg'],
+};
 
 const CV = {
   exp: [
@@ -208,12 +226,12 @@ const CV = {
   function renderCards() {
     if (!$('#grid')) return;   // la grilla está solo en trabajos.html
     $('#grid').innerHTML = PROJECTS.map((p, i) => `
-      <article class="card reveal" data-cat="${p.cat}">
+      <article class="card reveal" data-cat="${p.cat}" data-photo="${p.imgs ? 1 : 0}">
         <button class="card-btn" data-cursor="view" data-i="${i}">
           <span class="art liquid" data-liquid="30" style="${artStyle(p.art)}">
-            <span class="art-word" style="${wordStyle(p.art)}">${p.art.word}</span>
+            ${p.imgs ? `<img src="${p.imgs[0]}" alt="${p.title[lang]}" loading="lazy">`
+                     : `<span class="art-word" style="${wordStyle(p.art)}">${p.art.word}</span><span class="art-ph">${t('work.ph')}</span>`}
             <span class="art-tag">${String(i + 1).padStart(2, '0')}</span>
-            <span class="art-ph">${t('work.ph')}</span>
           </span>
           <span class="card-meta">
             <span class="card-title">${p.title[lang]}</span>
@@ -250,9 +268,11 @@ const CV = {
       const show = filter === 'all' || c.dataset.cat === filter;
       c.hidden = !show;
       if (show) {
-        const s = filter === 'all' ? SPANS[k % SPANS.length] : [7, 5, 12][k % 3];
+        let s = filter === 'all' ? SPANS[k % SPANS.length] : [5, 7, 12][k % 3];
+        const photo = c.dataset.photo === '1';
+        if (photo) s = Math.min(s, 6);           // con foto real: vertical (como los posters) y no gigante
         c.style.setProperty('--span', s);
-        c.classList.toggle('tall', s === 5 || s === 4);
+        c.classList.toggle('tall', photo || s === 5 || s === 4);
         k++;
       }
     });
@@ -281,9 +301,12 @@ const CV = {
   }
   function showSel(dir = 0) {
     const c = CATS[selPos];
-    const imgs = PROJECTS.filter(p => p.cat === c).slice(0, 3).map(p => p.art);
+    // cada imagen es una foto (texto con la ruta) o un placeholder (objeto art)
+    const imgs = COVERS[c] ? [...COVERS[c]] : PROJECTS.filter(p => p.cat === c).slice(0, 3).map(p => p.imgs ? p.imgs[0] : p.art);
     while (imgs.length < 3) imgs.push(imgs[0]);
-    const sq = (a, cls) => `<span class="sq ${cls}" style="${artStyle(a)}"><span class="art-word" style="${wordStyle(a)}">${a.word}</span></span>`;
+    const sq = (a, cls) => typeof a === 'string'
+      ? `<span class="sq ${cls}"><img src="${a}" alt=""></span>`
+      : `<span class="sq ${cls}" style="${artStyle(a)}"><span class="art-word" style="${wordStyle(a)}">${a.word}</span></span>`;
     const b = document.createElement('a');
     b.className = 'bundle' + (dir ? ' is-in' : '');
     b.href = `trabajos.html?c=${c}`; b.dataset.cursor = 'enter';
@@ -325,11 +348,16 @@ const CV = {
     $('#mYear').textContent = p.year;
     $('#mYear2').textContent = p.year;
     const hero = $('#mHero'); hero.setAttribute('style', artStyle(p.art));
+    hero.hidden = !!p.imgs;   // con fotos reales no hace falta el placeholder grande: se ven todas en la galería
     const w = $('#mWord'); w.textContent = p.art.word; w.setAttribute('style', wordStyle(p.art));
     $('#mDesc').textContent = p.desc[lang];
     $('#mRole').textContent = p.role[lang];
     $('#mTools').textContent = p.tools;
-    $('#mGallery').innerHTML = t('modal.ph').map(x => `<div class="g" style="${artStyle(p.art)}">${x}</div>`).join('');
+    const gal = $('#mGallery');
+    gal.classList.toggle('photos', !!p.imgs);
+    gal.innerHTML = p.imgs
+      ? p.imgs.map((src, k) => `<img src="${src}" alt="${p.title[lang]} — ${k + 1}" loading="lazy">`).join('')
+      : t('modal.ph').map(x => `<div class="g" style="${artStyle(p.art)}">${x}</div>`).join('');
   }
   function openModal(i) {
     current = i; fillModal();

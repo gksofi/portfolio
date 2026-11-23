@@ -97,7 +97,10 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   compu **2560×1920 (4:3)** con el nombre en el 60 % central del alto y 90 % del ancho; celular **1080×2340**.
   Al recibirlas: sacar el recorte de bordes del shader (`CX0…CY1`) si no hace falta y cargar una u otra según la pantalla.
 - Reel 2026 (link de YouTube nuevo).
-- `PROJECTS`: 9 proyectos inventados (títulos, textos "Texto de ejemplo", arte generado con CSS). Faltan imágenes reales.
+- `PROJECTS`: el **primero real** es "Ethel Cain" (posters, 4 imágenes en `assets/ethel-cain/`, bajadas del carrusel de
+  Pinterest de Sofía; año 2025 y herramienta "Photoshop" supuestos, a confirmar). Los otros 9 siguen inventados
+  (textos "Texto de ejemplo", arte generado con CSS). Para sumar uno real: agregar `imgs: [...]` (la 1.ª = miniatura;
+  en el modal se ven todas, de a dos). Las miniaturas del selector de la home se eligen en `COVERS` (posters = imágenes 1–3 de Ethel Cain).
 - `CV` (años "20XX", lugares entre corchetes), bio (`about.p1/p2`), foto de "sobre mí", `cv.pdf`.
 - Contacto: `hola@tumail.com`, `@tuusuario`, `/in/tuusuario` (en `index.html`).
 - Publicar: todavía no (plugin de Netlify instalado, sin autorizar).
