@@ -73,8 +73,10 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    Flechas triangulares (y ← → / deslizar) cambian de categoría con la "animación B": lo viejo se desenfoca en el lugar,
    lo nuevo enfoca y las de atrás se abren desde atrás; el nombre grande de la categoría entra junto con el de adelante.
    Click en el paquete → `trabajos.html?c=…`. Volver ("← trabajos") regresa a `index.html?c=…#trabajos` con esa categoría elegida.
-   **`trabajos.html`** (fondo lima): título grande de la categoría, cantidad, pestañas todo/motion/posters/fotografía,
-   grilla de tarjetas (`SPANS`) y **modal** lateral (anterior/siguiente respeta la categoría). Link directo:
+   **`trabajos.html`** (**fondo blanco**): título grande de la categoría, cantidad, pestañas todo/motion/posters/fotografía,
+   grilla de tarjetas (`SPANS`, espacios chicos entre proyectos; tarjetas con fotos = verticales 4:5).
+   **Hover** en tarjetas: sin giro ni distorsión líquida; si el proyecto tiene `imgs`, las fotos se cambian rápido
+   (`FLIP_MS = 170` ms) y al salir vuelve a la primera. Click → **modal** lateral (anterior/siguiente respeta la categoría). Link directo:
    `trabajos.html#proyecto-3` (si llega `index.html#proyecto-3`, redirige a la categoría del proyecto).
 5. **Sobre mí + CV** (`#sobre`, fondo crema): "sobre mí" repetido en cascada (como el póster "tones"), foto placeholder
    con cinta, bio, botón "descargar cv" (`cv.pdf`, **no existe todavía**), columnas desde `CV`.

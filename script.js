@@ -228,7 +228,7 @@ const CV = {
     $('#grid').innerHTML = PROJECTS.map((p, i) => `
       <article class="card reveal" data-cat="${p.cat}" data-photo="${p.imgs ? 1 : 0}">
         <button class="card-btn" data-cursor="view" data-i="${i}">
-          <span class="art liquid" data-liquid="30" style="${artStyle(p.art)}">
+          <span class="art" style="${artStyle(p.art)}">
             ${p.imgs ? `<img src="${p.imgs[0]}" alt="${p.title[lang]}" loading="lazy">`
                      : `<span class="art-word" style="${wordStyle(p.art)}">${p.art.word}</span><span class="art-ph">${t('work.ph')}</span>`}
             <span class="art-tag">${String(i + 1).padStart(2, '0')}</span>
@@ -241,6 +241,22 @@ const CV = {
       </article>`).join('');
     applyFilter();
     observeReveals();
+  }
+
+  /* hover en una tarjeta con fotos: las fotos del proyecto se van cambiando rápido; al salir vuelve a la primera */
+  const FLIP_MS = 170;
+  if ($('#grid')) {
+    const flip = (btn, on) => {
+      const p = PROJECTS[+btn.dataset.i], img = $('img', btn);
+      clearInterval(btn._flip);
+      if (!p.imgs || !img) return;
+      if (!on) { img.src = p.imgs[0]; return; }
+      p.imgs.forEach(src => { const pre = new Image(); pre.src = src; });   // que no titile la primera vuelta
+      let k = 0;
+      btn._flip = setInterval(() => { k = (k + 1) % p.imgs.length; img.src = p.imgs[k]; }, reduce ? 900 : FLIP_MS);
+    };
+    $('#grid').addEventListener('pointerover', e => { const b = e.target.closest('.card-btn'); if (b && !b.contains(e.relatedTarget)) flip(b, true); });
+    $('#grid').addEventListener('pointerout', e => { const b = e.target.closest('.card-btn'); if (b && !b.contains(e.relatedTarget)) flip(b, false); });
   }
 
   function renderCV() {
