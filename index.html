@@ -97,16 +97,12 @@
     </div>
   </section>
 
-  <!-- TRABAJOS: selector por categoría. Cada categoría es un "paquete" de 3 imágenes
-       (1 adelante, 2 atrás borrosas). Las flechas cambian de categoría; click = entra a trabajos.html -->
-  <section class="work-sel" id="trabajos">
+  <!-- TRABAJOS: todo junto en un mosaico (fondo negro) con su propia barra de filtros por etiqueta.
+       Las piezas y etiquetas salen de PROJECTS y PHOTOS (script.js). -->
+  <section class="work-mosaic" id="trabajos">
     <h2 class="sr" data-i18n="work.title">trabajos</h2>
-    <div class="sel-row">
-      <button class="sel-arrow prev" id="selPrev" aria-label="Anterior / Previous"><span></span></button>
-      <div class="sel-stage" id="selStage"></div>
-      <button class="sel-arrow next" id="selNext" aria-label="Siguiente / Next"><span></span></button>
-    </div>
-    <h3 class="sel-cat" id="selCat" aria-live="polite">motion</h3>
+    <nav class="work-tabs" id="workTabs" aria-label="Filtrar trabajos"></nav>
+    <div class="mosaic" id="mosaic"></div>
   </section>
 
   <!-- SOBRE MÍ + CV -->
@@ -165,6 +161,33 @@
   <span class="label" data-i18n="footer.made">hecho con exceso ✶</span>
   <a href="#inicio" class="label swap-word" data-i18n="footer.top">volver arriba ↑</a>
 </footer>
+
+<!-- MODAL DE PROYECTO -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-top">
+      <span class="label" id="mNum"></span>
+      <button class="m-close label" id="mClose" data-cursor="close" data-i18n="modal.close">cerrar ✕</button>
+    </div>
+    <div class="m-vid" id="mVideo" hidden></div>
+    <h3 class="m-title swap" id="mTitle" data-split></h3>
+    <div class="m-tags"><span class="tag" id="mCat"></span><span class="tag" id="mYear"></span></div>
+    <div class="m-hero liquid" data-liquid="34" id="mHero"><span class="art-word" id="mWord"></span></div>
+    <div class="m-body">
+      <p class="m-desc" id="mDesc"></p>
+      <dl class="m-meta">
+        <div><dt class="label" data-i18n="modal.role">rol</dt><dd id="mRole"></dd></div>
+        <div><dt class="label" data-i18n="modal.tools">herramientas</dt><dd id="mTools"></dd></div>
+        <div><dt class="label" data-i18n="modal.year">año</dt><dd id="mYear2"></dd></div>
+      </dl>
+    </div>
+    <div class="m-gallery" id="mGallery"></div>
+    <div class="m-nav">
+      <button class="m-prev" id="mPrev" data-i18n="modal.prev">← anterior</button>
+      <button class="m-next" id="mNext" data-i18n="modal.next">siguiente →</button>
+    </div>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>

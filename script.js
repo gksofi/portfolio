@@ -17,7 +17,7 @@ const I18N = {
     'reel.hint': 'scrolleá para abrir ↓', 'reel.sound': '▶ ver reel',
     'reel.note': 'Acá va tu reel → reemplazá este bloque por tu video (mp4, Vimeo o YouTube).',
     'work.title': 'trabajos', 'work.sub': 'selección de proyectos — hacé click en cada uno',
-    'work.all': 'todo', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
+    'work.all': 'todos', 'tag.video': 'edición de video / motion graphics', 'tag.diseno': 'diseño', 'tag.foto': 'fotografía', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
     'work.ph': 'placeholder',
     'work.back': '← trabajos', 'work.projects': 'proyectos', 'work.photos': 'fotos', 'photo.close': 'cerrar ✕',
     'about.title': 'sobre mí', 'about.photo': 'tu foto acá', 'about.hi': '¡hola!',
@@ -45,7 +45,7 @@ const I18N = {
     'reel.hint': 'scroll to open ↓', 'reel.sound': '▶ play reel',
     'reel.note': 'Your reel goes here → replace this block with your video (mp4, Vimeo or YouTube).',
     'work.title': 'work', 'work.sub': 'selected projects — click to open each one',
-    'work.all': 'all', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
+    'work.all': 'all', 'tag.video': 'video editing / motion graphics', 'tag.diseno': 'design', 'tag.foto': 'photography', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
     'work.ph': 'placeholder',
     'work.back': '← work', 'work.projects': 'projects', 'work.photos': 'photos', 'photo.close': 'close ✕',
     'about.title': 'about me', 'about.photo': 'your photo here', 'about.hi': 'hi!',
@@ -63,13 +63,13 @@ const I18N = {
   },
 };
 
-/* cat: 'motion' | 'posters' | 'foto'
+/* tags: etiquetas del proyecto (puede tener varias): 'video' (edición de video / motion graphics) | 'diseno' | 'foto'
    art: cómo se ve el placeholder (fondo, color, palabra y tipografía).
    imgs: (opcional) fotos reales del proyecto. La primera es la miniatura; al abrirlo se ven todas.
    Si un proyecto tiene imgs, se usan en vez del placeholder. */
 const PROJECTS = [
   {
-    cat: 'motion', year: '2026',
+    tags: ['video'], year: '2026',
     title: { es: 'Lemon — Tarjeta de crédito', en: 'Lemon — Credit Card' },
     desc: {
       es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash.',
@@ -82,14 +82,7 @@ const PROJECTS = [
     art: { bg: '#0b0b0c', fg: '#00f076', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'LEMON' },
   },
   {
-    cat: 'motion', year: '2026',
-    title: { es: 'Glitch Season', en: 'Glitch Season' },
-    desc: { es: 'Texto de ejemplo. Secuencia de títulos animada con tipografía rota, ruido digital y loops cortos pensados para redes.', en: 'Sample text. Animated title sequence with broken type, digital noise and short loops made for social.' },
-    role: { es: 'Dirección de arte, animación', en: 'Art direction, animation' }, tools: 'After Effects · Premiere',
-    art: { bg: 'repeating-linear-gradient(0deg,#0b0b0c 0 7px,#1d1d22 7px 9px)', fg: '#c6ff2e', font: "'Rubik Glitch'", word: 'glitch' },
-  },
-  {
-    cat: 'posters', year: '2025',
+    tags: ['diseno'], year: '2025',
     title: { es: 'Ethel Cain', en: 'Ethel Cain' },
     desc: {
       es: 'Serie de cuatro posters inspirados en la música de Ethel Cain y su disco Preacher’s Daughter. Encaje, piel de ciervo, papel en relieve y caligrafía, en una paleta cálida y gastada de gótico americano.',
@@ -100,7 +93,7 @@ const PROJECTS = [
     art: { bg: '#efe6d8', fg: '#7a5a3a', font: "'Pinyon Script'", word: 'Ethel Cain' },
   },
   {
-    cat: 'posters', year: '2025',
+    tags: ['diseno'], year: '2025',
     title: { es: 'La Buena Fortuna', en: 'La Buena Fortuna' },
     desc: {
       es: 'Posters para el cuarto de la protagonista en el videoclip de «La Buena Fortuna» de Avril Lerman, pensados para darle vida al set y sumar capas al universo del video. Una estética Y2K de revista adolescente —maneki-neko, galletas de la fortuna, burbujas, stickers holográficos y estrellas— en la paleta turquesa y naranja de la escenografía. También diseñé la revista y las piezas de papel que aparecen en escena.',
@@ -110,41 +103,6 @@ const PROJECTS = [
     imgs: ['assets/la-buena-fortuna/01.jpg', 'assets/la-buena-fortuna/02.jpg', 'assets/la-buena-fortuna/03.jpg',
            'assets/la-buena-fortuna/04.jpg', 'assets/la-buena-fortuna/05.jpg', 'assets/la-buena-fortuna/06.jpg'],
     art: { bg: '#8fd8dc', fg: '#e8562a', font: "'Bagel Fat One'", word: 'AVRU' },
-  },
-  {
-    cat: 'posters', year: '2026',
-    title: { es: 'Exceso / Abundancia', en: 'Excess / Abundance' },
-    desc: { es: 'Texto de ejemplo. Serie de posters tipográficos que juegan con la saturación de mensajes, colores y capas.', en: 'Sample text. Typographic poster series playing with saturation of messages, colors and layers.' },
-    role: { es: 'Diseño gráfico', en: 'Graphic design' }, tools: 'Illustrator · Photoshop',
-    art: { bg: 'linear-gradient(160deg,#ffe500 0 46%,#ff3fa4 46% 100%)', fg: '#0b0b0c', font: "'Anybody'", fv: "'wdth' 50,'wght' 900", word: 'EXCESO' },
-  },
-  {
-    cat: 'motion', year: '2025',
-    title: { es: 'Loop Ácido', en: 'Acid Loop' },
-    desc: { es: 'Texto de ejemplo. Paquete de loops animados para una marca, con formas blandas y paleta ácida.', en: 'Sample text. Set of animated loops for a brand, with soft shapes and an acid palette.' },
-    role: { es: 'Motion design', en: 'Motion design' }, tools: 'After Effects · Cinema 4D',
-    art: { bg: 'radial-gradient(circle at 28% 32%,#ff3fa4 0 22%,transparent 23%),radial-gradient(circle at 72% 70%,#c6ff2e 0 26%,transparent 27%),#2340ff', fg: '#ffe500', font: "'Bagel Fat One'", word: 'loop' },
-  },
-  {
-    cat: 'posters', year: '2025',
-    title: { es: 'Tones', en: 'Tones' },
-    desc: { es: 'Texto de ejemplo. Poster experimental basado en la repetición de una palabra y sus variaciones de peso.', en: 'Sample text. Experimental poster built on the repetition of a single word and its weight variations.' },
-    role: { es: 'Diseño tipográfico', en: 'Type design' }, tools: 'Illustrator',
-    art: { bg: '#efece4', fg: '#3a2418', font: "'Anybody'", fv: "'wdth' 150,'wght' 900", word: 'tones' },
-  },
-  {
-    cat: 'posters', year: '2024',
-    title: { es: 'Forever Young', en: 'Forever Young' },
-    desc: { es: 'Texto de ejemplo. Afiche para un ciclo de música, mezclando caligrafía con fotografía intervenida.', en: 'Sample text. Poster for a music series, mixing calligraphy with altered photography.' },
-    role: { es: 'Diseño gráfico, lettering', en: 'Graphic design, lettering' }, tools: 'Photoshop · Procreate',
-    art: { bg: 'linear-gradient(180deg,#5b6b2c,#2e3a14)', fg: '#ffb6dd', font: "'Pinyon Script'", word: 'Forever' },
-  },
-  {
-    cat: 'motion', year: '2024',
-    title: { es: 'Ruido Blanco', en: 'White Noise' },
-    desc: { es: 'Texto de ejemplo. Lyric video con tipografía cinética sincronizada al ritmo de la canción.', en: 'Sample text. Lyric video with kinetic type synced to the beat of the song.' },
-    role: { es: 'Animación tipográfica', en: 'Kinetic typography' }, tools: 'After Effects',
-    art: { bg: 'linear-gradient(135deg,#d9dce1,#6d727a 40%,#f5f6f8 55%,#8a9099)', fg: '#0b0b0c', font: "'Major Mono Display'", word: 'ruido' },
   },
 ];
 
@@ -157,14 +115,6 @@ const PHOTOS = [
   'assets/fotografia/05.jpg', 'assets/fotografia/06.jpg', 'assets/fotografia/07.jpg', 'assets/fotografia/08.jpg',
   'assets/fotografia/09.jpg', 'assets/fotografia/10.jpg',
 ];
-
-/* Miniaturas del selector de la home (3 imágenes por categoría: adelante, atrás izq., atrás der.).
-   Si una categoría no está acá, usa las imágenes de sus 3 primeros proyectos. */
-const COVERS = {
-  posters: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg'],
-  foto: ['assets/fotografia/08.jpg', 'assets/fotografia/04.jpg', 'assets/fotografia/06.jpg'],
-  motion: ['assets/lemon/01.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
-};
 
 const CV = {
   exp: [
@@ -224,97 +174,119 @@ const CV = {
       else el.textContent = v;
     });
     $$('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
-    renderTapes(); renderCards(); renderCV(); renderSelLabel(); renderCatPage();
+    renderMosaic(); renderCV();
     if (current > -1) fillModal();
   }
 
-  function renderTapes() {
-    const make = words => words.map(w => w.startsWith('*') ? `<em>${w.slice(1)}</em><span>✶</span>` : `<span>${w}</span><span>✶</span>`).join('');
-    const a = make([...t('tape.a'), ...t('tape.a')]), b = make([...t('tape.b'), ...t('tape.b'), ...t('tape.b')]);
-    $$('.tape-a .tape-track').forEach(el => el.innerHTML = a);
-    $$('.tape-b .tape-track').forEach(el => el.innerHTML = b);
-  }
 
-  const catLabel = c => t(c === 'foto' ? 'work.photo' : 'work.' + c);
+  const TAGS = ['video', 'diseno', 'foto'];
+  const tagLabel = c => t('tag.' + c);
   const artStyle = a => `--bg:${a.bg};--fg:${a.fg}`;
   const wordStyle = a => `font-family:${a.font};${a.fv ? `font-variation-settings:${a.fv};` : ''}${a.style ? `font-style:${a.style};` : ''}`;
 
-  function renderCards() {
-    if (!$('#grid')) return;   // la grilla está solo en trabajos.html
-    // fotografía: fotos sueltas, grilla apretada; click = se ven grandes
-    $('#grid').classList.toggle('photo-grid', filter === 'foto');
-    if (filter === 'foto') {
-      $('#grid').innerHTML = PHOTOS.map((src, k) =>
-        `<button class="ph" data-k="${k}" data-cursor="zoom" aria-label="${t('work.photo')} ${k + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
-      return;
-    }
-    $('#grid').innerHTML = PROJECTS.map((p, i) => `
-      <article class="card reveal" data-cat="${p.cat}" data-photo="${p.imgs ? 1 : 0}">
-        <button class="card-btn" data-cursor="view" data-i="${i}">
-          <span class="art" style="${artStyle(p.art)}">
-            ${p.imgs ? `<img src="${p.imgs[0]}" alt="${p.title[lang]}" loading="lazy">`
-                     : `<span class="art-word" style="${wordStyle(p.art)}">${p.art.word}</span><span class="art-ph">${t('work.ph')}</span>`}
-            <span class="art-tag">${String(i + 1).padStart(2, '0')}</span>
-          </span>
-          <span class="card-meta">
-            <span class="card-title">${p.title[lang]}</span>
-            <span class="card-cat label">${catLabel(p.cat)} · ${p.year}</span>
-          </span>
-        </button>
-      </article>`).join('');
-    applyFilter();
-    observeReveals();
+  /* ---------- trabajos: mosaico con todo junto + barra de filtros ----------
+     Cada pieza del mosaico es una imagen (o el video) de un proyecto, o una foto suelta.
+     Se mezclan de forma pareja para que no queden juntas todas las de un mismo proyecto.
+     Filtro: ?c=video | diseno | foto en la dirección (o tocando las pastillas). */
+  const mosaic = $('#mosaic');
+  const urlTag = new URLSearchParams(location.search).get('c');
+  let filter = TAGS.includes(urlTag) ? urlTag : 'all';
+  const groups = PROJECTS.filter(p => p.imgs).map(p => {
+    const i = PROJECTS.indexOf(p);
+    const items = p.imgs.map((src, k) => ({ kind: 'proj', i, src, k, tags: p.tags }));
+    // con video: el video va en lugar de la primera imagen (que es su portada), así no se repite
+    if (p.video) items[0] = { kind: 'video', i, src: p.video, poster: p.imgs[0], tags: p.tags };
+    return items;
+  });
+  groups.push(PHOTOS.map((src, k) => ({ kind: 'photo', k, src, tags: ['foto'] })));
+  // repartir: cada pieza toma su lugar según qué tan avanzada está dentro de su grupo
+  const PIECES = groups.flatMap((g, gi) => g.map((it, n) => ({ ...it, pos: (n + .5 + gi * .13) / g.length })))
+    .sort((a, b) => a.pos - b.pos);
+
+  function renderMosaic() {
+    if (!mosaic) return;
+    const count = c => c === 'all' ? PIECES.length : PIECES.filter(p => p.tags.includes(c)).length;
+    $('#workTabs').innerHTML = ['all', ...TAGS].map(c =>
+      `<button class="wtab${c === filter ? ' on' : ''}" data-f="${c}">${c === 'all' ? t('work.all') : tagLabel(c)}<sup>${String(count(c)).padStart(2, '0')}</sup></button>`).join('');
+    mosaic.innerHTML = PIECES.map(p => {
+      const hide = filter !== 'all' && !p.tags.includes(filter) ? ' hidden' : '';
+      if (p.kind === 'photo')
+        return `<button class="tile" data-k="${p.k}" data-cursor="zoom"${hide} aria-label="${tagLabel('foto')} ${p.k + 1}"><img src="${p.src}" alt=""></button>`;
+      const title = PROJECTS[p.i].title[lang];
+      const media = p.kind === 'video'
+        ? `<video src="${p.src}" poster="${p.poster}" muted loop playsinline preload="metadata"></video><span class="tile-play" aria-hidden="true"></span>`
+        : `<img src="${p.src}" alt="${title}">`;
+      return `<button class="tile" data-i="${p.i}" data-cursor="view"${hide} aria-label="${title}">${media}<span class="tile-name">${title}</span></button>`;
+    }).join('');
+    $$('img, video', mosaic).forEach(m => m.addEventListener(m.tagName === 'IMG' ? 'load' : 'loadedmetadata', () => sizeTile(m.closest('.tile'))));
+    sizeTiles();
   }
-
-  /* hover en una tarjeta con fotos: las fotos del proyecto se van cambiando rápido; al salir vuelve a la primera */
-  const FLIP_MS = 170;
-  if ($('#grid')) {
-    const flip = (btn, on) => {
-      const p = PROJECTS[+btn.dataset.i], img = $('img', btn);
-      clearInterval(btn._flip);
-      if (!p.imgs || !img) return;
-      if (!on) { img.src = p.imgs[0]; return; }
-      p.imgs.forEach(src => { const pre = new Image(); pre.src = src; });   // que no titile la primera vuelta
-      let k = 0;
-      btn._flip = setInterval(() => { k = (k + 1) % p.imgs.length; img.src = p.imgs[k]; }, reduce ? 900 : FLIP_MS);
-    };
-    $('#grid').addEventListener('pointerover', e => { const b = e.target.closest('.card-btn'); if (b && !b.contains(e.relatedTarget)) flip(b, true); });
-    $('#grid').addEventListener('pointerout', e => { const b = e.target.closest('.card-btn'); if (b && !b.contains(e.relatedTarget)) flip(b, false); });
-
-    /* visor de fotos grandes (fotografía): click en una foto, flechas / ← → para pasar, Esc o click afuera para cerrar */
-    const lb = document.createElement('div');
-    lb.className = 'lightbox'; lb.hidden = true;
-    lb.innerHTML = `<button class="lb-close label" data-cursor="close"></button>
-      <button class="lb-arrow prev" aria-label="←"><span></span></button>
-      <img class="lb-img" alt="">
-      <button class="lb-arrow next" aria-label="→"><span></span></button>
-      <span class="lb-count label"></span>`;
-    document.body.append(lb);
-    let lbK = -1;
-    const lbShow = k => {
-      lbK = (k + PHOTOS.length) % PHOTOS.length;
-      $('.lb-img', lb).src = PHOTOS[lbK];
-      $('.lb-count', lb).textContent = `${String(lbK + 1).padStart(2, '0')} / ${String(PHOTOS.length).padStart(2, '0')}`;
-      $('.lb-close', lb).textContent = t('photo.close');
-    };
-    const lbOpen = k => { lbShow(k); lb.hidden = false; document.body.classList.add('lock'); requestAnimationFrame(() => lb.classList.add('is-open')); };
-    const lbClose = () => { lb.classList.remove('is-open'); document.body.classList.remove('lock'); lbK = -1; setTimeout(() => { if (lbK < 0) lb.hidden = true; }, 250); };
-    $('#grid').addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) lbOpen(+b.dataset.k); });
-    $('.lb-close', lb).addEventListener('click', lbClose);
-    $('.lb-arrow.prev', lb).addEventListener('click', () => lbShow(lbK - 1));
-    $('.lb-arrow.next', lb).addEventListener('click', () => lbShow(lbK + 1));
-    lb.addEventListener('click', e => { if (e.target === lb && !lbSwiped) lbClose(); lbSwiped = false; });
-    addEventListener('keydown', e => {
-      if (lbK < 0) return;
-      if (e.key === 'Escape') lbClose();
-      if (e.key === 'ArrowRight') lbShow(lbK + 1);
-      if (e.key === 'ArrowLeft') lbShow(lbK - 1);
+  /* mosaico: columnas parejas que se leen de izquierda a derecha; cada pieza ocupa tantas
+     filas finitas como su alto real, así las de distinta proporción encajan sin huecos. */
+  const ROW = 4;
+  function sizeTile(tl) {
+    if (tl.hidden) return;
+    const m = tl.querySelector('img, video');
+    const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
+    const gap = parseFloat(getComputedStyle(mosaic).rowGap) || 0;
+    const ratio = w && h ? h / w : 1.25;
+    tl.style.gridRowEnd = `span ${Math.max(1, Math.round((tl.offsetWidth * ratio + gap) / (ROW + gap)))}`;
+  }
+  function sizeTiles() { if (mosaic) $$('.tile:not([hidden])', mosaic).forEach(sizeTile); }
+  addEventListener('resize', sizeTiles);
+  if (mosaic) {
+    $('#workTabs').addEventListener('click', e => {
+      const b = e.target.closest('.wtab'); if (!b || b.dataset.f === filter) return;
+      filter = b.dataset.f;
+      $$('.wtab').forEach(x => x.classList.toggle('on', x === b));
+      // las piezas se desvanecen, se reacomodan y vuelven a aparecer
+      mosaic.classList.add('is-switching');
+      setTimeout(() => {
+        $$('.tile', mosaic).forEach((el, n) => { el.hidden = filter !== 'all' && !PIECES[n].tags.includes(filter); });
+        sizeTiles();
+        mosaic.classList.remove('is-switching');
+        if ($('#trabajos').getBoundingClientRect().top < 0) $('#trabajos').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      }, reduce ? 0 : 220);
     });
-    // deslizar con el dedo en el visor
-    let lx = null, lbSwiped = false;
-    lb.addEventListener('pointerdown', e => { lx = e.clientX; lbSwiped = false; });
-    lb.addEventListener('pointerup', e => { if (lx === null) return; const dx = e.clientX - lx; lx = null; if (Math.abs(dx) > 50) { lbSwiped = true; lbShow(lbK + (dx < 0 ? 1 : -1)); } });
+    // el video del mosaico se reproduce (sin sonido) solo con el mouse encima
+    mosaic.addEventListener('pointerover', e => { const v = e.target.closest('.tile')?.querySelector('video'); if (v) v.play().catch(() => {}); });
+    mosaic.addEventListener('pointerout', e => { const tl = e.target.closest('.tile'); if (tl && !tl.contains(e.relatedTarget)) tl.querySelector('video')?.pause(); });
+    mosaic.addEventListener('click', e => {
+      const b = e.target.closest('.tile'); if (!b) return;
+      if (b.dataset.k !== undefined) lbOpen(+b.dataset.k); else openModal(+b.dataset.i);
+    });
   }
+
+  /* visor de fotos grandes (fotografía): click en una foto, flechas / ← → para pasar, Esc o click afuera para cerrar */
+  const lb = document.createElement('div');
+  lb.className = 'lightbox'; lb.hidden = true;
+  lb.innerHTML = `<button class="lb-close label" data-cursor="close"></button>
+    <button class="lb-arrow prev" aria-label="←"><span></span></button>
+    <img class="lb-img" alt="">
+    <button class="lb-arrow next" aria-label="→"><span></span></button>
+    <span class="lb-count label"></span>`;
+  document.body.append(lb);
+  let lbK = -1, lx = null, lbSwiped = false;
+  const lbShow = k => {
+    lbK = (k + PHOTOS.length) % PHOTOS.length;
+    $('.lb-img', lb).src = PHOTOS[lbK];
+    $('.lb-count', lb).textContent = `${String(lbK + 1).padStart(2, '0')} / ${String(PHOTOS.length).padStart(2, '0')}`;
+    $('.lb-close', lb).textContent = t('photo.close');
+  };
+  function lbOpen(k) { lbShow(k); lb.hidden = false; document.body.classList.add('lock'); requestAnimationFrame(() => lb.classList.add('is-open')); }
+  const lbClose = () => { lb.classList.remove('is-open'); document.body.classList.remove('lock'); lbK = -1; setTimeout(() => { if (lbK < 0) lb.hidden = true; }, 250); };
+  $('.lb-close', lb).addEventListener('click', lbClose);
+  $('.lb-arrow.prev', lb).addEventListener('click', () => lbShow(lbK - 1));
+  $('.lb-arrow.next', lb).addEventListener('click', () => lbShow(lbK + 1));
+  lb.addEventListener('click', e => { if (e.target === lb && !lbSwiped) lbClose(); lbSwiped = false; });
+  addEventListener('keydown', e => {
+    if (lbK < 0) return;
+    if (e.key === 'Escape') lbClose();
+    if (e.key === 'ArrowRight') lbShow(lbK + 1);
+    if (e.key === 'ArrowLeft') lbShow(lbK - 1);
+  });
+  lb.addEventListener('pointerdown', e => { lx = e.clientX; lbSwiped = false; });
+  lb.addEventListener('pointerup', e => { if (lx === null) return; const dx = e.clientX - lx; lx = null; if (Math.abs(dx) > 50) { lbSwiped = true; lbShow(lbK + (dx < 0 ? 1 : -1)); } });
 
   function renderCV() {
     if (!$('#cvExp')) return;
@@ -330,87 +302,6 @@ const CV = {
     renderTexts();
   });
 
-  /* ---------- filtros (en trabajos.html la categoría viene en la dirección: ?c=motion) ---------- */
-  const CATS = ['motion', 'posters', 'foto'];
-  const urlCat = new URLSearchParams(location.search).get('c');
-  let filter = CATS.includes(urlCat) ? urlCat : 'all';
-  function applyFilter() {
-    let k = 0;
-    $$('.card').forEach(c => {
-      const show = filter === 'all' || c.dataset.cat === filter;
-      c.hidden = !show;
-      if (show) {
-        // miniaturas parejas: 3 por fila (12 columnas / 4), todas verticales como los posters
-        const s = 4;
-        c.style.setProperty('--span', s);
-        c.classList.add('tall');
-        k++;
-      }
-    });
-  }
-  /* ---------- página de categoría: título, cantidad y pestañas ---------- */
-  function renderCatPage() {
-    if (!$('#catTitle')) return;
-    const n = filter === 'foto' ? PHOTOS.length : filter === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === filter).length;
-    const title = filter === 'all' ? t('work.all') : catLabel(filter);
-    split($('#catTitle'), title);
-    // palabras largas ("fotografía", "photography") van más chicas para que entren en una línea
-    $('#catTitle').style.setProperty('--fit', `${Math.min(15, 105 / title.length).toFixed(2)}vw`);
-    $('#catCount').textContent = `(${String(n).padStart(2, '0')} ${t(filter === 'foto' ? 'work.photos' : 'work.projects')})`;
-    $('#catBack').href = 'index.html' + (filter === 'all' ? '' : `?c=${filter}`) + '#trabajos';
-    $('#catTabs').innerHTML = ['all', ...CATS].map(c =>
-      `<a href="trabajos.html${c === 'all' ? '' : `?c=${c}`}" class="${c === filter ? 'on' : ''}">${c === 'all' ? t('work.all') : catLabel(c)}</a>`).join('');
-    document.title = `${filter === 'all' ? t('work.title') : catLabel(filter)} — Sofía García Katz`;
-  }
-
-  /* ---------- home: selector de categorías ----------
-     Cada categoría = un paquete con las imágenes de sus 3 primeros proyectos
-     (adelante la del primero, atrás las otras dos). Flechas / ← → / deslizar = cambia; click = entra. */
-  const selStage = $('#selStage');
-  let selPos = Math.max(0, CATS.indexOf(urlCat)), selCurrent = null;
-  function renderSelLabel() {
-    if (!selStage) return;
-    $('#selCat').textContent = catLabel(CATS[selPos]);
-    if (selCurrent) selCurrent.setAttribute('aria-label', catLabel(CATS[selPos]));
-  }
-  function showSel(dir = 0) {
-    const c = CATS[selPos];
-    // cada imagen es una foto (texto con la ruta) o un placeholder (objeto art)
-    const imgs = COVERS[c] ? [...COVERS[c]] : PROJECTS.filter(p => p.cat === c).slice(0, 3).map(p => p.imgs ? p.imgs[0] : p.art);
-    while (imgs.length < 3) imgs.push(imgs[0]);
-    const sq = (a, cls) => typeof a === 'string'
-      ? `<span class="sq ${cls}"><img src="${a}" alt=""></span>`
-      : `<span class="sq ${cls}" style="${artStyle(a)}"><span class="art-word" style="${wordStyle(a)}">${a.word}</span></span>`;
-    const b = document.createElement('a');
-    b.className = 'bundle' + (dir ? ' is-in' : '');
-    b.href = `trabajos.html?c=${c}`; b.dataset.cursor = 'enter';
-    b.innerHTML = sq(imgs[1], 'back-l') + sq(imgs[2], 'back-r') + sq(imgs[0], 'front');
-    selStage.append(b);
-    if (selCurrent) { const old = selCurrent; old.classList.add('is-gone'); setTimeout(() => old.remove(), 900); }
-    selCurrent = b;
-    if (dir) { b.offsetWidth; requestAnimationFrame(() => b.classList.remove('is-in')); }
-    renderSelLabel();
-    const label = $('#selCat'); label.classList.remove('flip'); void label.offsetWidth; if (dir) label.classList.add('flip');
-  }
-  if (selStage) {
-    const go = d => { selPos = (selPos + d + CATS.length) % CATS.length; showSel(d); };
-    $('#selPrev').addEventListener('click', () => go(-1));
-    $('#selNext').addEventListener('click', () => go(1));
-    // teclado: solo si el selector está en pantalla
-    addEventListener('keydown', e => {
-      const r = selStage.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      if (e.key === 'ArrowLeft') go(-1);
-      if (e.key === 'ArrowRight') go(1);
-    });
-    // deslizar con el dedo (y que no cuente como click)
-    let sx = null, dragged = false;
-    selStage.addEventListener('pointerdown', e => { sx = e.clientX; dragged = false; });
-    addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) { dragged = true; go(dx < 0 ? 1 : -1); } });
-    selStage.addEventListener('click', e => { if (dragged) e.preventDefault(); }, true);
-    showSel();
-  }
-
   /* ---------- modal de proyecto ---------- */
   const modal = $('#modal');
   let current = -1, lastFocus = null;
@@ -418,7 +309,7 @@ const CV = {
     const p = PROJECTS[current];
     $('#mNum').textContent = `${String(current + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
     split($('#mTitle'), p.title[lang]);
-    $('#mCat').textContent = catLabel(p.cat);
+    $('#mCat').textContent = p.tags.map(tagLabel).join(' · ');
     $('#mYear').textContent = p.year;
     $('#mYear2').textContent = p.year;
     const hero = $('#mHero'); hero.setAttribute('style', artStyle(p.art));
@@ -456,13 +347,13 @@ const CV = {
   }
   function step(d) {
     // navega solo entre los proyectos visibles con el filtro actual
-    const vis = PROJECTS.map((p, i) => i).filter(i => filter === 'all' || PROJECTS[i].cat === filter);
+    let vis = PROJECTS.map((p, i) => i).filter(i => PROJECTS[i].imgs && (filter === 'all' || PROJECTS[i].tags.includes(filter)));
+    if (!vis.includes(current)) vis = PROJECTS.map((p, i) => i).filter(i => PROJECTS[i].imgs);
     const pos = vis.indexOf(current);
     current = vis[(pos + d + vis.length) % vis.length];
     fillModal(); $('.modal-panel').scrollTop = 0;
   }
-  if (modal) {   // el modal está solo en trabajos.html
-    $('#grid').addEventListener('click', e => { const b = e.target.closest('.card-btn'); if (b) openModal(+b.dataset.i); });
+  if (modal) {
     $('#mClose').addEventListener('click', closeModal);
     $('#mPrev').addEventListener('click', () => step(-1));
     $('#mNext').addEventListener('click', () => step(1));
@@ -974,12 +865,8 @@ const CV = {
   if ($('#yr')) $('#yr').textContent = new Date().getFullYear();
   renderTexts();
   observeReveals();
-  // link directo a un proyecto: tusitio.com/trabajos.html#proyecto-3
-  // (si llega a la home con #proyecto-3, lo manda a la página de su categoría)
+  // link directo a un proyecto: tusitio.com/#proyecto-1 (el número es el orden en PROJECTS)
   const m = location.hash.match(/^#proyecto-(\d+)$/);
-  if (m && PROJECTS[m[1] - 1]) {
-    if (modal) openModal(m[1] - 1);
-    else location.replace(`trabajos.html?c=${PROJECTS[m[1] - 1].cat}${location.hash}`);
-  }
+  if (m && PROJECTS[m[1] - 1] && modal) openModal(m[1] - 1);
   requestAnimationFrame(frame);
 })();

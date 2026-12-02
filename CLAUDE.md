@@ -33,7 +33,7 @@ y gimmicks interactivos. Sitio **estático**: HTML + CSS + JS puro, sin framewor
 | Archivo | Qué tiene |
 |---|---|
 | `index.html` | Home: estructura de todas las secciones + filtros SVG (`#liquid`, `#goo`) |
-| `trabajos.html` | Página de una categoría (`?c=motion|posters|foto`, sin `?c` = todo): grilla de proyectos + modal de proyecto. Usa el mismo `styles.css` y `script.js` |
+| `trabajos.html` | Ya no se usa: redirige a `index.html#trabajos` (para links viejos) |
 | `styles.css` | Tokens arriba (`:root`: colores, fuentes, `--gutter`), luego un bloque por sección con comentario `/* ---------- nombre ---------- */` |
 | `script.js` | **Arriba: contenido editable** (`I18N`, `PROJECTS`, `CV`). Abajo, dentro de un IIFE, el "motor" con un bloque por efecto |
 | `assets/hero-foil.webp` | Foto del hero (papel metalizado con el nombre en relieve, 1920×1080) |
@@ -67,17 +67,18 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
      formarse, scrollea hasta el final y arranca. Si se vuelve a subir, se quita el video.
    - Video actual: YouTube `nstePKdipyI` (es un **placeholder** hasta que Sofía suba su reel 2026). Para cambiarlo,
      reemplazar el ID en `index.html` (`#reelPoster`) y `script.js` (busca `nstePKdipyI`, aparece 2 veces).
-4. **Trabajos** (`#trabajos`, `.work-sel`, **fondo blanco**): **selector por categoría** (motion / posters / fotografía).
-   Cada categoría es un "paquete" con el arte de sus 3 primeros proyectos de `PROJECTS`: 1 cuadrado adelante que
-   **levita siempre** (hover = escala 1.04 + sombra), 2 atrás más chicos (`scale(.68)`), girados y con blur.
-   Flechas triangulares (y ← → / deslizar) cambian de categoría con la "animación B": lo viejo se desenfoca en el lugar,
-   lo nuevo enfoca y las de atrás se abren desde atrás; el nombre grande de la categoría entra junto con el de adelante.
-   Click en el paquete → `trabajos.html?c=…`. Volver ("← trabajos") regresa a `index.html?c=…#trabajos` con esa categoría elegida.
-   **`trabajos.html`** (**fondo blanco**): título grande de la categoría, cantidad, pestañas todo/motion/posters/fotografía,
-   grilla de miniaturas **parejas, 3 por fila** (2 en tablet y celular), todas verticales 4:5, espacios chicos entre proyectos.
-   **Hover** en tarjetas: sin giro ni distorsión líquida; si el proyecto tiene `imgs`, las fotos se cambian rápido
-   (`FLIP_MS = 170` ms) y al salir vuelve a la primera. Click → **modal** lateral (anterior/siguiente respeta la categoría). Link directo:
-   `trabajos.html#proyecto-3` (si llega `index.html#proyecto-3`, redirige a la categoría del proyecto).
+4. **Trabajos** (`#trabajos`, `.work-mosaic`, **fondo negro**, dic 2026): **todo junto en un mosaico** (inspirado en una
+   referencia tipo muro de posters) con su propia **barra de filtros** pegada arriba (`#workTabs`, pastillas oscuras con
+   la cantidad en superíndice; la activa crema). Etiquetas (`TAGS`, textos `tag.*` en `I18N`): `video` = "edición de video /
+   motion graphics", `diseno` = "diseño", `foto` = "fotografía". Cada proyecto tiene `tags: [...]` (puede llevar varias).
+   Cada **imagen** de cada proyecto es una pieza aparte (el video reemplaza a la 1.ª imagen, que es su portada) + cada foto
+   de `PHOTOS`; se mezclan de forma pareja (`PIECES`). Grilla CSS de filas de 4 px: `sizeTile()` le da a cada pieza las filas
+   según su proporción real (se lee de izquierda a derecha, sin huecos). 6 px de separación (4 en celular, 2 columnas).
+   Hover: zoom leve + nombre del proyecto abajo; el video se reproduce mudo solo con el mouse encima.
+   Click: pieza de proyecto → **modal** (anterior/siguiente respeta el filtro); foto → visor grande (`.lightbox`, ahora oscuro).
+   Filtro por link: `index.html?c=video|diseno|foto#trabajos`. Link directo a proyecto: `index.html#proyecto-N`.
+   **`trabajos.html` ya no se usa**: solo redirige a la home (traduce `?c=motion|posters|foto` viejos).
+   Los proyectos inventados (sin `imgs`) se borraron de `PROJECTS`.
 5. **Sobre mí + CV** (`#sobre`, fondo crema): "sobre mí" repetido en cascada (como el póster "tones"), foto placeholder
    con cinta, bio, botón "descargar cv" (`cv.pdf`, **no existe todavía**), columnas desde `CV`.
 6. **Contacto** (`#contacto`, fondo rosa): "hablemos" gigante que se deforma, filas mail/Instagram/LinkedIn,
@@ -104,17 +105,17 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   (posters, 6 imágenes en `assets/la-buena-fortuna/`, slides 1–5 y 7 de su post de Instagram; posters para el cuarto
   del videoclip de Avril Lerman + revista; año 2025 y Photoshop confirmados por ella). **Fotografía no usa proyectos**:
   fotos sueltas en `PHOTOS` (10 de Buenos Aires Extremo 4 / Billboard AR, nov 2024, en `assets/fotografia/`, de su post
-  de Instagram); en `trabajos.html?c=foto` se ven en grilla de 4 con 6 px de separación y click = visor grande
-  (`.lightbox`, flechas, ← →, Esc, deslizar). Miniatura del selector `COVERS.foto` = fotos 08 (Mundo Grosso, adelante), 04 (confeti), 06.
+  de Instagram); en el mosaico, click = visor grande
+  (`.lightbox`, flechas, ← →, Esc, deslizar).
   Se borraron los 3 proyectos inventados de foto. **Motion real**: "Lemon — Tarjeta de crédito" (animación 3D para el
   lanzamiento de la tarjeta de Lemon Cash, TikTok de @lemonapp_ar, ene 2026). Video propio en `assets/lemon/lemon.mp4`
   (H.264 576×1024; la versión 720p de TikTok es H.265 y no anda en todos los navegadores) + 6 capturas `01–06.jpg`.
   Campo `video` en `PROJECTS`: en el modal (`.modal-panel.has-video`, `#mVideo`) el video va **arriba a la izquierda**
   y el título + texto + datos **a la derecha** (pedido de Sofía); capturas abajo de a tres; en celular, una columna.
-  Con controles, sin autoplay, se pausa al cerrar. `COVERS.motion` = 01, 05, 06. Herramientas: After Effects · Blender. El server local ahora sirve `.mp4` con soporte de rangos (para poder adelantar).
-  Los demás proyectos siguen inventados
-  (textos "Texto de ejemplo", arte generado con CSS). Para sumar uno real: agregar `imgs: [...]` (la 1.ª = miniatura;
-  en el modal se ven todas, de a dos). Las miniaturas del selector de la home se eligen en `COVERS` (posters = imágenes 1–3 de Ethel Cain).
+  Con controles, sin autoplay, se pausa al cerrar. Herramientas: After Effects · Blender. El server local ahora sirve `.mp4` con soporte de rangos (para poder adelantar).
+  Los proyectos inventados se borraron.
+  Para sumar uno: agregar `imgs: [...]` y `tags: [...]` (cada imagen aparece en el mosaico;
+  en el modal se ven todas, de a dos).
 - `CV` (años "20XX", lugares entre corchetes), bio (`about.p1/p2`), foto de "sobre mí", `cv.pdf`.
 - Contacto: `hola@tumail.com`, `@tuusuario`, `/in/tuusuario` (en `index.html`).
 - Publicar: todavía no (plugin de Netlify instalado, sin autorizar).
@@ -133,7 +134,8 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   y la etiqueta "▶ play" del cursor igual solo en el reel (las otras etiquetas siguen rosas).
 - Trabajos: probado y **descartado** — carrusel tipo CD/cover-flow con 2 por lado; panel tipo "Wii Disc Channel"
   (contenedor, discos redondos, botones abajo); cuadrados de categorías distintas sobre lima; animación "A"
-  (el paquete se desliza de costado). **Actual**: paquetes de 3 imágenes sobre blanco + animación B (ver Secciones).
+  (el paquete se desliza de costado); selector de paquetes de 3 imágenes sobre blanco + animación B + página aparte
+  por categoría (Sofía se arrepintió, dic 2026). **Actual**: mosaico con todo junto + filtros por etiqueta (ver Secciones).
   Para probar diseños nuevos, Sofía prefiere ver primero una página de prueba aparte antes de tocar el sitio.
 
 ## Código muerto (se puede limpiar con cuidado)
