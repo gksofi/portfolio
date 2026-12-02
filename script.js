@@ -185,23 +185,21 @@ const CV = {
   const wordStyle = a => `font-family:${a.font};${a.fv ? `font-variation-settings:${a.fv};` : ''}${a.style ? `font-style:${a.style};` : ''}`;
 
   /* ---------- trabajos: mosaico con todo junto + barra de filtros ----------
-     Cada pieza del mosaico es una imagen (o el video) de un proyecto, o una foto suelta.
-     Se mezclan de forma pareja para que no queden juntas todas las de un mismo proyecto.
+     Cada proyecto es UNA pieza (su miniatura = 1.ª imagen; si tiene video, el video con esa portada);
+     al abrirlo se ven la descripción y el resto de las imágenes. Las fotos de PHOTOS van sueltas.
+     Proyectos y fotos se intercalan de forma pareja.
      Filtro: ?c=video | diseno | foto en la dirección (o tocando las pastillas). */
   const mosaic = $('#mosaic');
   const urlTag = new URLSearchParams(location.search).get('c');
   let filter = TAGS.includes(urlTag) ? urlTag : 'all';
-  const groups = PROJECTS.filter(p => p.imgs).map(p => {
-    const i = PROJECTS.indexOf(p);
-    const items = p.imgs.map((src, k) => ({ kind: 'proj', i, src, k, tags: p.tags }));
-    // con video: el video va en lugar de la primera imagen (que es su portada), así no se repite
-    if (p.video) items[0] = { kind: 'video', i, src: p.video, poster: p.imgs[0], tags: p.tags };
-    return items;
-  });
-  groups.push(PHOTOS.map((src, k) => ({ kind: 'photo', k, src, tags: ['foto'] })));
-  // repartir: cada pieza toma su lugar según qué tan avanzada está dentro de su grupo
-  const PIECES = groups.flatMap((g, gi) => g.map((it, n) => ({ ...it, pos: (n + .5 + gi * .13) / g.length })))
-    .sort((a, b) => a.pos - b.pos);
+  const projPieces = PROJECTS.map((p, i) => p.video
+      ? { kind: 'video', i, src: p.video, poster: p.imgs?.[0] || '', tags: p.tags }
+      : { kind: 'proj', i, src: p.imgs?.[0], tags: p.tags })
+    .filter(x => x.src);
+  const photoPieces = PHOTOS.map((src, k) => ({ kind: 'photo', k, src, tags: ['foto'] }));
+  // orden: los proyectos adelante, intercalados con una foto cada uno; después el resto de las fotos
+  const PIECES = projPieces.flatMap((p, n) => photoPieces[n] ? [p, photoPieces[n]] : [p])
+    .concat(photoPieces.slice(projPieces.length));
 
   function renderMosaic() {
     if (!mosaic) return;

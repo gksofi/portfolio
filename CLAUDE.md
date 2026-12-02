@@ -71,8 +71,9 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    referencia tipo muro de posters) con su propia **barra de filtros** pegada arriba (`#workTabs`, pastillas oscuras con
    la cantidad en superíndice; la activa crema). Etiquetas (`TAGS`, textos `tag.*` en `I18N`): `video` = "edición de video /
    motion graphics", `diseno` = "diseño", `foto` = "fotografía". Cada proyecto tiene `tags: [...]` (puede llevar varias).
-   Cada **imagen** de cada proyecto es una pieza aparte (el video reemplaza a la 1.ª imagen, que es su portada) + cada foto
-   de `PHOTOS`; se mezclan de forma pareja (`PIECES`). Grilla CSS de filas de 4 px: `sizeTile()` le da a cada pieza las filas
+   **Cada proyecto es UNA pieza** (miniatura = 1.ª imagen; Lemon = su video con esa portada); al abrirlo se ven la
+   descripción y el resto de las imágenes (pedido de Sofía). Las fotos de `PHOTOS` van sueltas. Orden (`PIECES`): proyectos
+   adelante intercalados con una foto cada uno, después el resto de las fotos. Grilla CSS de filas de 4 px: `sizeTile()` le da a cada pieza las filas
    según su proporción real (se lee de izquierda a derecha, sin huecos). 6 px de separación (4 en celular, 2 columnas).
    Hover: zoom leve + nombre del proyecto abajo; el video se reproduce mudo solo con el mouse encima.
    Click: pieza de proyecto → **modal** (anterior/siguiente respeta el filtro); foto → visor grande (`.lightbox`, ahora oscuro).
@@ -114,7 +115,7 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   y el título + texto + datos **a la derecha** (pedido de Sofía); capturas abajo de a tres; en celular, una columna.
   Con controles, sin autoplay, se pausa al cerrar. Herramientas: After Effects · Blender. El server local ahora sirve `.mp4` con soporte de rangos (para poder adelantar).
   Los proyectos inventados se borraron.
-  Para sumar uno: agregar `imgs: [...]` y `tags: [...]` (cada imagen aparece en el mosaico;
+  Para sumar uno: agregar `imgs: [...]` y `tags: [...]` (la 1.ª imagen es su pieza en el mosaico;
   en el modal se ven todas, de a dos).
 - `CV` (años "20XX", lugares entre corchetes), bio (`about.p1/p2`), foto de "sobre mí", `cv.pdf`.
 - Contacto: `hola@tumail.com`, `@tuusuario`, `/in/tuusuario` (en `index.html`).
