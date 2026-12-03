@@ -20,11 +20,11 @@ const I18N = {
     'work.all': 'todos', 'tag.video': 'edición de video / motion graphics', 'tag.diseno': 'diseño', 'tag.foto': 'fotografía', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
     'work.ph': 'placeholder',
     'work.back': '← trabajos', 'work.projects': 'proyectos', 'work.photos': 'fotos', 'photo.close': 'cerrar ✕',
-    'about.title': 'sobre mí', 'about.photo': 'tu foto acá', 'about.hi': '¡hola!',
-    'about.lead': 'Soy Sofía, diseñadora multimedial. Trabajo entre el <em>movimiento</em>, el papel y la cámara.',
-    'about.p1': '[Texto de ejemplo: contá de dónde sos, cómo llegaste al diseño y qué te mueve. Dos o tres líneas alcanzan.]',
-    'about.p2': '[Texto de ejemplo: qué tipo de proyectos te interesan y con quién te gustaría trabajar.]',
-    'cv.exp': 'experiencia', 'cv.edu': 'educación', 'cv.tools': 'herramientas', 'cv.download': 'descargar cv ↓',
+    'about.title': 'sobre mí',
+    'about.lead': 'Soy Sofía — diseñadora multimedial de Buenos Aires, especializada en motion graphics.',
+    'about.p1': 'Hace 6 años que le doy movimiento a marcas, historias e ideas. Trabajé en mundos muy distintos: 3D para videojuegos, VFX para series y motion para campañas y redes.',
+    'about.p2': 'Mi proceso arranca con una pregunta y termina en algo que me sorprende hasta a mí. Me gustan los equipos creativos donde las ideas chocan y crecen.',
+    'about.edu': 'Educación', 'about.award': 'Premio', 'about.tools': 'Herramientas', 'about.traj': 'Trayectoria', 'about.year': 'año',
     'contact.big': 'hablemos',
     'contact.sub': '¿Un proyecto, una colaboración o solo decir hola? Escribime.',
     'footer.made': 'hecho con exceso ✶', 'footer.top': 'volver arriba ↑',
@@ -48,11 +48,11 @@ const I18N = {
     'work.all': 'all', 'tag.video': 'video editing / motion graphics', 'tag.diseno': 'design', 'tag.foto': 'photography', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
     'work.ph': 'placeholder',
     'work.back': '← work', 'work.projects': 'projects', 'work.photos': 'photos', 'photo.close': 'close ✕',
-    'about.title': 'about me', 'about.photo': 'your photo here', 'about.hi': 'hi!',
-    'about.lead': 'I’m Sofía, a multimedia designer. I work between <em>motion</em>, paper and the camera.',
-    'about.p1': '[Sample text: where you’re from, how you got into design and what drives you. Two or three lines are enough.]',
-    'about.p2': '[Sample text: the kind of projects you’re into and who you’d love to work with.]',
-    'cv.exp': 'experience', 'cv.edu': 'education', 'cv.tools': 'tools', 'cv.download': 'download cv ↓',
+    'about.title': 'about me',
+    'about.lead': 'I’m Sofía — a multimedia designer from Buenos Aires, specialized in motion graphics.',
+    'about.p1': 'For 6 years I’ve been bringing brands, stories and ideas to life through movement. I’ve worked across very different worlds: 3D for video games, VFX for TV series and motion for campaigns and social media.',
+    'about.p2': 'My process starts with a question and ends with something that surprises even me. I thrive in creative teams where ideas collide and grow.',
+    'about.edu': 'Education', 'about.award': 'Award', 'about.tools': 'Tools', 'about.traj': 'Career', 'about.year': 'year',
     'contact.big': 'let’s talk',
     'contact.sub': 'A project, a collab or just saying hi? Write me.',
     'footer.made': 'made with excess ✶', 'footer.top': 'back to top ↑',
@@ -169,6 +169,26 @@ const PROJECTS = [
     imgs: [],
     art: { bg: '#101a2e', fg: '#efece4', font: "'Instrument Serif'", fv: 'normal', word: 'PAGNI' },
   },
+  // Datos en reels: 6 reels de @lanacioncom (Instagram, dic 2023–abr 2024), en el orden que los pasó Sofía; portada = la del post
+  {
+    tags: ['video'], year: '2024',
+    title: { es: 'Datos en reels — La Nación', en: 'Data in reels — La Nación' },
+    desc: {
+      es: 'Videos para La Nación que cuentan datos con gráficos animados: la inflación de la mesa navideña, los paros generales de cada gobierno, la inflación en la era Milei y el balance de sus primeros 100 días. Barras, contadores e íconos que crecen al ritmo del video, para que los números se entiendan de un vistazo.',
+      en: 'Videos for La Nación that tell data stories with animated graphics: the inflation of the Christmas table, general strikes under each government, inflation in the Milei era and a review of his first 100 days. Bars, counters and icons that grow with the video, so the numbers make sense at a glance.',
+    },
+    role: { es: 'Edición de video y motion graphics', en: 'Video editing and motion graphics' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    reels: [
+      ['01', 'La inflación de la mesa navideña', 'Christmas table inflation'],
+      ['02', 'Paros en democracia', 'Strikes in democracy'],
+      ['04', 'Días hasta el primer paro', 'Days until the first strike'],
+      ['05', 'Los primeros 100 días de Milei', 'Milei’s first 100 days'],
+      ['06', 'Era Milei: la inflación mes a mes', 'Milei era: monthly inflation'],
+    ].map(([n, es, en]) => ({ src: `assets/datos-ln/${n}.mp4`, poster: `assets/datos-ln/${n}.jpg`, label: { es, en } })),
+    tileVideo: 0,
+    imgs: [],
+    art: { bg: '#1c2b4f', fg: '#7fe3f5', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'DATOS' },
+  },
   // Bimo y Xertica: traídos del portfolio viejo (gksofi.github.io/sofi), video + portada tal cual estaban ahí
   {
     tags: ['video'], year: '2022',   // año: a confirmar con Sofía
@@ -193,6 +213,20 @@ const PROJECTS = [
     video: 'assets/xertica/xertica.mp4', wide: true, cover: 'assets/xertica/portada.jpg',   // horizontal 1280×720, 48 s
     imgs: [],
     art: { bg: '#0b0b0c', fg: '#e3dc4a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'XERTICA' },
+  },
+  // Núcleo: de su Behance (behance.net/gallery/184979807), animación del logo + 4 pantallas del brandbook que eligió Sofía
+  {
+    tags: ['diseno'], year: '2023',   // año: el proyecto se subió a Behance en nov 2023 (a confirmar)
+    title: { es: 'Núcleo — Identidad visual', en: 'Núcleo — Visual identity' },
+    desc: {
+      es: 'Identidad visual para Núcleo: logo con grilla constructiva, un isotipo que late como una célula, paleta ácida, tramas y un tratamiento de imagen con formas líquidas. La idea: transformar el vínculo de afuera hacia adentro, hasta llegar al núcleo, la versión más genuina.',
+      en: 'Visual identity for Núcleo: a logo built on a construction grid, an icon that pulses like a cell, an acid palette, patterns and an image treatment with liquid shapes. The idea: transforming the bond from the outside in, all the way to the core, its most genuine version.',
+    },
+    role: { es: 'Identidad visual y animación del logo', en: 'Visual identity and logo animation' }, tools: '',   // herramientas: a confirmar con Sofía
+    video: 'assets/nucleo/nucleo.mp4', wide: true, cover: 'assets/nucleo/portada.jpg',   // horizontal 1920×1080, 5 s
+    imgs: ['assets/nucleo/01.jpg', 'assets/nucleo/02.jpg', 'assets/nucleo/03.jpg', 'assets/nucleo/04.jpg'],   // PNG con fondo blanco
+    imgsTop: true,   // pedido de Sofía: las pantallas van pegadas abajo del video, antes del título
+    art: { bg: '#c1ff72', fg: '#7c00dd', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'NÚCLEO' },
   },
   {
     tags: ['diseno'], year: '2025',
@@ -233,17 +267,36 @@ const PROJECTS = [
   },
 ];
 
+/* sobre mí: datos del portfolio viejo de Sofía (gksofi.github.io/sofi). Trayectoria = una columna por trabajo:
+   y = año grande, co = empresa (en cursiva), rows = datos chiquitos [etiqueta, texto] en cada idioma */
 const CV = {
   exp: [
-    { y: '20XX — hoy', r: { es: 'Diseñadora de motion', en: 'Motion designer' }, p: '[Estudio / empresa]' },
-    { y: '20XX — 20XX', r: { es: 'Diseño de posters y piezas gráficas', en: 'Poster & graphic design' }, p: '[Freelance / cliente]' },
-    { y: '20XX', r: { es: 'Fotografía', en: 'Photography' }, p: '[Cliente / proyecto]' },
+    { y: '2025', co: 'El Observador', rows: {
+      es: [['rol', 'senior multimedia'], ['', 'designer'], ['hasta', 'hoy'], ['hace', 'video · motion · ia']],
+      en: [['role', 'senior multimedia'], ['', 'designer'], ['until', 'now'], ['does', 'video · motion · ai']] } },
+    { y: '2023', co: 'La Nación', rows: {
+      es: [['rol', 'senior multimedia'], ['', 'designer'], ['hasta', '2024'], ['hizo', 'motion · formatos · AR']],
+      en: [['role', 'senior multimedia'], ['', 'designer'], ['until', '2024'], ['did', 'motion · formats · AR']] } },
+    { y: '2023', co: 'Olive World', rows: {
+      es: [['rol', '3D generalist'], ['hizo', 'modelado · texturas'], ['', 'arte del juego']],
+      en: [['role', '3D generalist'], ['did', 'modeling · texturing'], ['', 'game art']] } },
+    { y: '2022', co: 'LASP', rows: {
+      es: [['rol', 'coordinadora'], ['', 'de VFX'], ['serie', 'Chueco (Disney)']],
+      en: [['role', 'VFX'], ['', 'coordinator'], ['series', 'Chueco (Disney)']] } },
+    { y: '2021', co: 'Lavaworks', rows: {
+      es: [['rol', 'motion graphic'], ['', 'designer'], ['hasta', '2022'], ['hizo', 'campañas · tv · redes']],
+      en: [['role', 'motion graphic'], ['', 'designer'], ['until', '2022'], ['did', 'campaigns · tv · social']] } },
   ],
   edu: [
-    { y: '20XX — 20XX', r: { es: 'Diseño Multimedial', en: 'Multimedia Design' }, p: '[Universidad]' },
-    { y: '20XX', r: { es: '[Curso / workshop]', en: '[Course / workshop]' }, p: '[Institución]' },
+    { r: { es: 'Diseño Multimedial', en: 'Multimedia Design' }, p: { es: 'Escuela Da Vinci, Buenos Aires', en: 'Escuela Da Vinci, Buenos Aires' }, y: '[años]' },   // años: a confirmar con Sofía
   ],
-  tools: ['After Effects', 'Premiere', 'Photoshop', 'Illustrator', 'Lightroom', '[otra]'],
+  award: [
+    { r: { es: 'Creative LIAisons Argentina — 1.er puesto', en: 'Creative LIAisons Argentina — 1st place' },
+      p: { es: 'Campaña <i>Preguntas Reales</i> para Faro Digital', en: '<i>Preguntas Reales</i> campaign for Faro Digital' }, y: '2025',
+      url: 'https://creatividadargentina.org/tuvimos-nuestras-creative-liaisons-argentina-2025-organizadas-junto-a-lia-awards/',
+      link: { es: 'ver el premio ↗', en: 'see the award ↗' } },
+  ],
+  tools: ['After Effects', 'Premiere Pro', 'Illustrator', 'Photoshop', 'Figma', 'Cinema 4D', 'Blender', 'Runway'],
 };
 
 /* ============================================================
@@ -390,11 +443,29 @@ const CV = {
 
   function renderCV() {
     if (!$('#cvExp')) return;
-    const li = x => `<li><span class="y">${x.y}</span><span class="r">${x.r[lang]}</span><span class="p">${x.p}</span></li>`;
-    $('#cvExp').innerHTML = CV.exp.map(li).join('');
-    $('#cvEdu').innerHTML = CV.edu.map(li).join('');
-    $('#cvTools').innerHTML = CV.tools.map(x => `<li>${x}</li>`).join('');
+    $('#cvExp').innerHTML = CV.exp.map(x => `<div class="ab-col"><span class="ab-num">${x.y}</span><span class="ab-co">${x.co}</span>
+      <ul>${x.rows[lang].map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul></div>`).join('');
+    const entry = x => `<div class="ab-entry"><span><b>${x.r[lang]}</b>${x.p[lang]}${x.url
+      ? `<br><a href="${x.url}" target="_blank" rel="noopener">${x.link[lang]}</a>` : ''}</span><i>${x.y}</i></div>`;
+    $('#cvEdu').innerHTML = CV.edu.map(entry).join('');
+    $('#cvAward').innerHTML = CV.award.map(entry).join('');
+    $('#cvTools').textContent = CV.tools.join(' · ');
+    drawPixTitle();
   }
+  /* título "sobre mí" pixelado: Anybody bold en un canvas de 40 px de alto, sin grises; el CSS lo agranda sin suavizar */
+  function drawPixTitle() {
+    const c = $('#pixTitle'); if (!c) return;
+    const draw = () => {
+      const text = t('about.title'), H = 40, x = c.getContext('2d'), font = `800 ${H}px Anybody`;
+      x.font = font; c.width = Math.ceil(x.measureText(text).width) + 4; c.height = Math.round(H * 1.05);
+      x.font = font; x.fillStyle = getComputedStyle(c).color; x.fillText(text, 2, Math.round(H * .82));
+      const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+      for (let i = 3; i < a.length; i += 4) a[i] = a[i] > 110 ? 255 : 0;
+      x.putImageData(d, 0, 0);
+    };
+    document.fonts.load('800 40px Anybody').then(draw, draw);
+  }
+
 
   $('#lang').addEventListener('click', () => {
     lang = lang === 'es' ? 'en' : 'es';
@@ -428,6 +499,7 @@ const CV = {
     // episodios horizontales de YouTube (reels con yt + wide, Humanos Mejorados): arriba a todo el ancho, miniaturas debajo
     $('.modal-panel').classList.toggle('has-video', (!!p.video || !!p.reels) && !p.wide);
     $('.modal-panel').classList.toggle('has-video-wide', (!!p.video || !!p.reels) && !!p.wide);
+    $('.modal-panel').classList.toggle('imgs-top', !!p.imgsTop);   // capturas justo debajo del video (Núcleo)
     const vid = $('#mVideo');
     vid.hidden = !p.video && !p.reels;
     const media = p.reels
@@ -1047,7 +1119,7 @@ const CV = {
   /* ---------- aparición al scrollear ---------- */
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
   function observeReveals() { $$('.reveal:not(.in)').forEach(el => rio.observe(el)); }
-  $$('.reel-frame, .about-grid, .cv, .links, .section-head').forEach(el => el.classList.add('reveal'));
+  $$('.reel-frame, .ab-grid, .ab-toc, .links, .section-head').forEach(el => el.classList.add('reveal'));
 
   /* ---------- arranque ---------- */
   $$('[data-split]:not([data-i18n])').forEach(el => { if (el.textContent.trim()) split(el); });

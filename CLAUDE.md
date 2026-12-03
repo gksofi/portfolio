@@ -122,18 +122,43 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    orden por fecha) + `01–11.jpg` portadas (un collage de cada uno). Mismo armado que Animales SOS (`reels`, cycle en el mosaico);
    con más de 6 reels las miniaturas van de a 6 (`.mp-thumbs.many`). Sin stills ni link. Herramientas: Premiere (confirmado por Sofía). Título, texto y rol escritos por Claude: **a confirmar**.
    IDs: C2P1-JKhPBv, C2Qs0DpPjd5, C2srkTvNW1W, C20DXIOByJQ, C3izJuzNM3d, C4L-fDtsfo3, C4eNzP5tAj9, C5CHMKbsyiA, C5oECl2vY7X, C6MuL6chKXX, C6e4TJaMgvZ.
+   **Datos en reels — La Nación** (2024, tag video, va después de Pagni; dic 2026): 5 reels de @lanacioncom con gráficos animados de datos
+   (Sofía: "videos representando datos para La Nación"). IDs en su orden: C1NHDMao4-W (mesa navideña, dic 2023), C2dd91KJolU (paros en democracia),
+   C2e3PQBvULQ (días hasta el primer paro), C4tcy54Kitr (100 días de Milei, dice "Edición: @gksofi"),
+   C6ERQoDIA0P (inflación mes a mes, abr 2024). `assets/datos-ln/01,02,04,05,06.mp4` (720×1280 H.264; el 03, inflación interanual C3oFkz1qcC8, Sofía lo sacó) + `.jpg` = portada del post. Mismo armado que Pagni (`reels`, cycle).
+   Instagram ya **no deja bajar sin cuenta** (yt-dlp: rate-limit): se bajaron desde el Chrome de Sofía con su sesión (extensión Claude in Chrome),
+   juntando todo en un solo archivo porque Chrome frenaba las descargas múltiples. Texto escrito por Claude, herramientas vacías: **a confirmar**.
    **Bimo — Billetera** y **Xertica Academy** (tag video, van después de Pagni; dic 2026 Sofía pidió sumarlos de su
    **portfolio viejo** `https://gksofi.github.io/sofi/`, de ahí se bajaron video + portada tal cual: `assets/bimo/`, `assets/xertica/`,
    H.264 1280×720, 30 s y 48 s, con faststart). Armado como Balance (`video` + `wide: true`), sin stills. Xertica = 2022 (lo dice su logo);
    año de Bimo (2022), textos, rol y herramientas (vacías) escritos por Claude: **a confirmar**. Probablemente de su etapa en
    Lavaworks (2021–22), sin confirmar. Del portfolio viejo **no** quiso (por ahora): Hacelo Girar, Mundial, Blanco Studio, Tini, SKYY Vodka.
    Ese sitio viejo también tiene su mail/LinkedIn/Instagram reales y un reel en YouTube (`7r84ngO23ds`): no se usaron todavía.
+   **Núcleo — Identidad visual** (tag diseño, va antes de Ethel Cain; dic 2026): de su Behance (behance.net/gallery/184979807).
+   `assets/nucleo/nucleo.mp4` = animación del logo (5 s, 1920×1080, bajada del reproductor de Adobe tal cual), `portada.jpg` = su último cuadro.
+   `01–04.jpg` = **solo las 4 pantallas que eligió Sofía** (grilla constructiva, paleta, tramas, tratamiento de imagen; los PNG originales
+   8000×4500 con transparencia, pasados a fondo blanco y 2400 px). El brandbook tiene 18 pantallas; las otras no las quiso.
+   Armado como Balance (`video` + `wide: true`), pero con `imgsTop: true`: las pantallas van **pegadas abajo del video, de a dos**, antes del título (pedido de Sofía; clase `.imgs-top`). Año 2023 (subido a Behance en nov 2023), texto y rol escritos por Claude, herramientas vacías: **a confirmar**.
    Lemon tiene `cover: assets/lemon/portada.jpg` = cuadro del video a los **2,17 s** (la tarjeta con el bitcoin grande; lo eligió Sofía; antes era la 01 aclarada).
    Filtro por link: `index.html?c=video|diseno|foto#trabajos`. Link directo a proyecto: `index.html#proyecto-N`.
    **`trabajos.html` ya no se usa**: solo redirige a la home (traduce `?c=motion|posters|foto` viejos).
    Los proyectos inventados (sin `imgs`) se borraron de `PROJECTS`.
-5. **Sobre mí + CV** (`#sobre`, fondo crema): "sobre mí" repetido en cascada (como el póster "tones"), foto placeholder
-   con cinta, bio, botón "descargar cv" (`cv.pdf`, **no existe todavía**), columnas desde `CV`.
+5. **Sobre mí** (`#sobre`, **fondo gris claro** `#b9bac0` (el mismo gris del reel, lo eligió Sofía) con letras oscuras, para que no sea el mismo negro de Trabajos; dic 2026. Antes probó gris grafito `#2b2b2e`, rosa bebé `#f9d6e3` y rosa empolvado `#dca6b8`. Pendiente: buscar qué más sumarle. Los colores están en variables `--ab-*` en `.about`; el título pixelado toma el `color` de `.ab-pix`): mezcla de 2 referencias de Sofía (un "Table of contents" con título
+   pixelado gigante + columnas de índice, y un "About me" oscuro con cursiva en relieve). De arriba a abajo:
+   - **"sobre mí" pixelado** (`#pixTitle`, `drawPixTitle()` en script.js): Anybody 800 dibujada en un canvas de 40 px de alto, sin
+     grises, y agrandada con `image-rendering: pixelated`. Se redibuja al cambiar de idioma ("about me"). Ojo: el canvas necesita su propio
+     `font-variation-settings` (si no, hereda el `'wght' 400` del body y sale finita).
+   - **Bio** (`about.lead/p1/p2` en `I18N`) + Educación / Premio / Herramientas (desde `CV.edu`, `CV.award`, `CV.tools`) y a la derecha
+     **su retrato como polaroid** (`assets/sobre/retrato.jpg` = su foto en blanco y negro **sin tratamiento**, recortada 4:5; marco blanco
+     con borde ancho abajo, "Sofi ✶", torcida 3°, se endereza con hover). Sofía probó un tratamiento sepia/polaroid y **no lo quiso**.
+   - **Trayectoria** como índice (`CV.exp`: año ancho calado + empresa en cursiva + datos chiquitos `rows` por idioma), con
+     "Trayectoria" en cursiva en relieve tono sobre tono detrás (`.ab-emboss`). Orden pedido por Sofía: **primero la bio, después la trayectoria**.
+   Textos sacados de su portfolio viejo (gksofi.github.io/sofi): bio traducida, 5 trabajos (El Observador 2025–hoy, La Nación 2023–24,
+   Olive World 2023, LASP/Chueco Disney 2022, Lavaworks 2021–22), Escuela Da Vinci, premio Creative LIAisons 2025. Los datos chiquitos
+   de cada trabajo los resumió Claude. **Falta: años de la Da Vinci** (dice "[años]").
+   Descartado: la cascada "sobre mí" vieja con foto de mentira y CV en 3 columnas; una versión "carpeta anillada" (no le gustó); fotos de
+   sus trabajos encimadas al título; un collage de 4 fotos personales. A Sofía **no la termina de convencer** (pidió verla en el sitio igual).
+   `prueba-sobre.html` = la página de prueba que se usó para diseñarla (no está enlazada; se puede borrar).
 6. **Contacto** (`#contacto`, fondo rosa): "hablemos" gigante que se deforma, filas mail/Instagram/LinkedIn,
    sticker-estallido lima "¡hola!" (`.burst`, el polígono lo genera el JS).
 7. **Footer**.
@@ -169,7 +194,7 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   Los proyectos inventados se borraron.
   Para sumar uno: agregar `imgs: [...]` y `tags: [...]` (la 1.ª imagen es su pieza en el mosaico;
   en el modal se ven todas, de a dos).
-- `CV` (años "20XX", lugares entre corchetes), bio (`about.p1/p2`), foto de "sobre mí", `cv.pdf`.
+- Años de la Escuela Da Vinci en `CV.edu` (dice "[años]"). `cv.pdf` ya no se usa (se sacó el botón).
 - Contacto: `hola@tumail.com`, `@tuusuario`, `/in/tuusuario` (en `index.html`).
 - Publicar: en GitHub Pages por ahora (ver "Git y GitHub"); después Netlify (plugin instalado, sin autorizar).
 
