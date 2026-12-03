@@ -29,7 +29,7 @@ const I18N = {
     'contact.sub': '¿Un proyecto, una colaboración o solo decir hola? Escribime.',
     'footer.made': 'hecho con exceso ✶', 'footer.top': 'volver arriba ↑',
     'modal.role': 'rol', 'modal.tools': 'herramientas', 'modal.year': 'año',
-    'modal.prev': '← anterior', 'modal.next': 'siguiente →', 'modal.close': 'cerrar ✕',
+    'modal.prev': '← anterior', 'modal.next': 'siguiente →', 'modal.close': 'cerrar ✕', 'modal.full': 'ver las sesiones completas:', 'modal.note': 'ver la nota completa:',
     'modal.ph': ['imagen / video 01', 'imagen 02', 'imagen / video 03'],
     'cursor.view': 'ver proyecto', 'cursor.play': '▶ play', 'cursor.close': 'cerrar', 'cursor.hi': '¡escribime!', 'cursor.enter': 'entrar →', 'cursor.zoom': 'ver grande',
   },
@@ -57,7 +57,7 @@ const I18N = {
     'contact.sub': 'A project, a collab or just saying hi? Write me.',
     'footer.made': 'made with excess ✶', 'footer.top': 'back to top ↑',
     'modal.role': 'role', 'modal.tools': 'tools', 'modal.year': 'year',
-    'modal.prev': '← previous', 'modal.next': 'next →', 'modal.close': 'close ✕',
+    'modal.prev': '← previous', 'modal.next': 'next →', 'modal.close': 'close ✕', 'modal.full': 'watch the full sessions:', 'modal.note': 'see the full story:',
     'modal.ph': ['image / video 01', 'image 02', 'image / video 03'],
     'cursor.view': 'view project', 'cursor.play': '▶ play', 'cursor.close': 'close', 'cursor.hi': 'write me!', 'cursor.enter': 'enter →', 'cursor.zoom': 'view larger',
   },
@@ -76,10 +76,54 @@ const PROJECTS = [
       en: 'A 3D animation for the launch of the Lemon Cash credit card.',
     },
     role: { es: 'Animación 3D', en: '3D animation' }, tools: 'After Effects · Blender',
-    video: 'assets/lemon/lemon.mp4',
+    video: 'assets/lemon/lemon.mp4', cover: 'assets/lemon/portada.jpg', // portada = la 01 aclarada
     imgs: ['assets/lemon/01.jpg', 'assets/lemon/02.jpg', 'assets/lemon/03.jpg',
            'assets/lemon/04.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
     art: { bg: '#0b0b0c', fg: '#00f076', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'LEMON' },
+  },
+  {
+    tags: ['video'], year: '2026',
+    title: { es: 'Balance Session — Intro', en: 'Balance Session — Intro' },
+    desc: {
+      es: 'Intro animada de Balance Session, las sesiones musicales de la productora Balance av. Un aparatito 3D rosa marca el número de sesión y el nombre de cada artista se arma con nubes. Por ahora son tres capítulos: Diego Smith, Pausrrrr y Soffyy.',
+      en: 'Animated intro for Balance Session, the music sessions by production company Balance av. A little pink 3D device counts the session number and each artist’s name forms out of clouds. Three episodes so far: Diego Smith, Pausrrrr and Soffyy.',
+    },
+    role: { es: 'Intro animada', en: 'Animated intro' }, tools: '',   // herramientas: vacío = no se muestra
+    // intro de la sesión #1 (los primeros 8 s del video de YouTube pkSGYR4NzVM), horizontal 1920×1080
+    video: 'assets/balance/balance.mp4', wide: true,
+    // botones debajo del video para ver cada sesión entera en YouTube (se abren en otra pestaña)
+    links: [
+      { label: '#1 Diego Smith', url: 'https://www.youtube.com/watch?v=pkSGYR4NzVM' },
+      { label: '#2 Pausrrrr', url: 'https://www.youtube.com/watch?v=VGReklTydO8' },
+      { label: '#3 Soffyy', url: 'https://www.youtube.com/watch?v=NDWg-PcW-VA' },
+    ],
+    // capturas de detalle (las 3 primeras de la sesión #1; los nombres en nubes de las sesiones #1, #2 y #3)
+    imgs: ['assets/balance/01.jpg', 'assets/balance/02.jpg', 'assets/balance/03.jpg',
+           'assets/balance/04.jpg', 'assets/balance/05.jpg', 'assets/balance/06.jpg'],
+    art: { bg: '#8fb8e8', fg: '#ff5f8f', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'BALANCE' },
+  },
+  {
+    tags: ['video'], year: '2024',
+    title: { es: 'Animales SOS — La Nación', en: 'Animales SOS — La Nación' },
+    desc: {
+      es: 'Para La Nación: una serie de reels para chicos sobre cuatro animales argentinos en peligro (la nutria gigante, el yaguareté, la ballena franca austral y el puma).',
+      en: 'For La Nación: a series of reels for kids about four endangered Argentine animals (the giant otter, the jaguar, the southern right whale and the puma).',
+    },
+    role: { es: 'Reels', en: 'Reels' }, tools: '',   // rol y herramientas: a confirmar con Sofía
+    // varios videos verticales: en el mosaico es UNA pieza (portada = cover); al abrirlo se ven todos en fila
+    cover: 'assets/animales-sos/puma.jpg',   // portada en el mosaico: placa "SOS puma — Aventureros en problemas"
+    reels: [
+      { src: 'assets/animales-sos/puma.mp4', poster: 'assets/animales-sos/puma.jpg', label: { es: 'puma', en: 'puma' } },
+      { src: 'assets/animales-sos/nutria.mp4', poster: 'assets/animales-sos/nutria.jpg', label: { es: 'nutria gigante', en: 'giant otter' } },
+      { src: 'assets/animales-sos/yaguarete.mp4', poster: 'assets/animales-sos/yaguarete.jpg', label: { es: 'yaguareté', en: 'jaguar' } },
+      { src: 'assets/animales-sos/ballena.mp4', poster: 'assets/animales-sos/ballena.jpg', label: { es: 'ballena franca austral', en: 'southern right whale' } },
+    ],
+    tileVideo: 0,   // qué reel se ve en el mosaico y arranca primero en el modal (0 = el primero): el puma
+    links: [{ label: 'La Nación', url: 'https://www.lanacion.com.ar/sociedad/juguemos-que-animal-queres-ser-nid30112024/' }],
+    linksLabel: 'modal.note',
+    // stills de lo diseñado por Sofía: placas de título, trivias, zócalo, transición de hojas y de burbujas
+    imgs: ['assets/animales-sos/01.jpg', 'assets/animales-sos/02.jpg', 'assets/animales-sos/03.jpg'],   // pedido de Sofía: solo estas 3
+    art: { bg: '#f2c94c', fg: '#e8574b', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'SOS' },
   },
   {
     tags: ['diseno'], year: '2025',
@@ -104,16 +148,20 @@ const PROJECTS = [
            'assets/la-buena-fortuna/04.jpg', 'assets/la-buena-fortuna/05.jpg', 'assets/la-buena-fortuna/06.jpg'],
     art: { bg: '#8fd8dc', fg: '#e8562a', font: "'Bagel Fat One'", word: 'AVRU' },
   },
-];
-
-/* FOTOGRAFÍA: cada foto va suelta (no son proyectos). En trabajos.html?c=foto se ven en una grilla
-   con poco espacio y, al hacer click, se abren grandes (con flechas para pasar).
-   Para sumar fotos: agregarlas a la lista. */
-const PHOTOS = [
-  // Buenos Aires Extremo 4 (Billboard AR) — noviembre 2024
-  'assets/fotografia/01.jpg', 'assets/fotografia/02.jpg', 'assets/fotografia/03.jpg', 'assets/fotografia/04.jpg',
-  'assets/fotografia/05.jpg', 'assets/fotografia/06.jpg', 'assets/fotografia/07.jpg', 'assets/fotografia/08.jpg',
-  'assets/fotografia/09.jpg', 'assets/fotografia/10.jpg',
+  {
+    tags: ['foto'], year: '2024',
+    title: { es: 'Buenos Aires Extremo 4', en: 'Buenos Aires Extremo 4' },
+    desc: {
+      es: 'Fotos del festival Buenos Aires Extremo 4 para Billboard Argentina, en noviembre de 2024.',
+      en: 'Photos from the Buenos Aires Extremo 4 festival for Billboard Argentina, November 2024.',
+    },
+    role: { es: 'Fotografía', en: 'Photography' }, tools: '',   // herramientas: vacío = no se muestra
+    // la 05 (la banda en el escenario) es la tapa
+    imgs: ['assets/fotografia/05.jpg', 'assets/fotografia/01.jpg', 'assets/fotografia/02.jpg', 'assets/fotografia/03.jpg',
+           'assets/fotografia/04.jpg', 'assets/fotografia/06.jpg', 'assets/fotografia/07.jpg', 'assets/fotografia/08.jpg',
+           'assets/fotografia/09.jpg', 'assets/fotografia/10.jpg'],
+    art: { bg: '#0b0b0c', fg: '#fff', font: "'Anybody'", word: 'BAE4' },
+  },
 ];
 
 const CV = {
@@ -186,20 +234,18 @@ const CV = {
 
   /* ---------- trabajos: mosaico con todo junto + barra de filtros ----------
      Cada proyecto es UNA pieza (su miniatura = 1.ª imagen; si tiene video, el video con esa portada);
-     al abrirlo se ven la descripción y el resto de las imágenes. Las fotos de PHOTOS van sueltas.
-     Proyectos y fotos se intercalan de forma pareja.
+     al abrirlo se ven la descripción y el resto de las imágenes.
      Filtro: ?c=video | diseno | foto en la dirección (o tocando las pastillas). */
   const mosaic = $('#mosaic');
   const urlTag = new URLSearchParams(location.search).get('c');
   let filter = TAGS.includes(urlTag) ? urlTag : 'all';
-  const projPieces = PROJECTS.map((p, i) => p.video
-      ? { kind: 'video', i, src: p.video, poster: p.imgs?.[0] || '', tags: p.tags }
+  // con varios reels: en el mosaico es una imagen que, con el mouse encima, pasa rápido por las portadas de cada reel
+  const PIECES = PROJECTS.map((p, i) => p.reels
+      ? { kind: 'cycle', i, src: p.cover || p.reels[0].poster, list: [...new Set([p.cover, ...p.reels.map(r => r.poster)].filter(Boolean))], tags: p.tags }
+      : p.video
+      ? { kind: 'video', i, src: p.video, poster: p.cover || p.imgs?.[0] || '', tags: p.tags }
       : { kind: 'proj', i, src: p.imgs?.[0], tags: p.tags })
     .filter(x => x.src);
-  const photoPieces = PHOTOS.map((src, k) => ({ kind: 'photo', k, src, tags: ['foto'] }));
-  // orden: los proyectos adelante, intercalados con una foto cada uno; después el resto de las fotos
-  const PIECES = projPieces.flatMap((p, n) => photoPieces[n] ? [p, photoPieces[n]] : [p])
-    .concat(photoPieces.slice(projPieces.length));
 
   function renderMosaic() {
     if (!mosaic) return;
@@ -208,11 +254,11 @@ const CV = {
       `<button class="wtab${c === filter ? ' on' : ''}" data-f="${c}">${c === 'all' ? t('work.all') : tagLabel(c)}<sup>${String(count(c)).padStart(2, '0')}</sup></button>`).join('');
     mosaic.innerHTML = PIECES.map(p => {
       const hide = filter !== 'all' && !p.tags.includes(filter) ? ' hidden' : '';
-      if (p.kind === 'photo')
-        return `<button class="tile" data-k="${p.k}" data-cursor="zoom"${hide} aria-label="${tagLabel('foto')} ${p.k + 1}"><img src="${p.src}" alt=""></button>`;
       const title = PROJECTS[p.i].title[lang];
       const media = p.kind === 'video'
         ? `<video src="${p.src}" poster="${p.poster}" muted loop playsinline preload="metadata"></video><span class="tile-play" aria-hidden="true"></span>`
+        : p.kind === 'cycle'
+        ? `<img src="${p.src}" alt="${title}" data-cycle="${p.list.join('|')}"><span class="tile-play" aria-hidden="true"></span>`
         : `<img src="${p.src}" alt="${title}">`;
       return `<button class="tile" data-i="${p.i}" data-cursor="view"${hide} aria-label="${title}">${media}<span class="tile-name">${title}</span></button>`;
     }).join('');
@@ -247,44 +293,28 @@ const CV = {
       }, reduce ? 0 : 220);
     });
     // el video del mosaico se reproduce (sin sonido) solo con el mouse encima
-    mosaic.addEventListener('pointerover', e => { const v = e.target.closest('.tile')?.querySelector('video'); if (v) v.play().catch(() => {}); });
-    mosaic.addEventListener('pointerout', e => { const tl = e.target.closest('.tile'); if (tl && !tl.contains(e.relatedTarget)) tl.querySelector('video')?.pause(); });
+    mosaic.addEventListener('pointerover', e => {
+      const tl = e.target.closest('.tile'); if (!tl) return;
+      tl.querySelector('video')?.play().catch(() => {});
+      const img = tl.querySelector('img[data-cycle]');
+      if (img && !img._cyc) {   // portadas que van cambiando rápido mientras el mouse está encima
+        const list = img.dataset.cycle.split('|'); let k = 0;
+        img._cyc = setInterval(() => { k = (k + 1) % list.length; img.src = list[k]; }, 280);
+      }
+    });
+    mosaic.addEventListener('pointerout', e => {
+      const tl = e.target.closest('.tile'); if (!tl || tl.contains(e.relatedTarget)) return;
+      tl.querySelector('video')?.pause();
+      const img = tl.querySelector('img[data-cycle]');
+      if (img?._cyc) { clearInterval(img._cyc); img._cyc = null; img.src = img.dataset.cycle.split('|')[0]; }
+    });
+    // precarga las portadas que van a ir cambiando, para que no parpadee
+    $$('img[data-cycle]', mosaic).forEach(img => img.dataset.cycle.split('|').forEach(src => { new Image().src = src; }));
     mosaic.addEventListener('click', e => {
       const b = e.target.closest('.tile'); if (!b) return;
-      if (b.dataset.k !== undefined) lbOpen(+b.dataset.k); else openModal(+b.dataset.i);
+      openModal(+b.dataset.i);
     });
   }
-
-  /* visor de fotos grandes (fotografía): click en una foto, flechas / ← → para pasar, Esc o click afuera para cerrar */
-  const lb = document.createElement('div');
-  lb.className = 'lightbox'; lb.hidden = true;
-  lb.innerHTML = `<button class="lb-close label" data-cursor="close"></button>
-    <button class="lb-arrow prev" aria-label="←"><span></span></button>
-    <img class="lb-img" alt="">
-    <button class="lb-arrow next" aria-label="→"><span></span></button>
-    <span class="lb-count label"></span>`;
-  document.body.append(lb);
-  let lbK = -1, lx = null, lbSwiped = false;
-  const lbShow = k => {
-    lbK = (k + PHOTOS.length) % PHOTOS.length;
-    $('.lb-img', lb).src = PHOTOS[lbK];
-    $('.lb-count', lb).textContent = `${String(lbK + 1).padStart(2, '0')} / ${String(PHOTOS.length).padStart(2, '0')}`;
-    $('.lb-close', lb).textContent = t('photo.close');
-  };
-  function lbOpen(k) { lbShow(k); lb.hidden = false; document.body.classList.add('lock'); requestAnimationFrame(() => lb.classList.add('is-open')); }
-  const lbClose = () => { lb.classList.remove('is-open'); document.body.classList.remove('lock'); lbK = -1; setTimeout(() => { if (lbK < 0) lb.hidden = true; }, 250); };
-  $('.lb-close', lb).addEventListener('click', lbClose);
-  $('.lb-arrow.prev', lb).addEventListener('click', () => lbShow(lbK - 1));
-  $('.lb-arrow.next', lb).addEventListener('click', () => lbShow(lbK + 1));
-  lb.addEventListener('click', e => { if (e.target === lb && !lbSwiped) lbClose(); lbSwiped = false; });
-  addEventListener('keydown', e => {
-    if (lbK < 0) return;
-    if (e.key === 'Escape') lbClose();
-    if (e.key === 'ArrowRight') lbShow(lbK + 1);
-    if (e.key === 'ArrowLeft') lbShow(lbK - 1);
-  });
-  lb.addEventListener('pointerdown', e => { lx = e.clientX; lbSwiped = false; });
-  lb.addEventListener('pointerup', e => { if (lx === null) return; const dx = e.clientX - lx; lx = null; if (Math.abs(dx) > 50) { lbSwiped = true; lbShow(lbK + (dx < 0 ? 1 : -1)); } });
 
   function renderCV() {
     if (!$('#cvExp')) return;
@@ -316,18 +346,53 @@ const CV = {
     $('#mDesc').textContent = p.desc[lang];
     $('#mRole').textContent = p.role[lang];
     $('#mTools').textContent = p.tools;
+    $('#mTools').parentElement.hidden = !p.tools;   // sin herramientas cargadas, no se muestra esa fila
     const gal = $('#mGallery');
     gal.classList.toggle('photos', !!p.imgs);
-    gal.classList.toggle('with-video', !!p.video);
     // si tiene video: arriba a la izquierda el video (sin autoplay, con controles), a la derecha título y texto; abajo las capturas
-    $('.modal-panel').classList.toggle('has-video', !!p.video);
+    // video vertical (como Lemon): a la izquierda con el texto al lado. Horizontal (wide: true): arriba, a todo el ancho
+    // varios reels (reels: [...]): se ve uno solo, como Lemon, con flechitas para pasar a los otros
+    gal.classList.toggle('with-video', !!p.video || !!p.reels);
+    $('.modal-panel').classList.toggle('has-video', (!!p.video && !p.wide) || !!p.reels);
+    $('.modal-panel').classList.toggle('has-video-wide', !!p.video && !!p.wide);
     const vid = $('#mVideo');
-    vid.hidden = !p.video;
-    vid.innerHTML = p.video ? `<video class="m-video" src="${p.video}" poster="${p.imgs?.[0] || ''}" controls playsinline preload="metadata"></video>` : '';
+    vid.hidden = !p.video && !p.reels;
+    const media = p.reels
+      ? `<div class="m-player"><video class="m-video" controls playsinline preload="metadata"></video>
+          <button class="mp-arrow prev" data-d="-1" aria-label="${t('modal.prev')}"><span></span></button>
+          <button class="mp-arrow next" data-d="1" aria-label="${t('modal.next')}"><span></span></button></div>`
+      : p.video ? `<video class="m-video" src="${p.video}" poster="${p.cover || p.imgs?.[0] || ''}" controls playsinline preload="metadata"></video>` : '';
+    const links = p.links ? `<div class="m-links"><span class="label">${t(p.linksLabel || 'modal.full')}</span>${p.links.map(l =>
+        `<a href="${l.url}" target="_blank" rel="noopener" data-cursor="play">${l.label} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : '';
+    // con varios reels: cuál se ve + miniaturas + link van en la columna derecha, debajo del texto
+    const side = $('#mSide');
+    side.hidden = !p.reels;
+    side.innerHTML = p.reels ? `<p class="label mp-name"></p>
+         <div class="mp-thumbs">${p.reels.map((r, k) => `<button data-k="${k}" aria-label="${r.label[lang]}"><img src="${r.poster}" alt="" loading="lazy"><span>${r.label[lang]}</span></button>`).join('')}</div>` + links : '';
+    vid.innerHTML = !media ? '' : media + (p.reels ? '' : links);
+    if (p.reels) showReel(p, p.tileVideo || 0);
     gal.innerHTML = (p.imgs
-        ? p.imgs.map((src, k) => `<img src="${src}" alt="${p.title[lang]} — ${k + 1}" loading="lazy">`).join('')
+        ? p.imgs.map((src, k) => `<img src="${src}" alt="${p.title[lang]} — ${k + 1}" data-k="${k}" data-cursor="zoom" loading="lazy">`).join('')
         : t('modal.ph').map(x => `<div class="g" style="${artStyle(p.art)}">${x}</div>`).join(''));
   }
+  // reproductor de varios reels: cambia el video principal (sin autoplay al entrar; si ya estaba sonando, sigue el nuevo)
+  function showReel(p, k, play) {
+    const n = p.reels.length; k = (k + n) % n;
+    const box = $('#mVideo'), side = $('#mSide'), v = $('.m-video', box), r = p.reels[k];
+    box.dataset.k = k;
+    v.pause(); v.poster = r.poster; v.src = r.src;
+    if (play) v.play().catch(() => {});
+    $('.mp-name', side).textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} · ${r.label[lang]}`;
+    $$('.mp-thumbs button', side).forEach((b, j) => b.classList.toggle('on', j === k));
+  }
+  const onReelNav = e => {
+    const p = PROJECTS[current]; if (!p?.reels) return;
+    const a = e.target.closest('.mp-arrow, .mp-thumbs button'); if (!a) return;
+    const v = $('#mVideo .m-video'), playing = v && !v.paused;
+    showReel(p, a.dataset.d ? +$('#mVideo').dataset.k + +a.dataset.d : +a.dataset.k, playing);
+  };
+  $('#mVideo')?.addEventListener('click', onReelNav);
+  $('#mSide')?.addEventListener('click', onReelNav);
   function openModal(i) {
     current = i; fillModal();
     lastFocus = document.activeElement;
@@ -356,13 +421,48 @@ const CV = {
     $('#mPrev').addEventListener('click', () => step(-1));
     $('#mNext').addEventListener('click', () => step(1));
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    $('#mGallery').addEventListener('click', e => { const im = e.target.closest('img[data-k]'); if (im) lbOpen(PROJECTS[current].imgs, +im.dataset.k); });
   }
   addEventListener('keydown', e => {
-    if (current < 0) return;
+    if (current < 0 || lbK > -1) return;   // si el visor está abierto, las teclas son para el visor
     if (e.key === 'Escape') closeModal();
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft') step(-1);
   });
+
+  /* ---------- visor de fotos grandes ----------
+     Click en cualquier imagen de un proyecto (dentro del modal) = se abre grande, encima.
+     Flechas / ← → / deslizar para pasar entre las imágenes de ese proyecto; Esc, "cerrar" o click afuera para volver. */
+  const lb = document.createElement('div');
+  lb.className = 'lightbox'; lb.hidden = true;
+  lb.innerHTML = `<button class="lb-close label" data-cursor="close"></button>
+    <button class="lb-arrow prev" aria-label="←"><span></span></button>
+    <img class="lb-img" alt="">
+    <button class="lb-arrow next" aria-label="→"><span></span></button>
+    <span class="lb-count label"></span>`;
+  document.body.append(lb);
+  let lbList = [], lbK = -1, lx = null, lbSwiped = false;
+  const lbShow = k => {
+    lbK = (k + lbList.length) % lbList.length;
+    $('.lb-img', lb).src = lbList[lbK];
+    $('.lb-count', lb).textContent = `${String(lbK + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
+    $('.lb-close', lb).textContent = t('photo.close');
+    lb.classList.toggle('single', lbList.length < 2);
+  };
+  function lbOpen(list, k) { lbList = list; lbShow(k); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-open')); }
+  const lbClose = () => { lb.classList.remove('is-open'); lbK = -1; setTimeout(() => { if (lbK < 0) lb.hidden = true; }, 250); };
+  $('.lb-close', lb).addEventListener('click', lbClose);
+  $('.lb-arrow.prev', lb).addEventListener('click', () => lbShow(lbK - 1));
+  $('.lb-arrow.next', lb).addEventListener('click', () => lbShow(lbK + 1));
+  lb.addEventListener('click', e => { if (e.target === lb && !lbSwiped) lbClose(); lbSwiped = false; });
+  addEventListener('keydown', e => {
+    if (lbK < 0) return;
+    if (e.key === 'Escape') lbClose();
+    if (e.key === 'ArrowRight') lbShow(lbK + 1);
+    if (e.key === 'ArrowLeft') lbShow(lbK - 1);
+  });
+  lb.addEventListener('pointerdown', e => { lx = e.clientX; lbSwiped = false; });
+  lb.addEventListener('pointerup', e => { if (lx === null) return; const dx = e.clientX - lx; lx = null; if (Math.abs(dx) > 50) { lbSwiped = true; lbShow(lbK + (dx < 0 ? 1 : -1)); } });
 
   /* ---------- reel: partículas líquidas que se juntan y forman el reel ----------
      Cada partícula es un "pixel" de la portada del reel. Al principio están desparramadas

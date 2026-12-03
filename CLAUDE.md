@@ -17,7 +17,8 @@ y gimmicks interactivos. Sitio **estático**: HTML + CSS + JS puro, sin framewor
 
 - Sofía **no es desarrolladora**: explicarle todo lo de git/GitHub en términos simples, sin jerga, y decirle paso a paso
   qué tiene que hacer ella (por ejemplo, iniciar sesión en GitHub).
-- **Después de cada cambio que funcione: hacer commit y push** (lo pidió explícitamente). Mensajes de commit cortos y claros.
+- **No hacer commit ni push hasta que Sofía avise** (dic 2026: "no subas nada a GitHub, yo te aviso cuando subir";
+  reemplaza la regla anterior de subir después de cada cambio). Mensajes de commit cortos y claros.
 - El repo de GitHub es **privado** salvo que ella diga lo contrario.
 - No subir `pantallas/` si se decide limpiarla, ni archivos personales/sensibles.
 
@@ -72,11 +73,37 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    la cantidad en superíndice; la activa crema). Etiquetas (`TAGS`, textos `tag.*` en `I18N`): `video` = "edición de video /
    motion graphics", `diseno` = "diseño", `foto` = "fotografía". Cada proyecto tiene `tags: [...]` (puede llevar varias).
    **Cada proyecto es UNA pieza** (miniatura = 1.ª imagen; Lemon = su video con esa portada); al abrirlo se ven la
-   descripción y el resto de las imágenes (pedido de Sofía). Las fotos de `PHOTOS` van sueltas. Orden (`PIECES`): proyectos
-   adelante intercalados con una foto cada uno, después el resto de las fotos. Grilla CSS de filas de 4 px: `sizeTile()` le da a cada pieza las filas
+   descripción y el resto de las imágenes (pedido de Sofía). Orden = el de `PROJECTS`.
+   Grilla CSS de filas de 4 px: `sizeTile()` le da a cada pieza las filas
    según su proporción real (se lee de izquierda a derecha, sin huecos). 6 px de separación (4 en celular, 2 columnas).
    Hover: zoom leve + nombre del proyecto abajo; el video se reproduce mudo solo con el mouse encima.
-   Click: pieza de proyecto → **modal** (anterior/siguiente respeta el filtro); foto → visor grande (`.lightbox`, ahora oscuro).
+   Click: pieza de proyecto → **modal** (anterior/siguiente respeta el filtro). Dentro del modal, **click en cualquier imagen
+   = visor grande** (`.lightbox`, oscuro, encima del modal; flechas / ← → / deslizar entre las imágenes de ese proyecto; Esc vuelve al modal).
+   Videos en el modal: vertical (Lemon) = a la izquierda con el texto al lado (`.has-video`); horizontal (`wide: true`) =
+   arriba a todo el ancho (`.has-video-wide`).
+   **Balance Session — Intro** (motion, 2026): intro animada de las sesiones musicales de la productora Balance av (YouTube
+   pkSGYR4NzVM, VGReklTydO8, NDWg-PcW-VA = sesiones #1–#3, iguales con otro artista). `assets/balance/balance.mp4` = los
+   primeros 13 s de la #1 (intro + el chabón diciendo "Balance session", fundido 12,2–13 s; pedido de Sofía; H.264 1080p).
+   `01–06.jpg` = capturas de detalle en 4K: 01 aparato con SESSION (aprobada), 02 aparato con la pantalla vacía, apenas girado (cuadro de 1,1 s; 2.º reemplazo, como una captura que mandó Sofía),
+   03 pantalla 001 + botonera con aire alrededor (reencuadrada 2 veces; Sofía: las fotos tienen que "vender el render", de calidad y medio editoriales), 04–06 nombres en nubes de las 3 sesiones. Campo `links` = botones
+   "ver las sesiones completas" debajo del video (`.m-links`, YouTube en otra pestaña). Descripción escrita por Claude; herramientas vacías: **a confirmar con Sofía**.
+   **Animales SOS — La Nación** (2024, tag video): de la nota interactiva de La Nación
+   (lanacion.com.ar/sociedad/juguemos-que-animal-queres-ser-nid30112024/), **solo los 4 reels de la conductora** (los que se abren con
+   el play debajo de cada tarjeta: nutria, yaguareté, ballena, puma; JW Player 6TGTjr4g, S17ryKPT, AXNzSO0c, HiRdissP).
+   **NO** los videos cortos de chicos con filtros de cara AR ni los personajes 3D (ya me equivoqué una vez: Sofía no los quiere).
+   `assets/animales-sos/*.mp4` = versión 720×1280 (2,5–3,5 min, ~20–27 MB c/u) + una portada `.jpg` por reel (su placa de título "SOS …").
+   Campo `reels: [...]`: en el modal se ve **uno principal** (layout como Lemon) con flechitas y **4 miniaturas abajo** (placa de título
+   de cada uno, la activa con borde lima) para que se note que son 4 (`.m-player`, `.mp-arrow`, `.mp-thumbs`, función `showReel`;
+   pedido de Sofía). Las miniaturas, "01 / 04 · puma" y el link van en la **columna derecha, debajo del texto**
+   (`#mSide` en index.html, área `side` de la grilla; en celular, justo debajo del video; sin etiqueta "4 videos" en el mosaico, ella no la quiso). Orden: puma, nutria, yaguareté, ballena.
+   En el mosaico **no** se reproduce: con el mouse encima pasa rápido (280 ms) por las 4 portadas (`kind: 'cycle'`,
+   `data-cycle`; pedido de Sofía). `tileVideo` = cuál arranca primero en el modal (puma; portada = placa "SOS puma — Aventureros en problemas").
+   Stills: **solo 3** (pedido de Sofía): `01` placa "SOS nutria gigante", `02` pregunta + zócalo "Mili Masini",
+   `03` respuesta marcada. (Los `04–11.jpg` de la carpeta quedaron sin usar: otras placas, hojas, burbujas.)
+   Ojo: `.modal-panel` tiene alto fijo, por eso en `.has-video` las filas son `min-content` + una `auto` vacía (no `1fr`):
+   con `1fr` un video más alto que el texto pisaba las capturas. `linksLabel` = texto del botón
+   ("ver la nota completa"). Descripción y rol escritos por Claude, herramientas vacías: **a confirmar con Sofía**.
+   Lemon tiene `cover: assets/lemon/portada.jpg` (la 01 aclarada, pedido de Sofía).
    Filtro por link: `index.html?c=video|diseno|foto#trabajos`. Link directo a proyecto: `index.html#proyecto-N`.
    **`trabajos.html` ya no se usa**: solo redirige a la home (traduce `?c=motion|posters|foto` viejos).
    Los proyectos inventados (sin `imgs`) se borraron de `PROJECTS`.
@@ -104,10 +131,10 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
 - `PROJECTS`: el **primero real** es "Ethel Cain" (posters, 4 imágenes en `assets/ethel-cain/`, bajadas del carrusel de
   Pinterest de Sofía; año 2025 y herramienta Photoshop confirmados por ella). Segundo real: "La Buena Fortuna"
   (posters, 6 imágenes en `assets/la-buena-fortuna/`, slides 1–5 y 7 de su post de Instagram; posters para el cuarto
-  del videoclip de Avril Lerman + revista; año 2025 y Photoshop confirmados por ella). **Fotografía no usa proyectos**:
-  fotos sueltas en `PHOTOS` (10 de Buenos Aires Extremo 4 / Billboard AR, nov 2024, en `assets/fotografia/`, de su post
-  de Instagram); en el mosaico, click = visor grande
-  (`.lightbox`, flechas, ← →, Esc, deslizar).
+  del videoclip de Avril Lerman + revista; año 2025 y Photoshop confirmados por ella). **Fotografía**: dic 2026, Sofía pidió
+  que las fotos sean **un solo proyecto**, "Buenos Aires Extremo 4" (10 fotos en `assets/fotografia/`, Billboard AR, nov 2024,
+  de su post de Instagram); **tapa = foto 05** (la banda en el escenario). Descripción corta escrita por Claude y
+  herramientas vacías (`tools: ''` = esa fila no se muestra en el modal): **a confirmar con Sofía**.
   Se borraron los 3 proyectos inventados de foto. **Motion real**: "Lemon — Tarjeta de crédito" (animación 3D para el
   lanzamiento de la tarjeta de Lemon Cash, TikTok de @lemonapp_ar, ene 2026). Video propio en `assets/lemon/lemon.mp4`
   (H.264 576×1024; la versión 720p de TikTok es H.265 y no anda en todos los navegadores) + 6 capturas `01–06.jpg`.

@@ -483,6 +483,8 @@ ul { list-style: none; }
 }
 .tile-play::before { content: ''; margin-left: 2px; border-left: 9px solid var(--ink); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 .tile:hover .tile-play { opacity: 0; }
+/* la pieza que pasa entre portadas (Animales SOS) no reproduce: el play queda visible también con el mouse encima */
+.tile:hover img[data-cycle] + .tile-play { opacity: 1; }
 @media (max-width: 700px) {
   .work-mosaic { padding-top: 70px; }
   .work-tabs { top: 50px; gap: 6px; padding-bottom: 14px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -491,7 +493,7 @@ ul { list-style: none; }
   .mosaic { grid-template-columns: repeat(2, 1fr); gap: 4px; }
 }
 
-/* visor de fotos grandes */
+/* ---------- visor de fotos grandes (encima del modal) ---------- */
 .lightbox {
   position: fixed; inset: 0; z-index: 150; background: rgba(11, 11, 12, .96);
   display: grid; place-items: center; padding: 60px clamp(56px, 8vw, 110px);
@@ -510,6 +512,7 @@ ul { list-style: none; }
 .lb-arrow.next span { border-left: 24px solid #fff; }
 .lb-arrow:hover { transform: scale(1.15); }
 .lb-arrow.prev:hover span { border-right-color: var(--pink); } .lb-arrow.next:hover span { border-left-color: var(--pink); }
+.lightbox.single .lb-arrow, .lightbox.single .lb-count { display: none; }
 @media (max-width: 600px) { .lightbox { padding: 60px 8px; } .lb-arrow { top: auto; bottom: 6px; translate: none; } }
 
 /* ---------- sobre mí ---------- */
@@ -656,9 +659,48 @@ ul { list-style: none; }
 .modal-panel.has-video {
   display: grid; align-content: start; column-gap: clamp(20px, 3.5vw, 44px);
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  grid-template-areas: "top top" "vid title" "vid tags" "vid body" "vid ." "gal gal" "nav nav";
-  grid-template-rows: auto auto auto auto 1fr auto auto;
+  grid-template-areas: "top top" "vid title" "vid tags" "vid body" "vid side" "gal gal" "nav nav";
+  /* el panel tiene alto fijo (scrollea), así que no puede ser 1fr: la fila vacía (auto) crece lo que haga falta
+     para que el video entero quepa y las capturas arranquen debajo, sin que el video las pise */
+  grid-template-rows: auto min-content min-content min-content auto auto auto;
 }
+/* proyecto con video horizontal: el video arriba a todo el ancho, después el texto y las capturas de a tres */
+.has-video-wide .m-vid { margin-bottom: clamp(20px, 3vw, 36px); }
+.has-video-wide .m-video { aspect-ratio: 16 / 9; max-height: none; }
+/* varios reels (Animales SOS): uno principal con flechitas a los costados y puntitos abajo */
+.m-player { position: relative; }
+.mp-arrow {
+  position: absolute; top: 45%; translate: 0 -50%; width: 44px; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background: rgba(11, 11, 12, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .35); transition: background .2s, color .2s, transform .25s var(--ease);
+}
+.mp-arrow.prev { left: 10px; } .mp-arrow.next { right: 10px; }
+.mp-arrow span { width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.mp-arrow.prev span { border-right: 12px solid currentColor; margin-right: 3px; }
+.mp-arrow.next span { border-left: 12px solid currentColor; margin-left: 3px; }
+.mp-arrow:hover { background: var(--lime); color: var(--ink); transform: scale(1.08); }
+/* abajo del video: cuál se está viendo + las 4 miniaturas (placa de título de cada uno) para cambiar */
+.m-side[hidden] { display: none; }
+.has-video .m-side { grid-area: side; align-self: start; margin-top: 26px; padding-top: 18px; border-top: 1px solid #333; }
+.mp-name { margin: 0 0 10px; }
+.m-side .m-links { margin-top: 18px; }
+.mp-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 460px; }
+.mp-thumbs button { padding: 0; text-align: left; opacity: .5; transition: opacity .2s, transform .25s var(--ease); }
+.mp-thumbs button:hover { opacity: .85; transform: translateY(-2px); }
+.mp-thumbs img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; border: 2px solid transparent; transition: border-color .2s; }
+.mp-thumbs span { display: block; margin-top: 5px; font-family: var(--f-mono); font-size: 10px; line-height: 1.25; text-transform: lowercase; }
+.mp-thumbs button.on { opacity: 1; }
+.mp-thumbs button.on img { border-color: var(--lime); }
+.mp-thumbs button.on span { color: var(--lime); }
+/* botones para ver los videos enteros (YouTube, otra pestaña) */
+.m-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.m-links .label { color: var(--lime); margin-right: 4px; }
+.m-links a {
+  font-family: var(--f-mono); font-size: 12px; text-transform: lowercase;
+  border: 1px solid var(--paper); border-radius: 99px; padding: 6px 14px; transition: background .2s, color .2s, border-color .2s;
+}
+.m-links a:hover { background: var(--lime); color: var(--ink); border-color: var(--lime); }
 .has-video .m-top { grid-area: top; }
 .has-video .m-vid { grid-area: vid; align-self: start; }
 .has-video .m-title { grid-area: title; font-size: clamp(2.2rem, 4.6vw, 4.4rem); }
@@ -667,8 +709,9 @@ ul { list-style: none; }
 .has-video .m-gallery { grid-area: gal; margin-top: clamp(24px, 3vw, 40px); }
 .has-video .m-nav { grid-area: nav; }
 @media (max-width: 700px) {
-  .modal-panel.has-video { grid-template-columns: 1fr; grid-template-areas: "top" "vid" "title" "tags" "body" "gal" "nav"; grid-template-rows: none; }
+  .modal-panel.has-video { grid-template-columns: 1fr; grid-template-areas: "top" "vid" "side" "title" "tags" "body" "gal" "nav"; grid-template-rows: none; }
   .has-video .m-vid { justify-self: center; width: min(100%, 360px); margin-bottom: 20px; }
+  .has-video .m-side { justify-self: center; width: min(100%, 360px); margin: 0 0 28px; padding-top: 0; border-top: 0; }
 }
 @media (max-width: 600px) { .m-gallery.with-video { grid-template-columns: repeat(2, 1fr); } }
 /* foto real dentro de una tarjeta o un cuadrado del selector */
