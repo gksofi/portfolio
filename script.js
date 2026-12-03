@@ -313,7 +313,8 @@ const CV = {
       ? { kind: 'cycle', i, src: p.cover || p.reels[0].poster, list: [...new Set([p.cover, ...p.reels.map(r => r.poster)].filter(Boolean))], tags: p.tags }
       : p.video
       ? { kind: 'video', i, src: p.video, poster: p.cover || p.imgs?.[0] || '', tags: p.tags }
-      : { kind: 'proj', i, src: p.imgs?.[0], tags: p.tags })
+      // posters y fotos: con el mouse encima también pasan rápido por todas sus imágenes (pedido de Sofía)
+      : { kind: 'proj', i, src: p.imgs?.[0], list: p.imgs?.length > 1 ? p.imgs : null, tags: p.tags })
     .filter(x => x.src);
 
   function renderMosaic() {
@@ -328,7 +329,7 @@ const CV = {
         ? `<video src="${p.src}" poster="${p.poster}" muted loop playsinline preload="metadata"></video><span class="tile-play" aria-hidden="true"></span>`
         : p.kind === 'cycle'
         ? `<img src="${p.src}" alt="${title}" data-cycle="${p.list.join('|')}"><span class="tile-play" aria-hidden="true"></span>`
-        : `<img src="${p.src}" alt="${title}">`;
+        : `<img src="${p.src}" alt="${title}"${p.list ? ` data-cycle="${p.list.join('|')}"` : ''}>`;
       return `<button class="tile" data-i="${p.i}" data-cursor="view"${hide} aria-label="${title}">${media}<span class="tile-name">${title}</span></button>`;
     }).join('');
     $$('img, video', mosaic).forEach(m => m.addEventListener(m.tagName === 'IMG' ? 'load' : 'loadedmetadata', () => sizeTile(m.closest('.tile'))));
@@ -342,7 +343,9 @@ const CV = {
     const m = tl.querySelector('img, video');
     const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
     const gap = parseFloat(getComputedStyle(mosaic).rowGap) || 0;
-    const ratio = w && h ? h / w : 1.25;
+    // la proporción se guarda la 1.ª vez: las piezas que pasan entre imágenes no cambian de tamaño con cada una
+    if (w && h && !tl.dataset.ratio) tl.dataset.ratio = h / w;
+    const ratio = +tl.dataset.ratio || 1.25;
     tl.style.gridRowEnd = `span ${Math.max(1, Math.round((tl.offsetWidth * ratio + gap) / (ROW + gap)))}`;
   }
   function sizeTiles() { if (mosaic) $$('.tile:not([hidden])', mosaic).forEach(sizeTile); }

@@ -19,7 +19,9 @@ y gimmicks interactivos. Sitio **estático**: HTML + CSS + JS puro, sin framewor
   qué tiene que hacer ella (por ejemplo, iniciar sesión en GitHub).
 - **No hacer commit ni push hasta que Sofía avise** (dic 2026: "no subas nada a GitHub, yo te aviso cuando subir";
   reemplaza la regla anterior de subir después de cada cambio). Mensajes de commit cortos y claros.
-- El repo de GitHub es **privado** salvo que ella diga lo contrario.
+- El repo `gksofi/portfolio` es **público desde el 3 dic 2026** (Sofía: "hacelo público por ahora y después lo pasamos a Netlify"),
+  porque GitHub Pages gratis no anda con repos privados. Sitio publicado: **https://gksofi.github.io/portfolio/**
+  (se actualiza solo con cada push a `main`). Plan: pasarlo a Netlify y volver el repo a privado.
 - No subir `pantallas/` si se decide limpiarla, ni archivos personales/sensibles.
 
 ## Cómo correrlo
@@ -77,6 +79,9 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    Grilla CSS de filas de 4 px: `sizeTile()` le da a cada pieza las filas
    según su proporción real (se lee de izquierda a derecha, sin huecos). 6 px de separación (4 en celular, 2 columnas).
    Hover: zoom leve + nombre del proyecto abajo; el video se reproduce mudo solo con el mouse encima.
+   Las piezas **estáticas con varias imágenes** (posters y fotos: Ethel Cain, La Buena Fortuna, Buenos Aires Extremo 4) también
+   **pasan rápido (280 ms) por todas sus `imgs`** con el mouse encima (mismo `data-cycle` que los reels; pedido de Sofía, dic 2026) y al
+   salir vuelven a la tapa. `sizeTile()` guarda la proporción de la 1.ª imagen (`data-ratio`) para que la pieza no cambie de tamaño.
    Click: pieza de proyecto → **modal** (anterior/siguiente respeta el filtro). Dentro del modal, **click en cualquier imagen
    = visor grande** (`.lightbox`, oscuro, encima del modal; flechas / ← → / deslizar entre las imágenes de ese proyecto; Esc vuelve al modal).
    Videos en el modal: vertical (Lemon) = a la izquierda con el texto al lado (`.has-video`); horizontal (`wide: true`) =
@@ -166,7 +171,7 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   en el modal se ven todas, de a dos).
 - `CV` (años "20XX", lugares entre corchetes), bio (`about.p1/p2`), foto de "sobre mí", `cv.pdf`.
 - Contacto: `hola@tumail.com`, `@tuusuario`, `/in/tuusuario` (en `index.html`).
-- Publicar: todavía no (plugin de Netlify instalado, sin autorizar).
+- Publicar: en GitHub Pages por ahora (ver "Git y GitHub"); después Netlify (plugin instalado, sin autorizar).
 
 ## Historial de decisiones (no volver a proponer lo rechazado)
 
