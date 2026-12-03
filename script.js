@@ -76,7 +76,7 @@ const PROJECTS = [
       en: 'A 3D animation for the launch of the Lemon Cash credit card.',
     },
     role: { es: 'Animación 3D', en: '3D animation' }, tools: 'After Effects · Blender',
-    video: 'assets/lemon/lemon.mp4', cover: 'assets/lemon/portada.jpg', // portada = la 01 aclarada
+    video: 'assets/lemon/lemon.mp4', cover: 'assets/lemon/portada.jpg', // portada = cuadro del video a los 2,17 s (elegido por Sofía)
     imgs: ['assets/lemon/01.jpg', 'assets/lemon/02.jpg', 'assets/lemon/03.jpg',
            'assets/lemon/04.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
     art: { bg: '#0b0b0c', fg: '#00f076', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'LEMON' },
@@ -103,6 +103,24 @@ const PROJECTS = [
     art: { bg: '#8fb8e8', fg: '#ff5f8f', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'BALANCE' },
   },
   {
+    tags: ['video', 'diseno'], year: '2026',
+    title: { es: 'Humanos Mejorados — El Observador', en: 'Humanos Mejorados — El Observador' },
+    desc: {
+      es: 'Para El Observador Argentina: Humanos Mejorados, una serie de videos de divulgación en la que Victoria Costa Paz derriba mitos sobre el cerebro, la memoria y los hábitos. Edición, motion graphics e identidad visual de la serie.',
+      en: 'For El Observador Argentina: Humanos Mejorados («Upgraded Humans»), a popular-science video series in which Victoria Costa Paz debunks myths about the brain, memory and habits. Editing, motion graphics and the series’ visual identity.',
+    },
+    role: { es: 'Edición de video, motion graphics e identidad visual', en: 'Video editing, motion graphics and visual identity' }, tools: '',   // herramientas: a confirmar con Sofía
+    // episodios horizontales de YouTube: se ven adentro del modal (el reproductor se carga recién al tocar play).
+    // Para sumar un episodio: agregar { yt: 'ID', poster: ..., label } (la portada se baja de i.ytimg.com/vi/ID/maxresdefault.jpg)
+    wide: true,
+    reels: [
+      { yt: 'Jt07q-MY-Y8', poster: 'assets/humanos-mejorados/01.jpg', label: { es: '3 mitos sobre la memoria', en: '3 myths about memory' } },
+    ],
+    tileVideo: 0,
+    imgs: [],
+    art: { bg: '#0b0b0c', fg: '#6ee87a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'HUMANOS' },
+  },
+  {
     tags: ['video'], year: '2024',
     title: { es: 'Animales SOS — La Nación', en: 'Animales SOS — La Nación' },
     desc: {
@@ -124,6 +142,57 @@ const PROJECTS = [
     // stills de lo diseñado por Sofía: placas de título, trivias, zócalo, transición de hojas y de burbujas
     imgs: ['assets/animales-sos/01.jpg', 'assets/animales-sos/02.jpg', 'assets/animales-sos/03.jpg'],   // pedido de Sofía: solo estas 3
     art: { bg: '#f2c94c', fg: '#e8574b', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'SOS' },
+  },
+  {
+    tags: ['video'], year: '2024',
+    title: { es: 'Pagni en reels — La Nación', en: 'Pagni in reels — La Nación' },
+    desc: {
+      es: 'Para La Nación: reels armados con recortes de la columna de Carlos Pagni y declaraciones de Javier Milei. El texto aparece palabra por palabra al ritmo de la voz, con collages de fotos.',
+      en: 'For La Nación: reels built from clips of Carlos Pagni’s column and statements by Javier Milei. The text appears word by word in time with the voice, with photo collages.',
+    },
+    role: { es: 'Edición de video y motion graphics', en: 'Video editing and motion graphics' }, tools: 'Premiere',   // herramientas confirmadas por Sofía; rol a confirmar
+    // 11 reels de @lanacioncom (Instagram, ene–may 2024), en orden de fecha; portadas = un collage de fotos de cada uno
+    reels: [
+      ['01', 'Milei y Macri', 'Milei and Macri'],
+      ['02', 'Las cuasimonedas', 'Quasi-currencies'],
+      ['03', 'La dolarización', 'Dollarization'],
+      ['04', 'Los líderes de Milei', 'Milei’s heroes'],
+      ['05', 'Cristina IA', 'Cristina AI'],
+      ['06', 'La fórmula política', 'The political formula'],
+      ['07', 'El enfriamiento de la economía', 'The cooling economy'],
+      ['08', 'La casta 1 – Milei 0', 'The caste 1 – Milei 0'],
+      ['09', 'Milei y Estados Unidos', 'Milei and the US'],
+      ['10', 'Más casta que nunca', 'More caste than ever'],
+      ['11', 'Una discusión sobre el tiempo', 'An argument about time'],
+    ].map(([n, es, en]) => ({ src: `assets/pagni/${n}.mp4`, poster: `assets/pagni/${n}.jpg`, label: { es, en } })),
+    tileVideo: 0,
+    imgs: [],
+    art: { bg: '#101a2e', fg: '#efece4', font: "'Instrument Serif'", fv: 'normal', word: 'PAGNI' },
+  },
+  // Bimo y Xertica: traídos del portfolio viejo (gksofi.github.io/sofi), video + portada tal cual estaban ahí
+  {
+    tags: ['video'], year: '2022',   // año: a confirmar con Sofía
+    title: { es: 'Bimo — Billetera', en: 'Bimo — Wallet' },
+    desc: {
+      es: 'Motion graphics para Bimo, la billetera para pagar con QR y llevar todos tus descuentos: textos animados, la app en el celular y los comercios adheridos.',
+      en: 'Motion graphics for Bimo, the wallet to pay by QR and keep all your discounts: animated type, the app on a phone and the partner stores.',
+    },
+    role: { es: 'Motion graphics', en: 'Motion graphics' }, tools: '',   // herramientas: a confirmar con Sofía
+    video: 'assets/bimo/bimo.mp4', wide: true, cover: 'assets/bimo/portada.jpg',   // horizontal 1280×720, 30 s
+    imgs: [],
+    art: { bg: '#4a1a8a', fg: '#f6c445', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'BIMO' },
+  },
+  {
+    tags: ['video'], year: '2022',   // el logo del final dice «Xertica Academy 2022»
+    title: { es: 'Xertica Academy', en: 'Xertica Academy' },
+    desc: {
+      es: 'Video para lanzar Xertica Academy en Latinoamérica: edición dinámica y tipografía cinética a todo cuadro, con cortes al ritmo de la música.',
+      en: 'A video launching Xertica Academy across Latin America: fast-paced editing and full-frame kinetic type, cut to the beat of the music.',
+    },
+    role: { es: 'Edición de video y motion graphics', en: 'Video editing and motion graphics' }, tools: '',   // herramientas: a confirmar con Sofía
+    video: 'assets/xertica/xertica.mp4', wide: true, cover: 'assets/xertica/portada.jpg',   // horizontal 1280×720, 48 s
+    imgs: [],
+    art: { bg: '#0b0b0c', fg: '#e3dc4a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'XERTICA' },
   },
   {
     tags: ['diseno'], year: '2025',
@@ -353,12 +422,13 @@ const CV = {
     // video vertical (como Lemon): a la izquierda con el texto al lado. Horizontal (wide: true): arriba, a todo el ancho
     // varios reels (reels: [...]): se ve uno solo, como Lemon, con flechitas para pasar a los otros
     gal.classList.toggle('with-video', !!p.video || !!p.reels);
-    $('.modal-panel').classList.toggle('has-video', (!!p.video && !p.wide) || !!p.reels);
-    $('.modal-panel').classList.toggle('has-video-wide', !!p.video && !!p.wide);
+    // episodios horizontales de YouTube (reels con yt + wide, Humanos Mejorados): arriba a todo el ancho, miniaturas debajo
+    $('.modal-panel').classList.toggle('has-video', (!!p.video || !!p.reels) && !p.wide);
+    $('.modal-panel').classList.toggle('has-video-wide', (!!p.video || !!p.reels) && !!p.wide);
     const vid = $('#mVideo');
     vid.hidden = !p.video && !p.reels;
     const media = p.reels
-      ? `<div class="m-player"><video class="m-video" controls playsinline preload="metadata"></video>
+      ? `<div class="m-player${p.reels.length < 2 ? ' single' : ''}">${p.reels[0].yt ? '<div class="m-video m-yt"></div>' : '<video class="m-video" controls playsinline preload="metadata"></video>'}
           <button class="mp-arrow prev" data-d="-1" aria-label="${t('modal.prev')}"><span></span></button>
           <button class="mp-arrow next" data-d="1" aria-label="${t('modal.next')}"><span></span></button></div>`
       : p.video ? `<video class="m-video" src="${p.video}" poster="${p.cover || p.imgs?.[0] || ''}" controls playsinline preload="metadata"></video>` : '';
@@ -366,10 +436,12 @@ const CV = {
         `<a href="${l.url}" target="_blank" rel="noopener" data-cursor="play">${l.label} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : '';
     // con varios reels: cuál se ve + miniaturas + link van en la columna derecha, debajo del texto
     const side = $('#mSide');
-    side.hidden = !p.reels;
-    side.innerHTML = p.reels ? `<p class="label mp-name"></p>
-         <div class="mp-thumbs">${p.reels.map((r, k) => `<button data-k="${k}" aria-label="${r.label[lang]}"><img src="${r.poster}" alt="" loading="lazy"><span>${r.label[lang]}</span></button>`).join('')}</div>` + links : '';
-    vid.innerHTML = !media ? '' : media + (p.reels ? '' : links);
+    const thumbs = p.reels ? `<p class="label mp-name"${p.reels.length < 2 ? ' hidden' : ''}></p>
+         <div class="mp-thumbs${p.reels.length > 6 ? ' many' : ''}${p.wide ? ' wide' : ''}"${p.reels.length < 2 ? ' hidden' : ''}>${p.reels.map((r, k) => `<button data-k="${k}" aria-label="${r.label[lang]}"><img src="${r.poster}" alt="" loading="lazy"><span>${r.label[lang]}</span></button>`).join('')}</div>` + links : '';
+    // horizontales: las miniaturas van debajo del video (en la columna de al lado no hay lugar)
+    side.hidden = !p.reels || !!p.wide;
+    side.innerHTML = p.reels && !p.wide ? thumbs : '';
+    vid.innerHTML = !media ? '' : media + (p.reels ? (p.wide ? `<div class="m-side-in">${thumbs}</div>` : '') : links);
     if (p.reels) showReel(p, p.tileVideo || 0);
     gal.innerHTML = (p.imgs
         ? p.imgs.map((src, k) => `<img src="${src}" alt="${p.title[lang]} — ${k + 1}" data-k="${k}" data-cursor="zoom" loading="lazy">`).join('')
@@ -378,17 +450,32 @@ const CV = {
   // reproductor de varios reels: cambia el video principal (sin autoplay al entrar; si ya estaba sonando, sigue el nuevo)
   function showReel(p, k, play) {
     const n = p.reels.length; k = (k + n) % n;
-    const box = $('#mVideo'), side = $('#mSide'), v = $('.m-video', box), r = p.reels[k];
+    const box = $('#mVideo'), v = $('.m-video', box), r = p.reels[k];
     box.dataset.k = k;
-    v.pause(); v.poster = r.poster; v.src = r.src;
-    if (play) v.play().catch(() => {});
-    $('.mp-name', side).textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} · ${r.label[lang]}`;
-    $$('.mp-thumbs button', side).forEach((b, j) => b.classList.toggle('on', j === k));
+    if (r.yt) {
+      // YouTube: primero solo la portada con un play; el reproductor se crea al tocarlo (nada de autoplay)
+      v.innerHTML = `<button class="yt-poster" data-yt="${r.yt}" data-cursor="play" aria-label="play — ${r.label[lang]}"><img src="${r.poster}" alt=""><span class="yt-btn"><span></span></span></button>`;
+      if (play) ytPlay(v);
+    } else {
+      v.pause(); v.poster = r.poster; v.src = r.src;
+      if (play) v.play().catch(() => {});
+    }
+    $('.mp-name', modal).textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} · ${r.label[lang]}`;
+    $$('.mp-thumbs button', modal).forEach((b, j) => b.classList.toggle('on', j === k));
+  }
+  function ytPlay(box) {
+    const b = $('.yt-poster', box); if (!b) return;
+    const f = document.createElement('iframe');
+    f.title = b.getAttribute('aria-label');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&controls=1&modestbranding=1&playsinline=1&rel=0`;
+    b.replaceWith(f);
   }
   const onReelNav = e => {
     const p = PROJECTS[current]; if (!p?.reels) return;
+    const yp = e.target.closest('.yt-poster'); if (yp) { ytPlay(yp.parentElement); return; }
     const a = e.target.closest('.mp-arrow, .mp-thumbs button'); if (!a) return;
-    const v = $('#mVideo .m-video'), playing = v && !v.paused;
+    const v = $('#mVideo .m-video'), playing = v && (v.tagName === 'VIDEO' ? !v.paused : !!$('iframe', v));
     showReel(p, a.dataset.d ? +$('#mVideo').dataset.k + +a.dataset.d : +a.dataset.k, playing);
   };
   $('#mVideo')?.addEventListener('click', onReelNav);
@@ -405,6 +492,7 @@ const CV = {
     modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lock');
     $$('video', modal).forEach(v => v.pause());   // que no siga sonando el video al cerrar
+    $$('iframe', modal).forEach(f => f.remove());  // ni el de YouTube
     current = -1;
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }

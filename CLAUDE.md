@@ -87,6 +87,14 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    `01–06.jpg` = capturas de detalle en 4K: 01 aparato con SESSION (aprobada), 02 aparato con la pantalla vacía, apenas girado (cuadro de 1,1 s; 2.º reemplazo, como una captura que mandó Sofía),
    03 pantalla 001 + botonera con aire alrededor (reencuadrada 2 veces; Sofía: las fotos tienen que "vender el render", de calidad y medio editoriales), 04–06 nombres en nubes de las 3 sesiones. Campo `links` = botones
    "ver las sesiones completas" debajo del video (`.m-links`, YouTube en otra pestaña). Descripción escrita por Claude; herramientas vacías: **a confirmar con Sofía**.
+   **Humanos Mejorados — El Observador** (2026, tags video + diseño; va 3.º, después de Balance): serie de divulgación de
+   El Observador Argentina con Victoria Costa Paz (playlist de YouTube `PLA1qUJkEqP-w`). Sofía hizo edición, motion graphics e
+   identidad visual (confirmado). Episodios **de YouTube adentro del modal** (elección de Sofía, no se bajan): `reels` con `yt: 'ID'`
+   + `wide: true` → arriba a todo el ancho, portada con play de vidrio y el iframe se crea recién al tocarlo (`ytPlay`; se quita al
+   cerrar). Con un solo episodio no hay flechitas ni miniaturas; con 2+ aparecen debajo del video (`.m-side-in`, `.mp-thumbs.wide`).
+   Ep. 1 = `Jt07q-MY-Y8` (portada `assets/humanos-mejorados/01.jpg` = maxresdefault de YouTube). **Pendiente: sumar el ep. 2**
+   `plyvzyI3tRI` ("3 cambios de palabras…"), que el 3 dic 2026 todavía no estaba estrenado: bajar su portada como `02.jpg` y
+   agregarlo a `reels`. Sin stills. Herramientas vacías y texto escrito por Claude: **a confirmar**.
    **Animales SOS — La Nación** (2024, tag video): de la nota interactiva de La Nación
    (lanacion.com.ar/sociedad/juguemos-que-animal-queres-ser-nid30112024/), **solo los 4 reels de la conductora** (los que se abren con
    el play debajo de cada tarjeta: nutria, yaguareté, ballena, puma; JW Player 6TGTjr4g, S17ryKPT, AXNzSO0c, HiRdissP).
@@ -103,7 +111,19 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    Ojo: `.modal-panel` tiene alto fijo, por eso en `.has-video` las filas son `min-content` + una `auto` vacía (no `1fr`):
    con `1fr` un video más alto que el texto pisaba las capturas. `linksLabel` = texto del botón
    ("ver la nota completa"). Descripción y rol escritos por Claude, herramientas vacías: **a confirmar con Sofía**.
-   Lemon tiene `cover: assets/lemon/portada.jpg` (la 01 aclarada, pedido de Sofía).
+   **Pagni en reels — La Nación** (2024, tag video): 11 reels de @lanacioncom en Instagram (ene–may 2024) que Sofía editaba
+   con recortes de la columna de Carlos Pagni (6 dicen "Por Carlos Pagni"; los otros 5 son declaraciones de Milei y "Cristina IA",
+   mismo diseño: fondo azul, texto palabra por palabra, collages). Bajados con yt-dlp sin login. `assets/pagni/01–11.mp4` (720×1280,
+   orden por fecha) + `01–11.jpg` portadas (un collage de cada uno). Mismo armado que Animales SOS (`reels`, cycle en el mosaico);
+   con más de 6 reels las miniaturas van de a 6 (`.mp-thumbs.many`). Sin stills ni link. Herramientas: Premiere (confirmado por Sofía). Título, texto y rol escritos por Claude: **a confirmar**.
+   IDs: C2P1-JKhPBv, C2Qs0DpPjd5, C2srkTvNW1W, C20DXIOByJQ, C3izJuzNM3d, C4L-fDtsfo3, C4eNzP5tAj9, C5CHMKbsyiA, C5oECl2vY7X, C6MuL6chKXX, C6e4TJaMgvZ.
+   **Bimo — Billetera** y **Xertica Academy** (tag video, van después de Pagni; dic 2026 Sofía pidió sumarlos de su
+   **portfolio viejo** `https://gksofi.github.io/sofi/`, de ahí se bajaron video + portada tal cual: `assets/bimo/`, `assets/xertica/`,
+   H.264 1280×720, 30 s y 48 s, con faststart). Armado como Balance (`video` + `wide: true`), sin stills. Xertica = 2022 (lo dice su logo);
+   año de Bimo (2022), textos, rol y herramientas (vacías) escritos por Claude: **a confirmar**. Probablemente de su etapa en
+   Lavaworks (2021–22), sin confirmar. Del portfolio viejo **no** quiso (por ahora): Hacelo Girar, Mundial, Blanco Studio, Tini, SKYY Vodka.
+   Ese sitio viejo también tiene su mail/LinkedIn/Instagram reales y un reel en YouTube (`7r84ngO23ds`): no se usaron todavía.
+   Lemon tiene `cover: assets/lemon/portada.jpg` = cuadro del video a los **2,17 s** (la tarjeta con el bitcoin grande; lo eligió Sofía; antes era la 01 aclarada).
    Filtro por link: `index.html?c=video|diseno|foto#trabajos`. Link directo a proyecto: `index.html#proyecto-N`.
    **`trabajos.html` ya no se usa**: solo redirige a la home (traduce `?c=motion|posters|foto` viejos).
    Los proyectos inventados (sin `imgs`) se borraron de `PROJECTS`.
