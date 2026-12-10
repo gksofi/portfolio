@@ -101,9 +101,14 @@
        Las piezas y etiquetas salen de PROJECTS y PHOTOS (script.js). -->
   <section class="work-mosaic" id="trabajos">
     <h2 class="sr" data-i18n="work.title">trabajos</h2>
-    <nav class="work-tabs" id="workTabs" aria-label="Filtrar trabajos"></nav>
+    <div class="work-bar">
+      <nav class="work-tabs" id="workTabs" aria-label="Filtrar trabajos"></nav>
+      <div class="work-views" id="workViews"><button class="wview on" data-v="wall">muro</button><button class="wview" data-v="index">índice</button></div>
+    </div>
     <div class="mosaic" id="mosaic"></div>
+    <div class="work-index" id="workIndex"></div>
   </section>
+  <div class="work-peek" id="workPeek" aria-hidden="true"></div>
 
   <!-- SOBRE MÍ: título pixelado (ref. índice) + bio y retrato polaroid sobre oscuro + trayectoria como índice -->
   <section class="section about" id="sobre">

@@ -70,18 +70,22 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
      formarse, scrollea hasta el final y arranca. Si se vuelve a subir, se quita el video.
    - Video actual: YouTube `nstePKdipyI` (es un **placeholder** hasta que Sofía suba su reel 2026). Para cambiarlo,
      reemplazar el ID en `index.html` (`#reelPoster`) y `script.js` (busca `nstePKdipyI`, aparece 2 veces).
-4. **Trabajos** (`#trabajos`, `.work-mosaic`, **fondo negro**, dic 2026): **todo junto en un mosaico** (inspirado en una
-   referencia tipo muro de posters) con su propia **barra de filtros** pegada arriba (`#workTabs`, pastillas oscuras con
-   la cantidad en superíndice; la activa crema). Etiquetas (`TAGS`, textos `tag.*` en `I18N`): `video` = "edición de video /
-   motion graphics", `diseno` = "diseño", `foto` = "fotografía". Cada proyecto tiene `tags: [...]` (puede llevar varias).
-   **Cada proyecto es UNA pieza** (miniatura = 1.ª imagen; Lemon = su video con esa portada); al abrirlo se ven la
-   descripción y el resto de las imágenes (pedido de Sofía). Orden = el de `PROJECTS`.
-   Grilla CSS de filas de 4 px: `sizeTile()` le da a cada pieza las filas
-   según su proporción real (se lee de izquierda a derecha, sin huecos). 6 px de separación (4 en celular, 2 columnas).
-   Hover: zoom leve + nombre del proyecto abajo; el video se reproduce mudo solo con el mouse encima.
-   Las piezas **estáticas con varias imágenes** (posters y fotos: Ethel Cain, La Buena Fortuna, Buenos Aires Extremo 4) también
-   **pasan rápido (280 ms) por todas sus `imgs`** con el mouse encima (mismo `data-cycle` que los reels; pedido de Sofía, dic 2026) y al
-   salir vuelven a la tapa. `sizeTile()` guarda la proporción de la 1.ª imagen (`data-ratio`) para que la pieza no cambie de tamaño.
+4. **Trabajos** (`#trabajos`, `.work-mosaic`, **fondo negro**): **muro parejo + índice** (dic 2026, "opción B", elegida por Sofía
+   después de una review: el mosaico anterior "parecía un feed de redes de agencia"; referencia: dia.studio). Barra pegada arriba (`.work-bar`)
+   con corchetes: filtros `[ todo ] [ motion ] [ diseño ] [ fotografía ]` (cantidad en superíndice) a la izquierda y `[ muro ] [ índice ]`
+   a la derecha (`#workViews`, textos `work.wall` / `work.index`). Cada proyecto tiene `tags: [...]` (puede llevar varias).
+   **Muro** (`#mosaic`, `.wc`): 4 columnas (2 en celular), todas las piezas **4:5 con recorte**; las horizontales (`wide: true`) ocupan
+   2 columnas con el mismo alto. Abajo de cada una, siempre visibles: nombre (parte del título antes de " — "), epígrafe en cursiva
+   (campo **`kind: { es, en }`** de cada proyecto) y año. Hover: zoom 2 %, el video se reproduce mudo, y las piezas con varias imágenes
+   (reels, posters, fotos) pasan rápido (280 ms) por sus portadas (`data-cycle`).
+   **Índice** (`#workIndex`): los nombres en Instrument Serif grande, en 3 columnas según la 1.ª etiqueta; con el mouse encima aparece
+   la miniatura al lado del cursor (`#workPeek`). **Orden = el de `PROJECTS`, lo mejor primero** (reordenado dic 2026): Disbelieve, Dillom,
+   Lemon, Núcleo, Challengers, Oney Fame, Balance, Ethel Cain, Ilustración, Ford, La Buena Fortuna, Buenos Aires Extremo 4, y después
+   Humanos Mejorados, Animales SOS, Pagni, Natura, YPF, Bimo, Xertica. (Las notas de abajo que dicen "va después de X"
+   son del orden viejo.) Ya no se usan `small`, `.tile-group` ni las filas de 4 px de `sizeTile()`.
+   Descartado en la misma ronda: destacados grandes + archivo en lista; collage suelto tipo badbadbadbad.com (arrastrable).
+   Lemon en el muro usa `tileCover: assets/lemon/muro.jpg` (cuadro de los 12,3 s con las monedas cayendo, recortado 4:5 sin subtítulo; elegida por Sofía);
+   `portada.jpg` sigue siendo el póster del video en el modal.
    Click: pieza de proyecto → **modal** (anterior/siguiente respeta el filtro). Dentro del modal, **click en cualquier imagen
    = visor grande** (`.lightbox`, oscuro, encima del modal; flechas / ← → / deslizar entre las imágenes de ese proyecto; Esc vuelve al modal).
    Videos en el modal: vertical (Lemon) = a la izquierda con el texto al lado (`.has-video`); horizontal (`wide: true`) =
@@ -122,28 +126,73 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    orden por fecha) + `01–11.jpg` portadas (un collage de cada uno). Mismo armado que Animales SOS (`reels`, cycle en el mosaico);
    con más de 6 reels las miniaturas van de a 6 (`.mp-thumbs.many`). Sin stills ni link. Herramientas: Premiere (confirmado por Sofía). Título, texto y rol escritos por Claude: **a confirmar**.
    IDs: C2P1-JKhPBv, C2Qs0DpPjd5, C2srkTvNW1W, C20DXIOByJQ, C3izJuzNM3d, C4L-fDtsfo3, C4eNzP5tAj9, C5CHMKbsyiA, C5oECl2vY7X, C6MuL6chKXX, C6e4TJaMgvZ.
-   **Datos en reels — La Nación** (2024, tag video, va después de Pagni; dic 2026): 5 reels de @lanacioncom con gráficos animados de datos
+   **Datos en reels — La Nación** — **SACADO del sitio (9 dic 2026, pedido de Sofía)**; los archivos siguen en `assets/datos-ln/`. Era (2024, tag video, va después de Pagni; dic 2026): 5 reels de @lanacioncom con gráficos animados de datos
    (Sofía: "videos representando datos para La Nación"). IDs en su orden: C1NHDMao4-W (mesa navideña, dic 2023), C2dd91KJolU (paros en democracia),
    C2e3PQBvULQ (días hasta el primer paro), C4tcy54Kitr (100 días de Milei, dice "Edición: @gksofi"),
    C6ERQoDIA0P (inflación mes a mes, abr 2024). `assets/datos-ln/01,02,04,05,06.mp4` (720×1280 H.264; el 03, inflación interanual C3oFkz1qcC8, Sofía lo sacó) + `.jpg` = portada del post. Mismo armado que Pagni (`reels`, cycle).
    Instagram ya **no deja bajar sin cuenta** (yt-dlp: rate-limit): se bajaron desde el Chrome de Sofía con su sesión (extensión Claude in Chrome),
    juntando todo en un solo archivo porque Chrome frenaba las descargas múltiples. Texto escrito por Claude, herramientas vacías: **a confirmar**.
+   **Natura — #hacelogirar** (2022, tag video, va después de Datos en reels; dic 2026): 7 animaciones de las «7 R para una ciudadanía responsable»
+   (YouTube shorts, todos subidos el 27 may 2022, **cuadrados 1080×1080**). IDs en orden: rclKtyTs1u8 repensar, nTHEOB2mgEc reciclar,
+   KclQAKL68R4 recuperar, geMLAQJS_QI reparar, nPrjk1G5PN0 reutilizar, 8YZdJEUUQ9I reducir, MJQnDqxF5Z0 reflexionar. `assets/natura/01–07.mp4`
+   (yt-dlp, H.264) + `.jpg` = cuadro de la ruleta cayendo en cada R. Armado como Pagni (`reels`) pero **en el mosaico reproduce mudo el 1.er video** con el mouse encima (`tileHoverVideo: true`; pedido de Sofía, las portadas son casi iguales) + `square: true` → clase `.vid-square`
+   (recuadro y miniaturas 1:1, si no quedaban franjas negras). Es el "Hacelo Girar" del portfolio viejo (antes no lo quería; ahora sí).
+   Texto y rol ("Motion graphics") escritos por Claude, herramientas vacías: **a confirmar**.
+   **Ford — Historias de Pasión** (tag video, va después de Natura; dic 2026): 3 spots (el general de Vimeo 612701516 Sofía lo borró; quedan 612707656 Boca
+   "La llamada eterna" 45 s, 612708964 River "Lo que pide la jugada" 42 s; FansPower Ford, narra Eduardo Sacheri). **Sofía hizo las animaciones que se
+   proyectan** en la pantalla gigante del galpón (dicho por ella). `04` = "El momento esperado" (Copa Libertadores), video 2 del carrusel
+   de Instagram de @damigaro (CW9AsTivB7G, dic 2021; Sofía pidió solo ese): venía 720×720 con franjas negras → recortado a 720×404 y llevado a 1280×720. `assets/ford/02–03.mp4` (1920×1080 H.264 + AAC, ~25 MB c/u) + `.jpg` = un cuadro animado de cada uno.
+   Vimeo **no deja bajar sin cuenta** (yt-dlp pide login y el navegador de la app pide captcha): se bajaron desde el Chrome de Sofía juntando los pedazos HLS
+   (video + audio por separado, unidos con ffmpeg). Armado: `reels` + `wide: true` (miniaturas abajo del video). Año 2021 (subidos a Vimeo en sep 2021),
+   texto y rol escritos por Claude, herramientas vacías: **a confirmar**.
+   **Disbelieve — Videoclip** (tag video, va después de Ford; dic 2026): de su Behance (behance.net/gallery/169249021, "Disbelieve Video Clip | After Effects").
+   `assets/disbelieve/disbelieve.mp4` = el videoclip entero (6:32, 1920×1080; el original de Adobe pesaba 248 MB → recomprimido con CRF 25 para
+   quedar bajo el límite de 100 MB de GitHub). `01–12.jpg` = los 12 cuadros del Behance (1400×788). Portada en el mosaico = `06` (DISBELIEVE).
+   Armado como Balance (`video` + `wide: true` + capturas). Herramienta After Effects (lo dice el título); año 2023 (Behance abr 2023), texto y rol escritos por Claude: **a confirmar**.
+   **Plaza Logística — Videocaso** — **SACADO del sitio (9 dic 2026, pedido de Sofía)**; los archivos siguen en `assets/plaza-logistica/`. Era (tag video, va después de Disbelieve; dic 2026): video de sustentabilidad del canal de YouTube de **Lavaworks**
+   (vBCD8bkUjfk, 1 sep 2022, 1:55, 1920×1080). `assets/plaza-logistica/plaza.mp4` (yt-dlp, 48 MB) + `portada.jpg` (cuadro de los 50 s, "100 %").
+   Armado como Bimo (`video` + `wide: true`, sin stills). Texto y rol escritos por Claude, herramientas vacías: **a confirmar**.
+   **YPF — Drones** (tag video, va después de Plaza Logística; dic 2026): del canal de YouTube de **Lavaworks** (OJysH0RK0gQ, 1 sep 2022, 38 s, 1920×1080).
+   `assets/ypf-drones/ypf.mp4` + `portada.jpg` (cuadro de los 2,9 s). Armado como Bimo. Texto y rol escritos por Claude, herramientas vacías: **a confirmar**.
    **Bimo — Billetera** y **Xertica Academy** (tag video, van después de Pagni; dic 2026 Sofía pidió sumarlos de su
    **portfolio viejo** `https://gksofi.github.io/sofi/`, de ahí se bajaron video + portada tal cual: `assets/bimo/`, `assets/xertica/`,
    H.264 1280×720, 30 s y 48 s, con faststart). Armado como Balance (`video` + `wide: true`), sin stills. Xertica = 2022 (lo dice su logo);
    año de Bimo (2022), textos, rol y herramientas (vacías) escritos por Claude: **a confirmar**. Probablemente de su etapa en
-   Lavaworks (2021–22), sin confirmar. Del portfolio viejo **no** quiso (por ahora): Hacelo Girar, Mundial, Blanco Studio, Tini, SKYY Vodka.
+   Lavaworks (2021–22), sin confirmar. Del portfolio viejo **no** quiso (por ahora): Mundial, Blanco Studio, Tini, SKYY Vodka.
    Ese sitio viejo también tiene su mail/LinkedIn/Instagram reales y un reel en YouTube (`7r84ngO23ds`): no se usaron todavía.
    **Núcleo — Identidad visual** (tag diseño, va antes de Ethel Cain; dic 2026): de su Behance (behance.net/gallery/184979807).
    `assets/nucleo/nucleo.mp4` = animación del logo (5 s, 1920×1080, bajada del reproductor de Adobe tal cual), `portada.jpg` = su último cuadro.
    `01–04.jpg` = **solo las 4 pantallas que eligió Sofía** (grilla constructiva, paleta, tramas, tratamiento de imagen; los PNG originales
    8000×4500 con transparencia, pasados a fondo blanco y 2400 px). El brandbook tiene 18 pantallas; las otras no las quiso.
    Armado como Balance (`video` + `wide: true`), pero con `imgsTop: true`: las pantallas van **pegadas abajo del video, de a dos**, antes del título (pedido de Sofía; clase `.imgs-top`). Año 2023 (subido a Behance en nov 2023), texto y rol escritos por Claude, herramientas vacías: **a confirmar**.
+   **Dillom — La carie de tu muela** (tag diseño, va después de Núcleo y antes de Ethel Cain; dic 2026): póster de su Instagram @geka_design
+   (DA1m2uyPvIM, oct 2024; caption: "@rip.Dillom saco un discaso este año y su mejor tema merecía un póster"). `assets/la-caries/caries.mp4` = el video
+   (7 s, 1080×1920; venía en VP9 → pasado a H.264), `poster.jpg` = cuadro de los **2,4 s** con el póster ya armado (igual a la captura que mandó Sofía),
+   `video.jpg` = cuadro de 1 s (miniatura del video). Pedido de Sofía: **primero la captura y con la flechita, el video**. Armado: `reels` que mezcla
+   una imagen (`{ img }`) y un video; `showReel` cambia el elemento `.m-video` (img/video) según el tipo. `tileImgs: [...]` = qué imágenes se ven en el mosaico
+   (aunque tenga video; si hay varias pasan con el mouse encima); acá solo la captura, quieta. Bajado desde el Chrome de Sofía (API de Instagram con su sesión). Título leído del póster ("LA CARIE DE TU MUELA"), texto y rol
+   escritos por Claude, herramientas vacías: **a confirmar**.
+   **Oney Fame — C.A.P.S** (tag diseño, va después de Dillom; dic 2026): reel de @geka_design (DHUZWyCPnin, mar 2025). **Mismo armado que Dillom**
+   (pedido de Sofía): `assets/caps/caps.mp4` (12,8 s, 720×1280 H.264, tal cual de Instagram), `poster.jpg` = cuadro de los 5 s (el póster está completo
+   desde los 3,5 s), `video.jpg` = cuadro de 0,8 s. Texto y rol escritos por Claude, herramientas vacías: **a confirmar**.
+   **Challengers — Tapa del soundtrack** (tags diseño + video, va después de Oney Fame; dic 2026): carrusel de Instagram de @geka_design (C-WJdzqhGUL,
+   ago 2024; tapa alternativa del soundtrack de Trent Reznor y Atticus Ross). `01.jpg` (con alambre) y `02.jpg` (limpia) = las tapas 1080×1080;
+   `original.mp4` = el video tal cual (Instagram solo lo tiene en **360×360**, 8 s; sin usar en el sitio). `visualizer.mp4` = **mockup armado por Claude**
+   (pedido de Sofía: "como si fuese un visualizer de Spotify"): 720×1280, 16 s (el video 2 veces). Fondo = **cielo extendido con Firefly** (expansión generativa de Adobe
+   de un cuadro del video, 1080×1080 → 1080×1920; el fondo del video es quieto, solo gira la pelota): el video va en el medio (y = 280) con los bordes
+   fundidos 28 px. Antes probé el video agrandado y desenfocado de fondo, y estirar las franjas de cielo: Sofía dijo que quedaba raro. Encima va la pantalla "reproduciendo ahora" (tema "Challengers", barra de progreso que avanza, botones; **sin logo de Spotify**). Hecho con
+   ffmpeg + un SVG de la interfaz (el SVG no quedó en el repo). En el modal: el mockup como Lemon + las 2 tapas abajo; en el mosaico `tileImgs` = **01 (con alambre, la eligió Sofía) → 02**.
+   Texto y rol escritos por Claude, herramientas vacías: **a confirmar**.
+   **Ilustración — Procreate** (tag diseño, va después de Challengers; dic 2026): carrusel de @geka_design (DP2PiGWjXsA, oct 2025): ilustración de
+   una chica verde con rodetes. `assets/procreate/ilustracion.jpg` (904×1205) + `procreate.mp4` (la ilustración animada, 6,8 s, 720×960; venía en VP9 → H.264)
+   + `video.jpg` (cuadro de 1 s). **Mismo armado que Dillom** (elección de Sofía). **Sin descripción**: Sofía pidió no sumar el texto del post
+   (`desc` vacío). `ratio34: true` → clase `.vid-34` (recuadro y miniaturas 3:4, si no quedaban franjas negras). Herramienta Procreate (lo dice el post);
+   título y rol escritos por Claude: **a confirmar**.
    Lemon tiene `cover: assets/lemon/portada.jpg` = cuadro del video a los **2,17 s** (la tarjeta con el bitcoin grande; lo eligió Sofía; antes era la 01 aclarada).
    Filtro por link: `index.html?c=video|diseno|foto#trabajos`. Link directo a proyecto: `index.html#proyecto-N`.
    **`trabajos.html` ya no se usa**: solo redirige a la home (traduce `?c=motion|posters|foto` viejos).
    Los proyectos inventados (sin `imgs`) se borraron de `PROJECTS`.
-5. **Sobre mí** (`#sobre`, **fondo gris claro** `#b9bac0` (el mismo gris del reel, lo eligió Sofía) con letras oscuras, para que no sea el mismo negro de Trabajos; dic 2026. Antes probó gris grafito `#2b2b2e`, rosa bebé `#f9d6e3` y rosa empolvado `#dca6b8`. Pendiente: buscar qué más sumarle. Los colores están en variables `--ab-*` en `.about`; el título pixelado toma el `color` de `.ab-pix`): mezcla de 2 referencias de Sofía (un "Table of contents" con título
+5. **Sobre mí** (`#sobre`, **fondo rosa fuerte** `var(--pink)` #ff3fa4, el mismo de Contacto (lo eligió Sofía el 9 dic 2026, sabiendo que queda pegado a Contacto sin corte), letras oscuras y "Trayectoria" en relieve `#f2369a`. Antes: gris claro `#b9bac0`, gris grafito `#2b2b2e`, rosa bebé `#f9d6e3` y rosa empolvado `#dca6b8`. Pendiente: buscar qué más sumarle. Los colores están en variables `--ab-*` en `.about`; el título pixelado toma el `color` de `.ab-pix`): mezcla de 2 referencias de Sofía (un "Table of contents" con título
    pixelado gigante + columnas de índice, y un "About me" oscuro con cursiva en relieve). De arriba a abajo:
    - **"sobre mí" pixelado** (`#pixTitle`, `drawPixTitle()` en script.js): Anybody 800 dibujada en un canvas de 40 px de alto, sin
      grises, y agrandada con `image-rendering: pixelated`. Se redibuja al cambiar de idioma ("about me"). Ojo: el canvas necesita su propio

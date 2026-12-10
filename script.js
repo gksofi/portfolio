@@ -17,7 +17,7 @@ const I18N = {
     'reel.hint': 'scrolleá para abrir ↓', 'reel.sound': '▶ ver reel',
     'reel.note': 'Acá va tu reel → reemplazá este bloque por tu video (mp4, Vimeo o YouTube).',
     'work.title': 'trabajos', 'work.sub': 'selección de proyectos — hacé click en cada uno',
-    'work.all': 'todos', 'tag.video': 'edición de video / motion graphics', 'tag.diseno': 'diseño', 'tag.foto': 'fotografía', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
+    'work.all': 'todo', 'work.wall': 'muro', 'work.index': 'índice', 'tag.video': 'edición de video / motion graphics', 'tag.diseno': 'diseño', 'tag.foto': 'fotografía', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'fotografía',
     'work.ph': 'placeholder',
     'work.back': '← trabajos', 'work.projects': 'proyectos', 'work.photos': 'fotos', 'photo.close': 'cerrar ✕',
     'about.title': 'sobre mí',
@@ -45,7 +45,7 @@ const I18N = {
     'reel.hint': 'scroll to open ↓', 'reel.sound': '▶ play reel',
     'reel.note': 'Your reel goes here → replace this block with your video (mp4, Vimeo or YouTube).',
     'work.title': 'work', 'work.sub': 'selected projects — click to open each one',
-    'work.all': 'all', 'tag.video': 'video editing / motion graphics', 'tag.diseno': 'design', 'tag.foto': 'photography', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
+    'work.all': 'all', 'work.wall': 'wall', 'work.index': 'index', 'tag.video': 'video editing / motion graphics', 'tag.diseno': 'design', 'tag.foto': 'photography', 'work.motion': 'motion', 'work.posters': 'posters', 'work.photo': 'photography',
     'work.ph': 'placeholder',
     'work.back': '← work', 'work.projects': 'projects', 'work.photos': 'photos', 'photo.close': 'close ✕',
     'about.title': 'about me',
@@ -68,22 +68,110 @@ const I18N = {
    imgs: (opcional) fotos reales del proyecto. La primera es la miniatura; al abrirlo se ven todas.
    Si un proyecto tiene imgs, se usan en vez del placeholder. */
 const PROJECTS = [
+  // Disbelieve: de su Behance (behance.net/gallery/169249021), videoclip animado en After Effects + 12 cuadros
+  {
+    tags: ['video'], year: '2023',   // año: subido a Behance en abr 2023 (a confirmar)
+    title: { es: 'Disbelieve — Videoclip', en: 'Disbelieve — Music video' },
+    kind: { es: 'Videoclip', en: 'Music video' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Videoclip animado para «Disbelieve», hecho en After Effects. Ilustración en blanco y negro con mucho contraste —un chico que escapa por el bosque, una moto, acantilados y siluetas— y tipografía gigante que entra al ritmo de la letra.',
+      en: 'An animated music video for “Disbelieve”, made in After Effects. High-contrast black-and-white illustration — a boy running through the woods, a motorbike, cliffs and silhouettes — with giant type that hits in time with the lyrics.',
+    },
+    role: { es: 'Animación y motion graphics', en: 'Animation and motion graphics' }, tools: 'After Effects',   // After Effects lo dice el título del Behance; rol y texto a confirmar
+    video: 'assets/disbelieve/disbelieve.mp4', wide: true, cover: 'assets/disbelieve/06.jpg',   // 1920×1080, 6:32, recomprimido para que pese menos de 100 MB
+    imgs: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(n => `assets/disbelieve/${n}.jpg`),
+    art: { bg: '#0b0b0c', fg: '#efece4', font: "'Anybody'", fv: "'wdth' 60,'wght' 900", word: 'DISBELIEVE' },
+  },
+  // Dillom: post de Instagram de @geka_design (DA1m2uyPvIM, oct 2024), póster que se arma en un video vertical de 7 s
+  {
+    tags: ['diseno'], year: '2024',
+    title: { es: 'Dillom — La carie de tu muela', en: 'Dillom — La carie de tu muela' },
+    kind: { es: 'Póster', en: 'Poster' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Póster para «La carie de tu muela», de Dillom: una muela hecha de cuerpos enredados, telarañas y tipografía black metal. En el video, el póster se arma capa por capa.',
+      en: 'A poster for Dillom’s «La carie de tu muela»: a molar made of tangled bodies, cobwebs and black-metal lettering. In the video, the poster builds up layer by layer.',
+    },
+    role: { es: 'Diseño de póster y animación', en: 'Poster design and animation' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    // pedido de Sofía: primero la captura del póster ya armado (cuadro de los 2,4 s) y con la flechita, el video
+    cover: 'assets/la-caries/poster.jpg',
+    reels: [
+      { img: 'assets/la-caries/poster.jpg', poster: 'assets/la-caries/poster.jpg', label: { es: 'póster', en: 'poster' } },
+      { src: 'assets/la-caries/caries.mp4', poster: 'assets/la-caries/video.jpg', label: { es: 'video', en: 'video' } },
+    ],
+    tileVideo: 0, tileImgs: ['assets/la-caries/poster.jpg'],   // en el mosaico: solo la captura, quieta
+    imgs: [],
+    art: { bg: '#0b0b0c', fg: '#fff', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'DILLOM' },
+  },
   {
     tags: ['video'], year: '2026',
     title: { es: 'Lemon — Tarjeta de crédito', en: 'Lemon — Credit Card' },
+    kind: { es: 'Animación 3D', en: '3D animation' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
       es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash.',
       en: 'A 3D animation for the launch of the Lemon Cash credit card.',
     },
     role: { es: 'Animación 3D', en: '3D animation' }, tools: 'After Effects · Blender',
+    tileCover: 'assets/lemon/muro.jpg',   // portada solo en el muro de Trabajos: cuadro de los 12,3 s (monedas cayendo), recortado 4:5 sin el subtítulo (elegida por Sofía, dic 2026)
     video: 'assets/lemon/lemon.mp4', cover: 'assets/lemon/portada.jpg', // portada = cuadro del video a los 2,17 s (elegido por Sofía)
     imgs: ['assets/lemon/01.jpg', 'assets/lemon/02.jpg', 'assets/lemon/03.jpg',
            'assets/lemon/04.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
     art: { bg: '#0b0b0c', fg: '#00f076', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'LEMON' },
   },
+  // Núcleo: de su Behance (behance.net/gallery/184979807), animación del logo + 4 pantallas del brandbook que eligió Sofía
+  {
+    tags: ['diseno'], year: '2023',   // año: el proyecto se subió a Behance en nov 2023 (a confirmar)
+    title: { es: 'Núcleo — Identidad visual', en: 'Núcleo — Visual identity' },
+    kind: { es: 'Identidad visual', en: 'Visual identity' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Identidad visual para Núcleo: logo con grilla constructiva, un isotipo que late como una célula, paleta ácida, tramas y un tratamiento de imagen con formas líquidas. La idea: transformar el vínculo de afuera hacia adentro, hasta llegar al núcleo, la versión más genuina.',
+      en: 'Visual identity for Núcleo: a logo built on a construction grid, an icon that pulses like a cell, an acid palette, patterns and an image treatment with liquid shapes. The idea: transforming the bond from the outside in, all the way to the core, its most genuine version.',
+    },
+    role: { es: 'Identidad visual y animación del logo', en: 'Visual identity and logo animation' }, tools: '',   // herramientas: a confirmar con Sofía
+    video: 'assets/nucleo/nucleo.mp4', wide: true, cover: 'assets/nucleo/portada.jpg',   // horizontal 1920×1080, 5 s
+    imgs: ['assets/nucleo/01.jpg', 'assets/nucleo/02.jpg', 'assets/nucleo/03.jpg', 'assets/nucleo/04.jpg'],   // PNG con fondo blanco
+    imgsTop: true,   // pedido de Sofía: las pantallas van pegadas abajo del video, antes del título
+    art: { bg: '#c1ff72', fg: '#7c00dd', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'NÚCLEO' },
+  },
+  // Challengers: carrusel de Instagram de @geka_design (C-WJdzqhGUL, ago 2024): video 360×360 de 8 s + 2 tapas 1080×1080.
+  // visualizer.mp4 = mockup armado por Claude (pedido de Sofía): el video como Canvas de Spotify, con la pantalla de "reproduciendo ahora" (sin logo)
+  {
+    tags: ['diseno', 'video'], year: '2024',
+    title: { es: 'Challengers — Tapa del soundtrack', en: 'Challengers — Soundtrack cover' },
+    kind: { es: 'Tapa del soundtrack', en: 'Soundtrack cover' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Tapa alternativa para el soundtrack de Challengers, de Trent Reznor y Atticus Ross: una pelota de tenis 3D atravesada por alambre de púas, flotando en el cielo y envuelta en plástico. La versión animada, con la pelota girando y el alambre que se arma y se desarma, montada como el visualizer de un tema.',
+      en: 'An alternative cover for Trent Reznor and Atticus Ross’s Challengers soundtrack: a 3D tennis ball wrapped in barbed wire, floating in the sky under plastic shrink-wrap. The animated version, with the ball spinning and the wire building up and coming apart, staged as a track visualizer.',
+    },
+    role: { es: 'Diseño de tapa y animación', en: 'Cover design and animation' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    video: 'assets/soundtracks/visualizer.mp4', cover: 'assets/soundtracks/visualizer.jpg',   // vertical 720×1280, 16 s (el video original, 2 veces)
+    tileImgs: ['assets/soundtracks/01.jpg', 'assets/soundtracks/02.jpg'],   // en el mosaico: la tapa con alambre (elegida por Sofía); con el mouse encima pasa a la otra
+    imgs: ['assets/soundtracks/01.jpg', 'assets/soundtracks/02.jpg'],
+    art: { bg: '#5aa0e6', fg: '#d6e021', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'CHALLENGERS' },
+  },
+  // Oney Fame: reel de Instagram de @geka_design (DHUZWyCPnin, mar 2025), póster que se arma en un video vertical de 12,8 s (mismo armado que Dillom)
+  {
+    tags: ['diseno'], year: '2025',
+    title: { es: 'Oney Fame — C.A.P.S', en: 'Oney Fame — C.A.P.S' },
+    kind: { es: 'Póster', en: 'Poster' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Póster para «C.A.P.S», de Oney Fame: su retrato en un recuadro azul rodeado de ornamentos tribales blancos, el título en bloque y una frase del tema en letras de grafiti, sobre papel azul gastado. En el video, el póster se arma capa por capa.',
+      en: 'A poster for Oney Fame’s «C.A.P.S»: his portrait in a blue frame surrounded by white tribal ornaments, block-letter title and a line from the song in graffiti lettering, over worn blue paper. In the video, the poster builds up layer by layer.',
+    },
+    role: { es: 'Diseño de póster y animación', en: 'Poster design and animation' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    // primero la captura del póster ya armado (cuadro de los 5 s) y con la flechita, el video
+    cover: 'assets/caps/poster.jpg',
+    reels: [
+      { img: 'assets/caps/poster.jpg', poster: 'assets/caps/poster.jpg', label: { es: 'póster', en: 'poster' } },
+      { src: 'assets/caps/caps.mp4', poster: 'assets/caps/video.jpg', label: { es: 'video', en: 'video' } },
+    ],
+    tileVideo: 0, tileImgs: ['assets/caps/poster.jpg'],   // en el mosaico: solo la captura, quieta
+    imgs: [],
+    art: { bg: '#0b2a7a', fg: '#fff', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'CAPS' },
+  },
   {
     tags: ['video'], year: '2026',
     title: { es: 'Balance Session — Intro', en: 'Balance Session — Intro' },
+    kind: { es: 'Intro animada', en: 'Animated intro' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
       es: 'Intro animada de Balance Session, las sesiones musicales de la productora Balance av. Un aparatito 3D rosa marca el número de sesión y el nombre de cada artista se arma con nubes. Por ahora son tres capítulos: Diego Smith, Pausrrrr y Soffyy.',
       en: 'Animated intro for Balance Session, the music sessions by production company Balance av. A little pink 3D device counts the session number and each artist’s name forms out of clouds. Three episodes so far: Diego Smith, Pausrrrr and Soffyy.',
@@ -103,8 +191,86 @@ const PROJECTS = [
     art: { bg: '#8fb8e8', fg: '#ff5f8f', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'BALANCE' },
   },
   {
+    tags: ['diseno'], year: '2025',
+    title: { es: 'Ethel Cain', en: 'Ethel Cain' },
+    kind: { es: 'Posters', en: 'Posters' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Serie de cuatro posters inspirados en la música de Ethel Cain y su disco Preacher’s Daughter. Encaje, piel de ciervo, papel en relieve y caligrafía, en una paleta cálida y gastada de gótico americano.',
+      en: 'A series of four posters inspired by Ethel Cain’s music and her album Preacher’s Daughter. Lace, deer hide, embossed paper and calligraphy in a warm, worn Southern Gothic palette.',
+    },
+    role: { es: 'Diseño de posters, tipografía', en: 'Poster design, typography' }, tools: 'Photoshop',
+    imgs: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg', 'assets/ethel-cain/04.jpg'],
+    art: { bg: '#efe6d8', fg: '#7a5a3a', font: "'Pinyon Script'", word: 'Ethel Cain' },
+  },
+  // Ilustración en Procreate: carrusel de Instagram de @geka_design (DP2PiGWjXsA, oct 2025): video 720×960 de 6,8 s + la ilustración 904×1205.
+  // Mismo armado que Dillom (pedido de Sofía). Sin descripción: Sofía pidió no sumar el texto del post
+  {
+    tags: ['diseno'], year: '2025',
+    title: { es: 'Ilustración — Procreate', en: 'Illustration — Procreate' },   // título: a confirmar con Sofía
+    kind: { es: 'Ilustración', en: 'Illustration' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: { es: '', en: '' },
+    role: { es: 'Ilustración y animación', en: 'Illustration and animation' }, tools: 'Procreate',
+    cover: 'assets/procreate/ilustracion.jpg',
+    reels: [
+      { img: 'assets/procreate/ilustracion.jpg', poster: 'assets/procreate/ilustracion.jpg', label: { es: 'ilustración', en: 'illustration' } },
+      { src: 'assets/procreate/procreate.mp4', poster: 'assets/procreate/video.jpg', label: { es: 'video', en: 'video' } },
+    ],
+    tileVideo: 0, ratio34: true, tileImgs: ['assets/procreate/ilustracion.jpg'],   // en el mosaico: solo la ilustración, quieta
+    imgs: [],
+    art: { bg: '#efe6d8', fg: '#e0156b', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'GK' },
+  },
+  // Ford Historias de Pasión: 3 spots de Vimeo (612701516, 612707656, 612708964), 1920×1080; Sofía hizo las animaciones que se proyectan
+  {
+    tags: ['video'], year: '2021',   // año: los videos se subieron a Vimeo en sep 2021 (a confirmar)
+    title: { es: 'Ford — Historias de Pasión', en: 'Ford — Stories of Passion' },
+    kind: { es: 'Animaciones', en: 'Animations' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Campaña de Ford con historias reales de hinchas. En un galpón enorme, las historias cobran vida en una pantalla gigante: hice las animaciones que se proyectan, ilustradas y en movimiento, que acompañan el relato de cada hincha, de Boca y de River.',
+      en: 'A Ford campaign built on real fans’ stories. In a huge warehouse, each story comes to life on a giant screen: I made the projected animations, illustrated and in motion, that go along with each fan’s story, from Boca and River.',
+    },
+    role: { es: 'Animación de las proyecciones', en: 'Projected animations' }, tools: '',   // herramientas: a confirmar con Sofía
+    wide: true,
+    reels: [
+      ['02', 'La llamada eterna (Boca Juniors)', 'The eternal call (Boca Juniors)'],
+      ['03', 'Lo que pide la jugada (River Plate)', 'What the play calls for (River Plate)'],
+      ['04', 'El momento esperado (Copa Libertadores)', 'The long-awaited moment (Copa Libertadores)'],   // del carrusel de @damigaro (IG CW9AsTivB7G, video 2), recortado sin franjas negras
+    ].map(([n, es, en]) => ({ src: `assets/ford/${n}.mp4`, poster: `assets/ford/${n}.jpg`, label: { es, en } })),
+    tileVideo: 0,
+    imgs: [],
+    art: { bg: '#0f2a2a', fg: '#7fd6c2', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'FORD' },
+  },
+  {
+    tags: ['diseno'], year: '2025',
+    title: { es: 'La Buena Fortuna', en: 'La Buena Fortuna' },
+    kind: { es: 'Posters', en: 'Posters' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Posters para el cuarto de la protagonista en el videoclip de «La Buena Fortuna» de Avril Lerman, pensados para darle vida al set y sumar capas al universo del video. Una estética Y2K de revista adolescente —maneki-neko, galletas de la fortuna, burbujas, stickers holográficos y estrellas— en la paleta turquesa y naranja de la escenografía. También diseñé la revista y las piezas de papel que aparecen en escena.',
+      en: 'Posters for the lead’s bedroom in Avril Lerman’s «La Buena Fortuna» music video, made to bring the set to life and add layers to the video’s world. A Y2K teen-magazine look — maneki-neko, fortune cookies, bubbles, holographic stickers and stars — in the set’s turquoise and orange palette. I also designed the magazine and paper props seen on screen.',
+    },
+    role: { es: 'Diseño de posters y piezas para el set', en: 'Poster and set prop design' }, tools: 'Photoshop',
+    imgs: ['assets/la-buena-fortuna/01.jpg', 'assets/la-buena-fortuna/02.jpg', 'assets/la-buena-fortuna/03.jpg',
+           'assets/la-buena-fortuna/04.jpg', 'assets/la-buena-fortuna/05.jpg', 'assets/la-buena-fortuna/06.jpg'],
+    art: { bg: '#8fd8dc', fg: '#e8562a', font: "'Bagel Fat One'", word: 'AVRU' },
+  },
+  {
+    tags: ['foto'], year: '2024',
+    title: { es: 'Buenos Aires Extremo 4', en: 'Buenos Aires Extremo 4' },
+    kind: { es: 'Fotografía', en: 'Photography' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Fotos del festival Buenos Aires Extremo 4 para Billboard Argentina, en noviembre de 2024.',
+      en: 'Photos from the Buenos Aires Extremo 4 festival for Billboard Argentina, November 2024.',
+    },
+    role: { es: 'Fotografía', en: 'Photography' }, tools: '',   // herramientas: vacío = no se muestra
+    // la 05 (la banda en el escenario) es la tapa
+    imgs: ['assets/fotografia/05.jpg', 'assets/fotografia/01.jpg', 'assets/fotografia/02.jpg', 'assets/fotografia/03.jpg',
+           'assets/fotografia/04.jpg', 'assets/fotografia/06.jpg', 'assets/fotografia/07.jpg', 'assets/fotografia/08.jpg',
+           'assets/fotografia/09.jpg', 'assets/fotografia/10.jpg'],
+    art: { bg: '#0b0b0c', fg: '#fff', font: "'Anybody'", word: 'BAE4' },
+  },
+  {
     tags: ['video', 'diseno'], year: '2026',
     title: { es: 'Humanos Mejorados — El Observador', en: 'Humanos Mejorados — El Observador' },
+    kind: { es: 'El Observador', en: 'El Observador' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
       es: 'Para El Observador Argentina: Humanos Mejorados, una serie de videos de divulgación en la que Victoria Costa Paz derriba mitos sobre el cerebro, la memoria y los hábitos. Edición, motion graphics e identidad visual de la serie.',
       en: 'For El Observador Argentina: Humanos Mejorados («Upgraded Humans»), a popular-science video series in which Victoria Costa Paz debunks myths about the brain, memory and habits. Editing, motion graphics and the series’ visual identity.',
@@ -121,8 +287,9 @@ const PROJECTS = [
     art: { bg: '#0b0b0c', fg: '#6ee87a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'HUMANOS' },
   },
   {
-    tags: ['video'], year: '2024',
+    tags: ['video'], year: '2024', small: true,   // small: en el mosaico ocupa media columna (más chica; pedido de Sofía, no son lo más importante)
     title: { es: 'Animales SOS — La Nación', en: 'Animales SOS — La Nación' },
+    kind: { es: 'La Nación', en: 'La Nación' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
       es: 'Para La Nación: una serie de reels para chicos sobre cuatro animales argentinos en peligro (la nutria gigante, el yaguareté, la ballena franca austral y el puma).',
       en: 'For La Nación: a series of reels for kids about four endangered Argentine animals (the giant otter, the jaguar, the southern right whale and the puma).',
@@ -144,8 +311,9 @@ const PROJECTS = [
     art: { bg: '#f2c94c', fg: '#e8574b', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'SOS' },
   },
   {
-    tags: ['video'], year: '2024',
+    tags: ['video'], year: '2024', small: true,
     title: { es: 'Pagni en reels — La Nación', en: 'Pagni in reels — La Nación' },
+    kind: { es: 'La Nación', en: 'La Nación' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
       es: 'Para La Nación: reels armados con recortes de la columna de Carlos Pagni y declaraciones de Javier Milei. El texto aparece palabra por palabra al ritmo de la voz, con collages de fotos.',
       en: 'For La Nación: reels built from clips of Carlos Pagni’s column and statements by Javier Milei. The text appears word by word in time with the voice, with photo collages.',
@@ -169,30 +337,49 @@ const PROJECTS = [
     imgs: [],
     art: { bg: '#101a2e', fg: '#efece4', font: "'Instrument Serif'", fv: 'normal', word: 'PAGNI' },
   },
-  // Datos en reels: 6 reels de @lanacioncom (Instagram, dic 2023–abr 2024), en el orden que los pasó Sofía; portada = la del post
+  // Natura #hacelogirar: 7 shorts de YouTube (may 2022), cuadrados 1080×1080; portada = la ruleta cuando cae en cada R
   {
-    tags: ['video'], year: '2024',
-    title: { es: 'Datos en reels — La Nación', en: 'Data in reels — La Nación' },
+    tags: ['video'], year: '2022',
+    title: { es: 'Natura — #hacelogirar', en: 'Natura — #hacelogirar' },
+    kind: { es: 'Motion graphics', en: 'Motion graphics' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
-      es: 'Videos para La Nación que cuentan datos con gráficos animados: la inflación de la mesa navideña, los paros generales de cada gobierno, la inflación en la era Milei y el balance de sus primeros 100 días. Barras, contadores e íconos que crecen al ritmo del video, para que los números se entiendan de un vistazo.',
-      en: 'Videos for La Nación that tell data stories with animated graphics: the inflation of the Christmas table, general strikes under each government, inflation in the Milei era and a review of his first 100 days. Bars, counters and icons that grow with the video, so the numbers make sense at a glance.',
+      es: 'Serie de 7 animaciones para Natura dentro de la campaña #hacelogirar: las «7 R para una ciudadanía responsable». Una ruleta gira y cae en cada R —repensar, reciclar, recuperar, reparar, reutilizar, reducir y reflexionar— y una ilustración plana y colorida cuenta con ejemplos simples cómo aplicarla en el día a día.',
+      en: 'A series of 7 animations for Natura as part of the #hacelogirar campaign: the “7 Rs for responsible citizenship”. A wheel spins and lands on each R — rethink, recycle, recover, repair, reuse, reduce and reflect — and flat, colorful illustration shows simple everyday ways to put it into practice.',
     },
-    role: { es: 'Edición de video y motion graphics', en: 'Video editing and motion graphics' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    role: { es: 'Motion graphics', en: 'Motion graphics' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
     reels: [
-      ['01', 'La inflación de la mesa navideña', 'Christmas table inflation'],
-      ['02', 'Paros en democracia', 'Strikes in democracy'],
-      ['04', 'Días hasta el primer paro', 'Days until the first strike'],
-      ['05', 'Los primeros 100 días de Milei', 'Milei’s first 100 days'],
-      ['06', 'Era Milei: la inflación mes a mes', 'Milei era: monthly inflation'],
-    ].map(([n, es, en]) => ({ src: `assets/datos-ln/${n}.mp4`, poster: `assets/datos-ln/${n}.jpg`, label: { es, en } })),
-    tileVideo: 0,
+      ['01', 'Repensar', 'Rethink'],
+      ['02', 'Reciclar', 'Recycle'],
+      ['03', 'Recuperar', 'Recover'],
+      ['04', 'Reparar', 'Repair'],
+      ['05', 'Reutilizar', 'Reuse'],
+      ['06', 'Reducir', 'Reduce'],
+      ['07', 'Reflexionar', 'Reflect'],
+    ].map(([n, es, en]) => ({ src: `assets/natura/${n}.mp4`, poster: `assets/natura/${n}.jpg`, label: { es, en } })),
+    tileVideo: 0, square: true,   // videos 1080×1080
+    tileHoverVideo: true,   // pedido de Sofía: en el mosaico se reproduce el 1.er video con el mouse encima (las portadas son casi iguales)
     imgs: [],
-    art: { bg: '#1c2b4f', fg: '#7fe3f5', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'DATOS' },
+    art: { bg: '#f6efdc', fg: '#e8562a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: '7R' },
+  },
+  // YPF Drones: video de Lavaworks en YouTube (OJysH0RK0gQ, sep 2022), 1920×1080, 38 s
+  {
+    tags: ['video'], year: '2022',
+    title: { es: 'YPF — Drones', en: 'YPF — Drones' },
+    kind: { es: 'Lavaworks', en: 'Lavaworks' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Motion graphics para YPF, hecho en Lavaworks: cómo usan drones, aviones y nanosatélites para vigilar más de 3000 km de ductos. Tipografía cinética, íconos y un mapa que se dibuja, en el azul y verde de la marca.',
+      en: 'Motion graphics for YPF, made at Lavaworks: how they use drones, planes and nanosatellites to monitor over 3,000 km of pipelines. Kinetic type, icons and a map that draws itself, in the brand’s blue and green.',
+    },
+    role: { es: 'Motion graphics', en: 'Motion graphics' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    video: 'assets/ypf-drones/ypf.mp4', wide: true, cover: 'assets/ypf-drones/portada.jpg',   // portada = cuadro de los 2,9 s (los 3 íconos)
+    imgs: [],
+    art: { bg: '#14204a', fg: '#2ef0a0', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'YPF' },
   },
   // Bimo y Xertica: traídos del portfolio viejo (gksofi.github.io/sofi), video + portada tal cual estaban ahí
   {
     tags: ['video'], year: '2022',   // año: a confirmar con Sofía
     title: { es: 'Bimo — Billetera', en: 'Bimo — Wallet' },
+    kind: { es: 'Lavaworks', en: 'Lavaworks' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
       es: 'Motion graphics para Bimo, la billetera para pagar con QR y llevar todos tus descuentos: textos animados, la app en el celular y los comercios adheridos.',
       en: 'Motion graphics for Bimo, the wallet to pay by QR and keep all your discounts: animated type, the app on a phone and the partner stores.',
@@ -205,6 +392,7 @@ const PROJECTS = [
   {
     tags: ['video'], year: '2022',   // el logo del final dice «Xertica Academy 2022»
     title: { es: 'Xertica Academy', en: 'Xertica Academy' },
+    kind: { es: 'Lavaworks', en: 'Lavaworks' },   // epígrafe chiquito en Trabajos (debajo del nombre)
     desc: {
       es: 'Video para lanzar Xertica Academy en Latinoamérica: edición dinámica y tipografía cinética a todo cuadro, con cortes al ritmo de la música.',
       en: 'A video launching Xertica Academy across Latin America: fast-paced editing and full-frame kinetic type, cut to the beat of the music.',
@@ -213,57 +401,6 @@ const PROJECTS = [
     video: 'assets/xertica/xertica.mp4', wide: true, cover: 'assets/xertica/portada.jpg',   // horizontal 1280×720, 48 s
     imgs: [],
     art: { bg: '#0b0b0c', fg: '#e3dc4a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'XERTICA' },
-  },
-  // Núcleo: de su Behance (behance.net/gallery/184979807), animación del logo + 4 pantallas del brandbook que eligió Sofía
-  {
-    tags: ['diseno'], year: '2023',   // año: el proyecto se subió a Behance en nov 2023 (a confirmar)
-    title: { es: 'Núcleo — Identidad visual', en: 'Núcleo — Visual identity' },
-    desc: {
-      es: 'Identidad visual para Núcleo: logo con grilla constructiva, un isotipo que late como una célula, paleta ácida, tramas y un tratamiento de imagen con formas líquidas. La idea: transformar el vínculo de afuera hacia adentro, hasta llegar al núcleo, la versión más genuina.',
-      en: 'Visual identity for Núcleo: a logo built on a construction grid, an icon that pulses like a cell, an acid palette, patterns and an image treatment with liquid shapes. The idea: transforming the bond from the outside in, all the way to the core, its most genuine version.',
-    },
-    role: { es: 'Identidad visual y animación del logo', en: 'Visual identity and logo animation' }, tools: '',   // herramientas: a confirmar con Sofía
-    video: 'assets/nucleo/nucleo.mp4', wide: true, cover: 'assets/nucleo/portada.jpg',   // horizontal 1920×1080, 5 s
-    imgs: ['assets/nucleo/01.jpg', 'assets/nucleo/02.jpg', 'assets/nucleo/03.jpg', 'assets/nucleo/04.jpg'],   // PNG con fondo blanco
-    imgsTop: true,   // pedido de Sofía: las pantallas van pegadas abajo del video, antes del título
-    art: { bg: '#c1ff72', fg: '#7c00dd', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'NÚCLEO' },
-  },
-  {
-    tags: ['diseno'], year: '2025',
-    title: { es: 'Ethel Cain', en: 'Ethel Cain' },
-    desc: {
-      es: 'Serie de cuatro posters inspirados en la música de Ethel Cain y su disco Preacher’s Daughter. Encaje, piel de ciervo, papel en relieve y caligrafía, en una paleta cálida y gastada de gótico americano.',
-      en: 'A series of four posters inspired by Ethel Cain’s music and her album Preacher’s Daughter. Lace, deer hide, embossed paper and calligraphy in a warm, worn Southern Gothic palette.',
-    },
-    role: { es: 'Diseño de posters, tipografía', en: 'Poster design, typography' }, tools: 'Photoshop',
-    imgs: ['assets/ethel-cain/01.jpg', 'assets/ethel-cain/02.jpg', 'assets/ethel-cain/03.jpg', 'assets/ethel-cain/04.jpg'],
-    art: { bg: '#efe6d8', fg: '#7a5a3a', font: "'Pinyon Script'", word: 'Ethel Cain' },
-  },
-  {
-    tags: ['diseno'], year: '2025',
-    title: { es: 'La Buena Fortuna', en: 'La Buena Fortuna' },
-    desc: {
-      es: 'Posters para el cuarto de la protagonista en el videoclip de «La Buena Fortuna» de Avril Lerman, pensados para darle vida al set y sumar capas al universo del video. Una estética Y2K de revista adolescente —maneki-neko, galletas de la fortuna, burbujas, stickers holográficos y estrellas— en la paleta turquesa y naranja de la escenografía. También diseñé la revista y las piezas de papel que aparecen en escena.',
-      en: 'Posters for the lead’s bedroom in Avril Lerman’s «La Buena Fortuna» music video, made to bring the set to life and add layers to the video’s world. A Y2K teen-magazine look — maneki-neko, fortune cookies, bubbles, holographic stickers and stars — in the set’s turquoise and orange palette. I also designed the magazine and paper props seen on screen.',
-    },
-    role: { es: 'Diseño de posters y piezas para el set', en: 'Poster and set prop design' }, tools: 'Photoshop',
-    imgs: ['assets/la-buena-fortuna/01.jpg', 'assets/la-buena-fortuna/02.jpg', 'assets/la-buena-fortuna/03.jpg',
-           'assets/la-buena-fortuna/04.jpg', 'assets/la-buena-fortuna/05.jpg', 'assets/la-buena-fortuna/06.jpg'],
-    art: { bg: '#8fd8dc', fg: '#e8562a', font: "'Bagel Fat One'", word: 'AVRU' },
-  },
-  {
-    tags: ['foto'], year: '2024',
-    title: { es: 'Buenos Aires Extremo 4', en: 'Buenos Aires Extremo 4' },
-    desc: {
-      es: 'Fotos del festival Buenos Aires Extremo 4 para Billboard Argentina, en noviembre de 2024.',
-      en: 'Photos from the Buenos Aires Extremo 4 festival for Billboard Argentina, November 2024.',
-    },
-    role: { es: 'Fotografía', en: 'Photography' }, tools: '',   // herramientas: vacío = no se muestra
-    // la 05 (la banda en el escenario) es la tapa
-    imgs: ['assets/fotografia/05.jpg', 'assets/fotografia/01.jpg', 'assets/fotografia/02.jpg', 'assets/fotografia/03.jpg',
-           'assets/fotografia/04.jpg', 'assets/fotografia/06.jpg', 'assets/fotografia/07.jpg', 'assets/fotografia/08.jpg',
-           'assets/fotografia/09.jpg', 'assets/fotografia/10.jpg'],
-    art: { bg: '#0b0b0c', fg: '#fff', font: "'Anybody'", word: 'BAE4' },
   },
 ];
 
@@ -354,91 +491,96 @@ const CV = {
   const artStyle = a => `--bg:${a.bg};--fg:${a.fg}`;
   const wordStyle = a => `font-family:${a.font};${a.fv ? `font-variation-settings:${a.fv};` : ''}${a.style ? `font-style:${a.style};` : ''}`;
 
-  /* ---------- trabajos: mosaico con todo junto + barra de filtros ----------
-     Cada proyecto es UNA pieza (su miniatura = 1.ª imagen; si tiene video, el video con esa portada);
-     al abrirlo se ven la descripción y el resto de las imágenes.
-     Filtro: ?c=video | diseno | foto en la dirección (o tocando las pastillas). */
-  const mosaic = $('#mosaic');
+  /* ---------- trabajos: muro parejo + índice (opción B, elegida por Sofía en dic 2026) ----------
+     Barra arriba con corchetes: [ todo ] [ motion ] [ diseño ] [ foto ] a la izquierda, [ muro ] [ índice ] a la derecha.
+     Muro: grilla de 4 columnas (2 en celular), todas las piezas del mismo alto (4:5); las horizontales (wide) ocupan 2 columnas.
+     Nombre + epígrafe (kind) + año siempre visibles abajo. Índice: los nombres en serif grande, en columnas por etiqueta.
+     Orden = el de PROJECTS. Filtro por link: ?c=video | diseno | foto. */
+  const mosaic = $('#mosaic'), workIdx = $('#workIndex'), workSec = $('#trabajos');
   const urlTag = new URLSearchParams(location.search).get('c');
-  let filter = TAGS.includes(urlTag) ? urlTag : 'all';
-  // con varios reels: en el mosaico es una imagen que, con el mouse encima, pasa rápido por las portadas de cada reel
-  const PIECES = PROJECTS.map((p, i) => p.reels
-      ? { kind: 'cycle', i, src: p.cover || p.reels[0].poster, list: [...new Set([p.cover, ...p.reels.map(r => r.poster)].filter(Boolean))], tags: p.tags }
+  let filter = TAGS.includes(urlTag) ? urlTag : 'all', view = 'wall';
+  const shortTag = c => c === 'video' ? t('work.motion') : c === 'foto' ? t('work.photo') : tagLabel(c);
+  const pname = p => p.title[lang].split(' — ')[0];
+  const thumbOf = p => p.tileCover || p.tileImgs?.[0] || p.cover || p.reels?.[0]?.poster || p.imgs?.[0] || '';
+  // qué pasa con el mouse encima: video mudo (Lemon, Natura…) o pasar rápido por varias imágenes (reels, posters, fotos)
+  const PIECES = PROJECTS.map((p, i) => p.tileHoverVideo
+      ? { kind: 'video', i, src: p.reels[0].src, poster: p.cover || p.reels[0].poster }
+      : p.tileImgs
+      ? { kind: 'img', i, src: p.tileImgs[0], list: p.tileImgs.length > 1 ? p.tileImgs : null }
+      : p.reels
+      ? { kind: 'img', i, src: p.cover || p.reels[0].poster, list: [...new Set([p.cover, ...p.reels.map(r => r.poster)].filter(Boolean))] }
       : p.video
-      ? { kind: 'video', i, src: p.video, poster: p.cover || p.imgs?.[0] || '', tags: p.tags }
-      // posters y fotos: con el mouse encima también pasan rápido por todas sus imágenes (pedido de Sofía)
-      : { kind: 'proj', i, src: p.imgs?.[0], list: p.imgs?.length > 1 ? p.imgs : null, tags: p.tags })
+      ? { kind: 'video', i, src: p.video, poster: p.tileCover || p.cover || p.imgs?.[0] || '' }
+      : { kind: 'img', i, src: p.imgs?.[0], list: p.imgs?.length > 1 ? p.imgs : null })
     .filter(x => x.src);
+  const passes = i => filter === 'all' || PROJECTS[i].tags.includes(filter);
 
   function renderMosaic() {
     if (!mosaic) return;
-    const count = c => c === 'all' ? PIECES.length : PIECES.filter(p => p.tags.includes(c)).length;
+    const count = c => c === 'all' ? PIECES.length : PIECES.filter(p => PROJECTS[p.i].tags.includes(c)).length;
     $('#workTabs').innerHTML = ['all', ...TAGS].map(c =>
-      `<button class="wtab${c === filter ? ' on' : ''}" data-f="${c}">${c === 'all' ? t('work.all') : tagLabel(c)}<sup>${String(count(c)).padStart(2, '0')}</sup></button>`).join('');
-    mosaic.innerHTML = PIECES.map(p => {
-      const hide = filter !== 'all' && !p.tags.includes(filter) ? ' hidden' : '';
-      const title = PROJECTS[p.i].title[lang];
-      const media = p.kind === 'video'
-        ? `<video src="${p.src}" poster="${p.poster}" muted loop playsinline preload="metadata"></video><span class="tile-play" aria-hidden="true"></span>`
-        : p.kind === 'cycle'
-        ? `<img src="${p.src}" alt="${title}" data-cycle="${p.list.join('|')}"><span class="tile-play" aria-hidden="true"></span>`
-        : `<img src="${p.src}" alt="${title}"${p.list ? ` data-cycle="${p.list.join('|')}"` : ''}>`;
-      return `<button class="tile" data-i="${p.i}" data-cursor="view"${hide} aria-label="${title}">${media}<span class="tile-name">${title}</span></button>`;
+      `<button class="wtab${c === filter ? ' on' : ''}" data-f="${c}">${c === 'all' ? t('work.all') : shortTag(c)}<sup>${String(count(c)).padStart(2, '0')}</sup></button>`).join('');
+    $$('#workViews .wview').forEach(b => { b.textContent = t(b.dataset.v === 'wall' ? 'work.wall' : 'work.index'); b.classList.toggle('on', b.dataset.v === view); });
+    mosaic.innerHTML = PIECES.map(pc => {
+      const p = PROJECTS[pc.i], title = p.title[lang];
+      const media = pc.kind === 'video'
+        ? `<img src="${pc.poster}" alt="${title}" loading="lazy"><video src="${pc.src}" muted loop playsinline preload="none"></video>`
+        : `<img src="${pc.src}" alt="${title}" loading="lazy"${pc.list ? ` data-cycle="${pc.list.join('|')}"` : ''}>`;
+      return `<button class="wc${p.wide ? ' wide' : ''}" data-i="${pc.i}" data-cursor="view"${passes(pc.i) ? '' : ' hidden'} aria-label="${title}">
+        <span class="m">${media}</span><span class="cap"><span>${pname(p)}<em>${p.kind?.[lang] || ''}</em></span><i>${p.year}</i></span></button>`;
     }).join('');
-    $$('img, video', mosaic).forEach(m => m.addEventListener(m.tagName === 'IMG' ? 'load' : 'loadedmetadata', () => sizeTile(m.closest('.tile'))));
-    sizeTiles();
+    // índice: los nombres en columnas según la 1.ª etiqueta de cada proyecto
+    workIdx.innerHTML = TAGS.map(c => `<div><h3>${shortTag(c)}</h3><ul>${PIECES.filter(pc => PROJECTS[pc.i].tags[0] === c)
+      .map(pc => `<li><button data-i="${pc.i}" data-cursor="view">${pname(PROJECTS[pc.i])}<sup>${PROJECTS[pc.i].year.slice(2)}</sup></button></li>`).join('')}</ul></div>`).join('');
+    // precarga las portadas que van a ir cambiando, para que no parpadee
+    $$('img[data-cycle]', mosaic).forEach(img => img.dataset.cycle.split('|').slice(1).forEach(src => { new Image().src = src; }));
   }
-  /* mosaico: columnas parejas que se leen de izquierda a derecha; cada pieza ocupa tantas
-     filas finitas como su alto real, así las de distinta proporción encajan sin huecos. */
-  const ROW = 4;
-  function sizeTile(tl) {
-    if (tl.hidden) return;
-    const m = tl.querySelector('img, video');
-    const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
-    const gap = parseFloat(getComputedStyle(mosaic).rowGap) || 0;
-    // la proporción se guarda la 1.ª vez: las piezas que pasan entre imágenes no cambian de tamaño con cada una
-    if (w && h && !tl.dataset.ratio) tl.dataset.ratio = h / w;
-    const ratio = +tl.dataset.ratio || 1.25;
-    tl.style.gridRowEnd = `span ${Math.max(1, Math.round((tl.offsetWidth * ratio + gap) / (ROW + gap)))}`;
-  }
-  function sizeTiles() { if (mosaic) $$('.tile:not([hidden])', mosaic).forEach(sizeTile); }
-  addEventListener('resize', sizeTiles);
   if (mosaic) {
     $('#workTabs').addEventListener('click', e => {
       const b = e.target.closest('.wtab'); if (!b || b.dataset.f === filter) return;
       filter = b.dataset.f;
       $$('.wtab').forEach(x => x.classList.toggle('on', x === b));
-      // las piezas se desvanecen, se reacomodan y vuelven a aparecer
       mosaic.classList.add('is-switching');
       setTimeout(() => {
-        $$('.tile', mosaic).forEach((el, n) => { el.hidden = filter !== 'all' && !PIECES[n].tags.includes(filter); });
-        sizeTiles();
+        $$('.wc', mosaic).forEach(el => { el.hidden = !passes(+el.dataset.i); });
         mosaic.classList.remove('is-switching');
-        if ($('#trabajos').getBoundingClientRect().top < 0) $('#trabajos').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      }, reduce ? 0 : 220);
+        if (workSec.getBoundingClientRect().top < 0) workSec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      }, reduce ? 0 : 200);
     });
-    // el video del mosaico se reproduce (sin sonido) solo con el mouse encima
+    $('#workViews').addEventListener('click', e => {
+      const b = e.target.closest('.wview'); if (!b) return;
+      view = b.dataset.v;
+      $$('#workViews .wview').forEach(x => x.classList.toggle('on', x === b));
+      workSec.classList.toggle('is-index', view === 'index');
+      if (workSec.getBoundingClientRect().top < 0) workSec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+    // con el mouse encima: el video se reproduce mudo, o las imágenes pasan rápido (280 ms)
     mosaic.addEventListener('pointerover', e => {
-      const tl = e.target.closest('.tile'); if (!tl) return;
-      tl.querySelector('video')?.play().catch(() => {});
+      const tl = e.target.closest('.wc'); if (!tl) return;
+      const v = tl.querySelector('video');
+      if (v && !reduce) v.play().then(() => tl.classList.add('playing')).catch(() => {});
       const img = tl.querySelector('img[data-cycle]');
-      if (img && !img._cyc) {   // portadas que van cambiando rápido mientras el mouse está encima
+      if (img && !img._cyc && !reduce) {
         const list = img.dataset.cycle.split('|'); let k = 0;
         img._cyc = setInterval(() => { k = (k + 1) % list.length; img.src = list[k]; }, 280);
       }
     });
     mosaic.addEventListener('pointerout', e => {
-      const tl = e.target.closest('.tile'); if (!tl || tl.contains(e.relatedTarget)) return;
-      tl.querySelector('video')?.pause();
+      const tl = e.target.closest('.wc'); if (!tl || tl.contains(e.relatedTarget)) return;
+      tl.querySelector('video')?.pause(); tl.classList.remove('playing');
       const img = tl.querySelector('img[data-cycle]');
       if (img?._cyc) { clearInterval(img._cyc); img._cyc = null; img.src = img.dataset.cycle.split('|')[0]; }
     });
-    // precarga las portadas que van a ir cambiando, para que no parpadee
-    $$('img[data-cycle]', mosaic).forEach(img => img.dataset.cycle.split('|').forEach(src => { new Image().src = src; }));
-    mosaic.addEventListener('click', e => {
-      const b = e.target.closest('.tile'); if (!b) return;
-      openModal(+b.dataset.i);
+    mosaic.addEventListener('click', e => { const b = e.target.closest('.wc'); if (b) openModal(+b.dataset.i); });
+    // índice: click abre el proyecto; con el mouse encima aparece la miniatura al lado del cursor
+    const peek = $('#workPeek');
+    workIdx.addEventListener('click', e => { const b = e.target.closest('button'); if (b) openModal(+b.dataset.i); });
+    workIdx.addEventListener('mouseover', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      peek.innerHTML = `<img src="${thumbOf(PROJECTS[+b.dataset.i])}" alt="">`; peek.classList.add('on');
     });
+    workIdx.addEventListener('mouseout', e => { if (e.target.closest('button')) peek.classList.remove('on'); });
+    addEventListener('mousemove', e => { if (view === 'index') { peek.style.left = (e.clientX + 24) + 'px'; peek.style.top = (e.clientY - 130) + 'px'; } });
   }
 
   function renderCV() {
@@ -499,7 +641,9 @@ const CV = {
     // episodios horizontales de YouTube (reels con yt + wide, Humanos Mejorados): arriba a todo el ancho, miniaturas debajo
     $('.modal-panel').classList.toggle('has-video', (!!p.video || !!p.reels) && !p.wide);
     $('.modal-panel').classList.toggle('has-video-wide', (!!p.video || !!p.reels) && !!p.wide);
-    $('.modal-panel').classList.toggle('imgs-top', !!p.imgsTop);   // capturas justo debajo del video (Núcleo)
+    $('.modal-panel').classList.toggle('imgs-top', !!p.imgsTop);
+    $('.modal-panel').classList.toggle('vid-34', !!p.ratio34);   // ilustración y video 3:4 (Procreate)
+    $('.modal-panel').classList.toggle('vid-square', !!p.square);   // videos cuadrados (Natura): recuadro y miniaturas 1:1   // capturas justo debajo del video (Núcleo)
     const vid = $('#mVideo');
     vid.hidden = !p.video && !p.reels;
     const media = p.reels
@@ -525,12 +669,24 @@ const CV = {
   // reproductor de varios reels: cambia el video principal (sin autoplay al entrar; si ya estaba sonando, sigue el nuevo)
   function showReel(p, k, play) {
     const n = p.reels.length; k = (k + n) % n;
-    const box = $('#mVideo'), v = $('.m-video', box), r = p.reels[k];
+    const box = $('#mVideo'), r = p.reels[k];
+    let v = $('.m-video', box);
     box.dataset.k = k;
+    // la lista puede mezclar imágenes ({ img }) y videos (Dillom): si cambia el tipo, se cambia el elemento
+    const want = r.yt ? 'DIV' : r.img ? 'IMG' : 'VIDEO';
+    if (v.tagName !== want) {
+      if (v.tagName === 'VIDEO') v.pause();
+      const n = document.createElement(want.toLowerCase());
+      n.className = 'm-video' + (r.yt ? ' m-yt' : r.img ? ' m-still' : '');
+      if (want === 'VIDEO') { n.controls = true; n.playsInline = true; n.preload = 'metadata'; }
+      v.replaceWith(n); v = n;
+    }
     if (r.yt) {
       // YouTube: primero solo la portada con un play; el reproductor se crea al tocarlo (nada de autoplay)
       v.innerHTML = `<button class="yt-poster" data-yt="${r.yt}" data-cursor="play" aria-label="play — ${r.label[lang]}"><img src="${r.poster}" alt=""><span class="yt-btn"><span></span></span></button>`;
       if (play) ytPlay(v);
+    } else if (r.img) {
+      v.src = r.img; v.alt = `${p.title[lang]} — ${r.label[lang]}`;
     } else {
       v.pause(); v.poster = r.poster; v.src = r.src;
       if (play) v.play().catch(() => {});
