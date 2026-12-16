@@ -68,6 +68,57 @@ const I18N = {
    imgs: (opcional) fotos reales del proyecto. La primera es la miniatura; al abrirlo se ven todas.
    Si un proyecto tiene imgs, se usan en vez del placeholder. */
 const PROJECTS = [
+  {
+    tags: ['video'], year: '2026',
+    title: { es: 'Lemon — Tarjeta de crédito', en: 'Lemon — Credit Card' },
+    kind: { es: 'Animación 3D', en: '3D animation' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash.',
+      en: 'A 3D animation for the launch of the Lemon Cash credit card.',
+    },
+    role: { es: 'Animación 3D', en: '3D animation' }, tools: 'After Effects · Blender',
+    tileCover: 'assets/lemon/muro.jpg',   // portada solo en el muro de Trabajos: cuadro de los 12,3 s (monedas cayendo), recortado 4:5 sin el subtítulo (elegida por Sofía, dic 2026)
+    video: 'assets/lemon/lemon.mp4', cover: 'assets/lemon/portada.jpg', // portada = cuadro del video a los 2,17 s (elegido por Sofía)
+    imgs: ['assets/lemon/01.jpg', 'assets/lemon/02.jpg', 'assets/lemon/03.jpg',
+           'assets/lemon/04.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
+    art: { bg: '#0b0b0c', fg: '#00f076', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'LEMON' },
+  },
+  // Ford Historias de Pasión: 3 spots de Vimeo (612701516, 612707656, 612708964), 1920×1080; Sofía hizo las animaciones que se proyectan
+  {
+    tags: ['video'], year: '2021',   // año: los videos se subieron a Vimeo en sep 2021 (a confirmar)
+    title: { es: 'Ford — Historias de Pasión', en: 'Ford — Stories of Passion' },
+    kind: { es: 'Animaciones', en: 'Animations' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Campaña de Ford con historias reales de hinchas. En un galpón enorme, las historias cobran vida en una pantalla gigante: hice las animaciones que se proyectan, ilustradas y en movimiento, que acompañan el relato de cada hincha, de Boca y de River.',
+      en: 'A Ford campaign built on real fans’ stories. In a huge warehouse, each story comes to life on a giant screen: I made the projected animations, illustrated and in motion, that go along with each fan’s story, from Boca and River.',
+    },
+    role: { es: 'Animación de las proyecciones', en: 'Projected animations' }, tools: '',   // herramientas: a confirmar con Sofía
+    wide: true,
+    reels: [
+      ['02', 'La llamada eterna (Boca Juniors)', 'The eternal call (Boca Juniors)'],
+      ['03', 'Lo que pide la jugada (River Plate)', 'What the play calls for (River Plate)'],
+      ['04', 'El momento esperado (Copa Libertadores)', 'The long-awaited moment (Copa Libertadores)'],   // del carrusel de @damigaro (IG CW9AsTivB7G, video 2), recortado sin franjas negras
+    ].map(([n, es, en]) => ({ src: `assets/ford/${n}.mp4`, poster: `assets/ford/${n}.jpg`, label: { es, en } })),
+    tileVideo: 0,
+    imgs: [],
+    art: { bg: '#0f2a2a', fg: '#7fd6c2', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'FORD' },
+  },
+  // Challengers: carrusel de Instagram de @geka_design (C-WJdzqhGUL, ago 2024): video 360×360 de 8 s + 2 tapas 1080×1080.
+  // visualizer.mp4 = mockup armado por Claude (pedido de Sofía): el video como Canvas de Spotify, con la pantalla de "reproduciendo ahora" (sin logo)
+  {
+    tags: ['diseno', 'video'], year: '2024',
+    title: { es: 'Challengers — Tapa del soundtrack', en: 'Challengers — Soundtrack cover' },
+    kind: { es: 'Tapa del soundtrack', en: 'Soundtrack cover' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Tapa alternativa para el soundtrack de Challengers, de Trent Reznor y Atticus Ross: una pelota de tenis 3D atravesada por alambre de púas, flotando en el cielo y envuelta en plástico. La versión animada, con la pelota girando y el alambre que se arma y se desarma, montada como el visualizer de un tema.',
+      en: 'An alternative cover for Trent Reznor and Atticus Ross’s Challengers soundtrack: a 3D tennis ball wrapped in barbed wire, floating in the sky under plastic shrink-wrap. The animated version, with the ball spinning and the wire building up and coming apart, staged as a track visualizer.',
+    },
+    role: { es: 'Diseño de tapa y animación', en: 'Cover design and animation' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    video: 'assets/soundtracks/visualizer.mp4', cover: 'assets/soundtracks/visualizer.jpg',   // vertical 720×1280, 16 s (el video original, 2 veces)
+    tileImgs: ['assets/soundtracks/01.jpg', 'assets/soundtracks/02.jpg'],   // en el mosaico: la tapa con alambre (elegida por Sofía); con el mouse encima pasa a la otra
+    imgs: ['assets/soundtracks/01.jpg', 'assets/soundtracks/02.jpg'],
+    art: { bg: '#5aa0e6', fg: '#d6e021', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'CHALLENGERS' },
+  },
   // Disbelieve: de su Behance (behance.net/gallery/169249021), videoclip animado en After Effects + 12 cuadros
   {
     tags: ['video'], year: '2023',   // año: subido a Behance en abr 2023 (a confirmar)
@@ -81,6 +132,25 @@ const PROJECTS = [
     video: 'assets/disbelieve/disbelieve.mp4', wide: true, cover: 'assets/disbelieve/06.jpg',   // 1920×1080, 6:32, recomprimido para que pese menos de 100 MB
     imgs: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(n => `assets/disbelieve/${n}.jpg`),
     art: { bg: '#0b0b0c', fg: '#efece4', font: "'Anybody'", fv: "'wdth' 60,'wght' 900", word: 'DISBELIEVE' },
+  },
+  {
+    tags: ['video', 'diseno'], year: '2026',
+    title: { es: 'Humanos Mejorados — El Observador', en: 'Humanos Mejorados — El Observador' },
+    kind: { es: 'El Observador', en: 'El Observador' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Para El Observador Argentina: Humanos Mejorados, una serie de videos de divulgación en la que Victoria Costa Paz derriba mitos sobre el cerebro, la memoria y los hábitos. Edición, motion graphics e identidad visual de la serie.',
+      en: 'For El Observador Argentina: Humanos Mejorados («Upgraded Humans»), a popular-science video series in which Victoria Costa Paz debunks myths about the brain, memory and habits. Editing, motion graphics and the series’ visual identity.',
+    },
+    role: { es: 'Edición de video, motion graphics e identidad visual', en: 'Video editing, motion graphics and visual identity' }, tools: '',   // herramientas: a confirmar con Sofía
+    // episodios horizontales de YouTube: se ven adentro del modal (el reproductor se carga recién al tocar play).
+    // Para sumar un episodio: agregar { yt: 'ID', poster: ..., label } (la portada se baja de i.ytimg.com/vi/ID/maxresdefault.jpg)
+    wide: true,
+    reels: [
+      { yt: 'Jt07q-MY-Y8', poster: 'assets/humanos-mejorados/01.jpg', label: { es: '3 mitos sobre la memoria', en: '3 myths about memory' } },
+    ],
+    tileVideo: 0,
+    imgs: [],
+    art: { bg: '#0b0b0c', fg: '#6ee87a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'HUMANOS' },
   },
   // Dillom: post de Instagram de @geka_design (DA1m2uyPvIM, oct 2024), póster que se arma en un video vertical de 7 s
   {
@@ -98,24 +168,9 @@ const PROJECTS = [
       { img: 'assets/la-caries/poster.jpg', poster: 'assets/la-caries/poster.jpg', label: { es: 'póster', en: 'poster' } },
       { src: 'assets/la-caries/caries.mp4', poster: 'assets/la-caries/video.jpg', label: { es: 'video', en: 'video' } },
     ],
-    tileVideo: 0, tileImgs: ['assets/la-caries/poster.jpg'],   // en el mosaico: solo la captura, quieta
+    tileVideo: 0, tileImgs: ['assets/la-caries/muro.jpg'],   // en el muro: el póster entero en 4:5 (con negro a los costados) para que no se corte el texto (pedido de Sofía)
     imgs: [],
     art: { bg: '#0b0b0c', fg: '#fff', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'DILLOM' },
-  },
-  {
-    tags: ['video'], year: '2026',
-    title: { es: 'Lemon — Tarjeta de crédito', en: 'Lemon — Credit Card' },
-    kind: { es: 'Animación 3D', en: '3D animation' },   // epígrafe chiquito en Trabajos (debajo del nombre)
-    desc: {
-      es: 'Animación 3D para el lanzamiento de la tarjeta de crédito de Lemon Cash.',
-      en: 'A 3D animation for the launch of the Lemon Cash credit card.',
-    },
-    role: { es: 'Animación 3D', en: '3D animation' }, tools: 'After Effects · Blender',
-    tileCover: 'assets/lemon/muro.jpg',   // portada solo en el muro de Trabajos: cuadro de los 12,3 s (monedas cayendo), recortado 4:5 sin el subtítulo (elegida por Sofía, dic 2026)
-    video: 'assets/lemon/lemon.mp4', cover: 'assets/lemon/portada.jpg', // portada = cuadro del video a los 2,17 s (elegido por Sofía)
-    imgs: ['assets/lemon/01.jpg', 'assets/lemon/02.jpg', 'assets/lemon/03.jpg',
-           'assets/lemon/04.jpg', 'assets/lemon/05.jpg', 'assets/lemon/06.jpg'],
-    art: { bg: '#0b0b0c', fg: '#00f076', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'LEMON' },
   },
   // Núcleo: de su Behance (behance.net/gallery/184979807), animación del logo + 4 pantallas del brandbook que eligió Sofía
   {
@@ -131,22 +186,6 @@ const PROJECTS = [
     imgs: ['assets/nucleo/01.jpg', 'assets/nucleo/02.jpg', 'assets/nucleo/03.jpg', 'assets/nucleo/04.jpg'],   // PNG con fondo blanco
     imgsTop: true,   // pedido de Sofía: las pantallas van pegadas abajo del video, antes del título
     art: { bg: '#c1ff72', fg: '#7c00dd', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'NÚCLEO' },
-  },
-  // Challengers: carrusel de Instagram de @geka_design (C-WJdzqhGUL, ago 2024): video 360×360 de 8 s + 2 tapas 1080×1080.
-  // visualizer.mp4 = mockup armado por Claude (pedido de Sofía): el video como Canvas de Spotify, con la pantalla de "reproduciendo ahora" (sin logo)
-  {
-    tags: ['diseno', 'video'], year: '2024',
-    title: { es: 'Challengers — Tapa del soundtrack', en: 'Challengers — Soundtrack cover' },
-    kind: { es: 'Tapa del soundtrack', en: 'Soundtrack cover' },   // epígrafe chiquito en Trabajos (debajo del nombre)
-    desc: {
-      es: 'Tapa alternativa para el soundtrack de Challengers, de Trent Reznor y Atticus Ross: una pelota de tenis 3D atravesada por alambre de púas, flotando en el cielo y envuelta en plástico. La versión animada, con la pelota girando y el alambre que se arma y se desarma, montada como el visualizer de un tema.',
-      en: 'An alternative cover for Trent Reznor and Atticus Ross’s Challengers soundtrack: a 3D tennis ball wrapped in barbed wire, floating in the sky under plastic shrink-wrap. The animated version, with the ball spinning and the wire building up and coming apart, staged as a track visualizer.',
-    },
-    role: { es: 'Diseño de tapa y animación', en: 'Cover design and animation' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
-    video: 'assets/soundtracks/visualizer.mp4', cover: 'assets/soundtracks/visualizer.jpg',   // vertical 720×1280, 16 s (el video original, 2 veces)
-    tileImgs: ['assets/soundtracks/01.jpg', 'assets/soundtracks/02.jpg'],   // en el mosaico: la tapa con alambre (elegida por Sofía); con el mouse encima pasa a la otra
-    imgs: ['assets/soundtracks/01.jpg', 'assets/soundtracks/02.jpg'],
-    art: { bg: '#5aa0e6', fg: '#d6e021', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'CHALLENGERS' },
   },
   // Oney Fame: reel de Instagram de @geka_design (DHUZWyCPnin, mar 2025), póster que se arma en un video vertical de 12,8 s (mismo armado que Dillom)
   {
@@ -219,26 +258,6 @@ const PROJECTS = [
     imgs: [],
     art: { bg: '#efe6d8', fg: '#e0156b', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'GK' },
   },
-  // Ford Historias de Pasión: 3 spots de Vimeo (612701516, 612707656, 612708964), 1920×1080; Sofía hizo las animaciones que se proyectan
-  {
-    tags: ['video'], year: '2021',   // año: los videos se subieron a Vimeo en sep 2021 (a confirmar)
-    title: { es: 'Ford — Historias de Pasión', en: 'Ford — Stories of Passion' },
-    kind: { es: 'Animaciones', en: 'Animations' },   // epígrafe chiquito en Trabajos (debajo del nombre)
-    desc: {
-      es: 'Campaña de Ford con historias reales de hinchas. En un galpón enorme, las historias cobran vida en una pantalla gigante: hice las animaciones que se proyectan, ilustradas y en movimiento, que acompañan el relato de cada hincha, de Boca y de River.',
-      en: 'A Ford campaign built on real fans’ stories. In a huge warehouse, each story comes to life on a giant screen: I made the projected animations, illustrated and in motion, that go along with each fan’s story, from Boca and River.',
-    },
-    role: { es: 'Animación de las proyecciones', en: 'Projected animations' }, tools: '',   // herramientas: a confirmar con Sofía
-    wide: true,
-    reels: [
-      ['02', 'La llamada eterna (Boca Juniors)', 'The eternal call (Boca Juniors)'],
-      ['03', 'Lo que pide la jugada (River Plate)', 'What the play calls for (River Plate)'],
-      ['04', 'El momento esperado (Copa Libertadores)', 'The long-awaited moment (Copa Libertadores)'],   // del carrusel de @damigaro (IG CW9AsTivB7G, video 2), recortado sin franjas negras
-    ].map(([n, es, en]) => ({ src: `assets/ford/${n}.mp4`, poster: `assets/ford/${n}.jpg`, label: { es, en } })),
-    tileVideo: 0,
-    imgs: [],
-    art: { bg: '#0f2a2a', fg: '#7fd6c2', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'FORD' },
-  },
   {
     tags: ['diseno'], year: '2025',
     title: { es: 'La Buena Fortuna', en: 'La Buena Fortuna' },
@@ -266,25 +285,6 @@ const PROJECTS = [
            'assets/fotografia/04.jpg', 'assets/fotografia/06.jpg', 'assets/fotografia/07.jpg', 'assets/fotografia/08.jpg',
            'assets/fotografia/09.jpg', 'assets/fotografia/10.jpg'],
     art: { bg: '#0b0b0c', fg: '#fff', font: "'Anybody'", word: 'BAE4' },
-  },
-  {
-    tags: ['video', 'diseno'], year: '2026',
-    title: { es: 'Humanos Mejorados — El Observador', en: 'Humanos Mejorados — El Observador' },
-    kind: { es: 'El Observador', en: 'El Observador' },   // epígrafe chiquito en Trabajos (debajo del nombre)
-    desc: {
-      es: 'Para El Observador Argentina: Humanos Mejorados, una serie de videos de divulgación en la que Victoria Costa Paz derriba mitos sobre el cerebro, la memoria y los hábitos. Edición, motion graphics e identidad visual de la serie.',
-      en: 'For El Observador Argentina: Humanos Mejorados («Upgraded Humans»), a popular-science video series in which Victoria Costa Paz debunks myths about the brain, memory and habits. Editing, motion graphics and the series’ visual identity.',
-    },
-    role: { es: 'Edición de video, motion graphics e identidad visual', en: 'Video editing, motion graphics and visual identity' }, tools: '',   // herramientas: a confirmar con Sofía
-    // episodios horizontales de YouTube: se ven adentro del modal (el reproductor se carga recién al tocar play).
-    // Para sumar un episodio: agregar { yt: 'ID', poster: ..., label } (la portada se baja de i.ytimg.com/vi/ID/maxresdefault.jpg)
-    wide: true,
-    reels: [
-      { yt: 'Jt07q-MY-Y8', poster: 'assets/humanos-mejorados/01.jpg', label: { es: '3 mitos sobre la memoria', en: '3 myths about memory' } },
-    ],
-    tileVideo: 0,
-    imgs: [],
-    art: { bg: '#0b0b0c', fg: '#6ee87a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'HUMANOS' },
   },
   {
     tags: ['video'], year: '2024', small: true,   // small: en el mosaico ocupa media columna (más chica; pedido de Sofía, no son lo más importante)
@@ -361,20 +361,6 @@ const PROJECTS = [
     imgs: [],
     art: { bg: '#f6efdc', fg: '#e8562a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: '7R' },
   },
-  // YPF Drones: video de Lavaworks en YouTube (OJysH0RK0gQ, sep 2022), 1920×1080, 38 s
-  {
-    tags: ['video'], year: '2022',
-    title: { es: 'YPF — Drones', en: 'YPF — Drones' },
-    kind: { es: 'Lavaworks', en: 'Lavaworks' },   // epígrafe chiquito en Trabajos (debajo del nombre)
-    desc: {
-      es: 'Motion graphics para YPF, hecho en Lavaworks: cómo usan drones, aviones y nanosatélites para vigilar más de 3000 km de ductos. Tipografía cinética, íconos y un mapa que se dibuja, en el azul y verde de la marca.',
-      en: 'Motion graphics for YPF, made at Lavaworks: how they use drones, planes and nanosatellites to monitor over 3,000 km of pipelines. Kinetic type, icons and a map that draws itself, in the brand’s blue and green.',
-    },
-    role: { es: 'Motion graphics', en: 'Motion graphics' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
-    video: 'assets/ypf-drones/ypf.mp4', wide: true, cover: 'assets/ypf-drones/portada.jpg',   // portada = cuadro de los 2,9 s (los 3 íconos)
-    imgs: [],
-    art: { bg: '#14204a', fg: '#2ef0a0', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'YPF' },
-  },
   // Bimo y Xertica: traídos del portfolio viejo (gksofi.github.io/sofi), video + portada tal cual estaban ahí
   {
     tags: ['video'], year: '2022',   // año: a confirmar con Sofía
@@ -401,6 +387,20 @@ const PROJECTS = [
     video: 'assets/xertica/xertica.mp4', wide: true, cover: 'assets/xertica/portada.jpg',   // horizontal 1280×720, 48 s
     imgs: [],
     art: { bg: '#0b0b0c', fg: '#e3dc4a', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'XERTICA' },
+  },
+  // YPF Drones: video de Lavaworks en YouTube (OJysH0RK0gQ, sep 2022), 1920×1080, 38 s
+  {
+    tags: ['video'], year: '2022',
+    title: { es: 'YPF — Drones', en: 'YPF — Drones' },
+    kind: { es: 'Lavaworks', en: 'Lavaworks' },   // epígrafe chiquito en Trabajos (debajo del nombre)
+    desc: {
+      es: 'Motion graphics para YPF, hecho en Lavaworks: cómo usan drones, aviones y nanosatélites para vigilar más de 3000 km de ductos. Tipografía cinética, íconos y un mapa que se dibuja, en el azul y verde de la marca.',
+      en: 'Motion graphics for YPF, made at Lavaworks: how they use drones, planes and nanosatellites to monitor over 3,000 km of pipelines. Kinetic type, icons and a map that draws itself, in the brand’s blue and green.',
+    },
+    role: { es: 'Motion graphics', en: 'Motion graphics' }, tools: '',   // texto, rol y herramientas: a confirmar con Sofía
+    video: 'assets/ypf-drones/ypf.mp4', wide: true, cover: 'assets/ypf-drones/portada.jpg',   // portada = cuadro de los 2,9 s (los 3 íconos)
+    imgs: [],
+    art: { bg: '#14204a', fg: '#2ef0a0', font: "'Anybody'", fv: "'wdth' 120,'wght' 900", word: 'YPF' },
   },
 ];
 
@@ -517,9 +517,8 @@ const CV = {
 
   function renderMosaic() {
     if (!mosaic) return;
-    const count = c => c === 'all' ? PIECES.length : PIECES.filter(p => PROJECTS[p.i].tags.includes(c)).length;
     $('#workTabs').innerHTML = ['all', ...TAGS].map(c =>
-      `<button class="wtab${c === filter ? ' on' : ''}" data-f="${c}">${c === 'all' ? t('work.all') : shortTag(c)}<sup>${String(count(c)).padStart(2, '0')}</sup></button>`).join('');
+      `<button class="wtab${c === filter ? ' on' : ''}" data-f="${c}">${c === 'all' ? t('work.all') : shortTag(c)}</button>`).join('');
     $$('#workViews .wview').forEach(b => { b.textContent = t(b.dataset.v === 'wall' ? 'work.wall' : 'work.index'); b.classList.toggle('on', b.dataset.v === view); });
     mosaic.innerHTML = PIECES.map(pc => {
       const p = PROJECTS[pc.i], title = p.title[lang];
@@ -544,7 +543,7 @@ const CV = {
       setTimeout(() => {
         $$('.wc', mosaic).forEach(el => { el.hidden = !passes(+el.dataset.i); });
         mosaic.classList.remove('is-switching');
-        if (workSec.getBoundingClientRect().top < 0) workSec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        if ($('.work-bar').getBoundingClientRect().top < 0) $('.work-bar').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       }, reduce ? 0 : 200);
     });
     $('#workViews').addEventListener('click', e => {
@@ -552,7 +551,7 @@ const CV = {
       view = b.dataset.v;
       $$('#workViews .wview').forEach(x => x.classList.toggle('on', x === b));
       workSec.classList.toggle('is-index', view === 'index');
-      if (workSec.getBoundingClientRect().top < 0) workSec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      if ($('.work-bar').getBoundingClientRect().top < 0) $('.work-bar').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
     // con el mouse encima: el video se reproduce mudo, o las imágenes pasan rápido (280 ms)
     mosaic.addEventListener('pointerover', e => {
@@ -572,6 +571,17 @@ const CV = {
       if (img?._cyc) { clearInterval(img._cyc); img._cyc = null; img.src = img.dataset.cycle.split('|')[0]; }
     });
     mosaic.addEventListener('click', e => { const b = e.target.closest('.wc'); if (b) openModal(+b.dataset.i); });
+    // flechita: se ve mientras estás dentro de Trabajos con la barra ya fuera de la pantalla; te lleva de vuelta a la barra
+    const toBar = $('#workTop'), bar = $('.work-bar');
+    let topRaf = 0;
+    const showTop = () => {
+      topRaf = 0;
+      const b = bar.getBoundingClientRect(), s = workSec.getBoundingClientRect();
+      toBar.classList.toggle('on', b.bottom < 0 && s.bottom > innerHeight * .6);
+    };
+    addEventListener('scroll', () => { if (!topRaf) topRaf = requestAnimationFrame(showTop); }, { passive: true });
+    addEventListener('resize', showTop); showTop();
+    toBar.addEventListener('click', () => bar.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
     // índice: click abre el proyecto; con el mouse encima aparece la miniatura al lado del cursor
     const peek = $('#workPeek');
     workIdx.addEventListener('click', e => { const b = e.target.closest('button'); if (b) openModal(+b.dataset.i); });
@@ -1286,4 +1296,328 @@ const CV = {
   const m = location.hash.match(/^#proyecto-(\d+)$/);
   if (m && PROJECTS[m[1] - 1] && modal) openModal(m[1] - 1);
   requestAnimationFrame(frame);
+})();
+
+/* =====================================================================
+   EFECTOS DEL MURO DE TRABAJOS — tipo lusion.co (dic 2026, aprobado por Sofía)
+   - Estela de color: el mouse deja una estela líquida de color que
+     también dobla un poco las imágenes (simulación chiquita en WebGL2).
+   - Entrada de cada pieza (copiada de Featured Work de Lusion): cuando entra
+     a la pantalla aparece desde un círculo que crece hasta el rectángulo,
+     la imagen hace zoom hacia atrás, entra corrida de costado y girada y se
+     acomoda; el nombre se "tipea" con letras al azar y el epígrafe cae letra
+     por letra. Se arma cada vez que entra scrolleando para abajo; si entra
+     scrolleando para arriba, aparece ya armada.
+   - Al scrollear rápido, arriba y abajo de la pantalla las imágenes se
+     estiran un poco de costado (el "ripple" de Lusion).
+   Cómo funciona: las imágenes/videos del muro se dibujan en un canvas
+   (pegado detrás de los textos) y un shader les aplica los efectos.
+   Las piezas reales siguen ahí (transparentes) para el click y el hover.
+   Si no hay WebGL2 o el usuario pidió menos movimiento, no hace nada.
+   ===================================================================== */
+(() => {
+  const sec = document.getElementById('trabajos');
+  const mosaic = document.getElementById('mosaic');
+  if (!sec || !mosaic || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // ---------- ajustes (para tocar a gusto) ----------
+  const TRAIL_RADIUS = 0.055; // grosor de la estela
+  const TRAIL_COLOR = 0.6;    // cuánto color tiene la estela (0 = solo deforma)
+  const TRAIL_BEND = 1.6;     // cuánto dobla las imágenes la estela
+  const RIPPLE_MAX = 0.15;    // estirón máximo al scrollear (Lusion: .15)
+  const SHOW_SECS = 1.5;      // lo que tarda el círculo → rectángulo (Lusion: 1,5 s)
+  const MOVE_SECS = 2;        // lo que tarda en acomodarse de costado y derecha (Lusion: 2 s)
+  const SLIDE = 0.1;          // cuánto entra corrida (fracción del ancho de pantalla)
+  const TILT = 0.1;           // cuánto entra girada (radianes, Lusion: .1)
+  const START_AT = 0.15;      // arranca la animación ya un poco armada (segundos adelantados; 0 = desde cero)
+
+  const cv = document.createElement('canvas');
+  cv.className = 'fx-canvas';
+  cv.setAttribute('aria-hidden', 'true');
+  const gl = cv.getContext('webgl2', { alpha: false, antialias: false, premultipliedAlpha: false });
+  if (!gl || !gl.getExtension('EXT_color_buffer_float')) return;
+  sec.prepend(cv);
+
+  const scene = document.createElement('canvas');           // acá se dibuja el muro "plano"
+  const sx = scene.getContext('2d');
+
+  // ---------- shaders ----------
+  const VS = `#version 300 es
+  in vec2 p; out vec2 vUv;
+  void main(){ vUv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
+
+  // estela: guarda velocidad (xy), cantidad de color (z) y tono (w)
+  const SIM = `#version 300 es
+  precision highp float;
+  in vec2 vUv; out vec4 o;
+  uniform sampler2D uPrev; uniform vec2 uTexel, uMouse, uMouseV;
+  uniform float uAspect, uRadius, uHue, uOn;
+  void main(){
+    vec2 v = texture(uPrev, vUv).xy;
+    vec2 q = vUv - v;                                    // lleva todo con su propia velocidad
+    vec4 s = texture(uPrev, q) * .6
+           + (texture(uPrev, q + vec2(uTexel.x, 0.)) + texture(uPrev, q - vec2(uTexel.x, 0.))
+            + texture(uPrev, q + vec2(0., uTexel.y)) + texture(uPrev, q - vec2(0., uTexel.y))) * .1;
+    s.xy *= .955; s.z *= .968;
+    vec2 d = vUv - uMouse; d.x *= uAspect;
+    float g = exp(-dot(d, d) / (uRadius * uRadius)) * uOn;
+    float sp = length(uMouseV);
+    s.xy += uMouseV * g * .55;
+    s.z = min(s.z + g * clamp(sp * 60., 0., 1.) * .45, 1.4);
+    s.w = mix(s.w, uHue, g * .5);
+    o = s;
+  }`;
+
+  const OUT = `#version 300 es
+  precision highp float;
+  in vec2 vUv; out vec4 o;
+  uniform sampler2D uScene, uTrail; uniform float uRipple, uColor, uBend;
+  vec3 pal(float t){                                   // rosa → lila → celeste → lima (iridiscente)
+    t = fract(t);
+    vec3 a = vec3(1., .25, .64), b = vec3(.72, .55, 1.), c = vec3(.45, .85, 1.), d = vec3(.78, 1., .18);
+    return t < .25 ? mix(a, b, t * 4.) : t < .5 ? mix(b, c, t * 4. - 1.) : t < .75 ? mix(c, d, t * 4. - 2.) : mix(d, a, t * 4. - 3.);
+  }
+  void main(){
+    vec4 t = texture(uTrail, vUv);
+    vec2 uv = vUv;
+    // ripple de Lusion: arriba y abajo de la pantalla se estira de costado según la velocidad del scroll
+    uv.x -= (uv.x - .5) * (1. - sin(uv.y * 3.141592)) * uRipple;
+    uv -= t.xy * uBend;
+    vec3 col = texture(uScene, uv).rgb;
+    float dye = smoothstep(0., .9, t.z) * uColor;
+    vec3 c = pal(t.w + t.z * .35);
+    col = 1. - (1. - col) * (1. - c * dye);            // "trama": suma color sin quemar
+    o = vec4(col, 1.);
+  }`;
+
+  function prog(fs) {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
+    return { p, u };
+  }
+  let sim, out;
+  try { sim = prog(SIM); out = prog(OUT); } catch (err) { console.warn('[fx]', err); cv.remove(); return; }
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  function makeTex(w, h, float) {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (float) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    return t;
+  }
+  const sceneTex = makeTex(1, 1, false);
+  let trail = [], fbos = [], tw = 0, th = 0, W = 0, H = 0, dpr = 1;
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const r = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+    cv.width = scene.width = W; cv.height = scene.height = H;
+    tw = Math.max(2, Math.round(r.width / 6)); th = Math.max(2, Math.round(r.height / 6));
+    trail.forEach(t => gl.deleteTexture(t)); fbos.forEach(f => gl.deleteFramebuffer(f));
+    trail = [makeTex(tw, th, true), makeTex(tw, th, true)];
+    fbos = trail.map(t => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); return f; });
+    dirty = true;
+  }
+
+  // ---------- curvas de Lusion ----------
+  const sat = x => Math.min(1, Math.max(0, x));
+  const lin = (a, b, x) => sat((x - a) / (b - a));
+  const expoOut = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  const expoInOut = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2;
+
+  // ---------- textos de cada pieza: nombre "tipeado" y epígrafe que cae letra por letra ----------
+  const RAND = () => String.fromCharCode(33 + ~~(Math.random() * 93));
+  function prepCaption(tile) {
+    const span = tile.querySelector('.cap > span'), em = span?.querySelector('em'), yr = tile.querySelector('.cap > i');
+    if (!span) return null;
+    const node = [...span.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    let name = null;
+    if (node) { name = document.createElement('b'); name.className = 'fx-type'; name.textContent = node.textContent; node.replaceWith(name); }
+    const cols = [];
+    if (em && em.textContent) {
+      const txt = em.textContent; em.textContent = ''; em.classList.add('fx-roll');
+      for (const ch of txt) {
+        const c = document.createElement('span'); c.className = 'fx-col';
+        if (ch === ' ') c.style.width = '.3em';
+        else for (let g = 0; g < 4; g++) { const b = document.createElement('span'); b.textContent = ch; c.appendChild(b); }
+        em.appendChild(c); cols.push(c);
+      }
+    }
+    return { name, nameTxt: name?.textContent || '', yr, yrTxt: yr?.textContent || '', cols, done: false };
+  }
+  function typeText(el, txt, t) {                     // 40 letras por segundo, con 5 al azar adelante
+    if (!el) return;
+    const n = Math.min(txt.length, Math.floor(40 * t) - 5), a = Math.min(txt.length, Math.floor(40 * t));
+    let s = txt.slice(0, Math.max(0, n)); for (let c = Math.max(0, n); c < a; c++) s += RAND();
+    el.textContent = s;
+  }
+  function animCaption(cap, t) {
+    if (!cap || (cap.done && t > 0)) return;
+    typeText(cap.name, cap.nameTxt, t); typeText(cap.yr, cap.yrTxt, t);
+    const L = cap.cols.length, tt = t * .8;
+    cap.cols.forEach((c, f) => {
+      const p = L > 1 ? Math.PI / 2 + f / (L - 1) * Math.PI : Math.PI;
+      const g = sat(tt - Math.cos(p) / 20);
+      c.style.transform = `translateY(-${500 * (1 - expoInOut(g))}%)`;
+    });
+    cap.done = t > 2;
+  }
+
+  // ---------- dibujar el muro "plano" en el canvas 2D ----------
+  const st = new WeakMap();                                  // estado de cada pieza
+  function cover(el, x, y, w, h, scale, alpha) {
+    const iw = el.videoWidth || el.naturalWidth, ih = el.videoHeight || el.naturalHeight;
+    if (!iw || !ih) return;
+    const s = Math.max(w / iw, h / ih) * scale, dw = iw * s, dh = ih * s;
+    sx.globalAlpha = alpha;
+    sx.drawImage(el, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+  function drawScene(cr, dt) {
+    let busy = false, idx = 0;
+    sx.setTransform(1, 0, 0, 1, 0, 0);
+    sx.globalAlpha = 1; sx.fillStyle = '#0b0b0c'; sx.fillRect(0, 0, W, H);
+    const fade = +getComputedStyle(mosaic).opacity;
+    for (const tile of mosaic.querySelectorAll('.wc')) {
+      let s = st.get(tile);
+      if (!s) { s = { k: 1, v: 0, t: 0, cap: prepCaption(tile) }; st.set(tile, s); animCaption(s.cap, 0); }
+      if (tile.hidden) continue;
+      const m = tile.firstElementChild, r = m.getBoundingClientRect();
+      const side = idx++ % 2 ? 1 : -1;
+      // lo que se ve de verdad: el canvas puede pasarse de la pantalla cuando la sección recién entra
+      const top = Math.max(cr.top, 0), bot = Math.min(cr.bottom, innerHeight);
+      if (r.bottom < top || r.top > bot || !r.width) {
+        // fuera de la pantalla: queda lista para volver a entrar
+        if (s.started) { s.started = false; s.t = 0; }
+        continue;
+      }
+      // cada vez que entra scrolleando para abajo, se arma de nuevo;
+      // si entra scrolleando para arriba, aparece ya armada (pedido de Sofía)
+      if (!s.started) { s.started = true; s.t = scrollDir < 0 ? 99 : START_AT; s.cap && (s.cap.done = false); animCaption(s.cap, s.t); }
+      s.t += dt;
+      animCaption(s.cap, s.t);
+      const show = expoOut(lin(0, SHOW_SECS, s.t)), move = expoOut(lin(0, MOVE_SECS, s.t));
+      const hov = tile.matches(':hover'), playing = tile.classList.contains('playing');
+      s.k += ((hov ? 1.02 : 1) - s.k) * .12; s.v += ((playing ? 1 : 0) - s.v) * .2;
+      if (s.t < MOVE_SECS + .1 || hov || playing || Math.abs(s.k - 1) > .0005 || (s.v > .01 && s.v < .99)) busy = true;
+
+      const w = r.width * dpr, h = r.height * dpr;
+      const cx = (r.left - cr.left) * dpr + w / 2, cy = (r.top - cr.top) * dpr + h / 2;
+      // (igual que Lusion: las pares entran desde la derecha y las impares desde la izquierda, giradas)
+      sx.setTransform(1, 0, 0, 1, cx - (1 - move) * side * SLIDE * .5 * cr.width * dpr, cy);
+      sx.rotate((1 - move) * side * -TILT * .5);
+      // máscara: círculo que crece hasta ser el rectángulo
+      const sw = w * (.7 + .3 * show), sh = h * (.7 + .3 * show);
+      const hw = sw / 2, hh = sh / 2, maxD = Math.hypot(hw, hh), mn = Math.min(hw, hh), mx = Math.max(hw, hh);
+      const tR = show * maxD;
+      const rad = mn * lin(0, mn, tR) * (1 - lin(mx, maxD, tR));
+      const bw = Math.min(hw, tR), bh = Math.min(hh, tR);
+      sx.save(); sx.beginPath();
+      if (sx.roundRect) sx.roundRect(-bw, -bh, bw * 2, bh * 2, Math.min(rad, bw, bh)); else sx.rect(-bw, -bh, bw * 2, bh * 2);
+      sx.clip();
+      sx.globalAlpha = fade; sx.fillStyle = '#161618'; sx.fillRect(-bw, -bh, bw * 2, bh * 2);
+      // la imagen arranca más grande (zoom) y se aleja hasta su tamaño
+      const zoom = s.k / (.75 + .25 * show);
+      const img = m.querySelector('img'), vid = m.querySelector('video');
+      if (img?.complete) cover(img, -w / 2, -h / 2, w, h, zoom, fade);
+      if (vid && s.v > .01 && vid.readyState >= 2) cover(vid, -w / 2, -h / 2, w, h, zoom, fade * s.v);
+      sx.restore();
+    }
+    sx.setTransform(1, 0, 0, 1, 0, 0);
+    return busy;
+  }
+
+  // ---------- mouse y scroll ----------
+  const mouse = { x: .5, y: .5, px: .5, py: .5, vx: 0, vy: 0, on: 0 };
+  addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    mouse.x = (e.clientX - r.left) / r.width; mouse.y = 1 - (e.clientY - r.top) / r.height;
+    mouse.on = 1;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { mouse.on = 0; });
+  let dirty = true, lastY = scrollY, scrollDir = 1, sv = 0, hue = 0, visible = false, last = performance.now();
+  mosaic.addEventListener('load', () => { dirty = true; }, true);
+  mosaic.addEventListener('pointerover', () => { dirty = true; });
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    // al salir de Trabajos, todas quedan listas para volver a armarse
+    if (!visible) mosaic.querySelectorAll('.wc').forEach(t => { const s = st.get(t); if (s) { s.started = false; s.t = 0; } });
+    if (visible) { dirty = true; last = performance.now(); requestAnimationFrame(tick); }
+  }).observe(sec);
+  addEventListener('resize', resize);
+  // si cambia el idioma o los filtros, el muro se vuelve a armar: hay que redibujar
+  new MutationObserver(() => { dirty = true; }).observe(mosaic, { childList: true, attributes: true, subtree: true, attributeFilter: ['hidden', 'src'] });
+
+  let read = 0;
+  function tick(now) {
+    if (!visible) return;
+    requestAnimationFrame(tick);
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (sec.classList.contains('is-index')) return;
+    const cr = cv.getBoundingClientRect();
+    if (Math.round(cr.width * dpr) !== W || Math.round(cr.height * dpr) !== H) resize();
+
+    // velocidad del scroll → ripple
+    const dy = scrollY - lastY; lastY = scrollY;
+    if (dy) { dirty = true; scrollDir = Math.sign(dy); }
+    sv += (Math.abs(dy) - sv) * .1;
+    const ripple = Math.min(RIPPLE_MAX, sv / cr.height * 2.5);
+
+    // velocidad del mouse
+    const mvx = mouse.x - mouse.px, mvy = mouse.y - mouse.py;
+    mouse.px = mouse.x; mouse.py = mouse.y;
+    mouse.vx += (mvx - mouse.vx) * .6; mouse.vy += (mvy - mouse.vy) * .6;
+    hue += .0025 + Math.hypot(mvx, mvy) * .8;
+
+    if (dirty) {
+      dirty = drawScene(cr, dt);
+      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
+    }
+
+    // estela
+    gl.useProgram(sim.p);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[1 - read]); gl.viewport(0, 0, tw, th);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, trail[read]);
+    gl.uniform1i(sim.u.uPrev, 0);
+    gl.uniform2f(sim.u.uTexel, 1 / tw, 1 / th);
+    gl.uniform2f(sim.u.uMouse, mouse.x, mouse.y);
+    gl.uniform2f(sim.u.uMouseV, mouse.vx, mouse.vy);
+    gl.uniform1f(sim.u.uAspect, cr.width / cr.height);
+    gl.uniform1f(sim.u.uRadius, TRAIL_RADIUS);
+    gl.uniform1f(sim.u.uHue, hue);
+    gl.uniform1f(sim.u.uOn, mouse.on);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    read = 1 - read;
+
+    // imagen final
+    gl.useProgram(out.p);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sceneTex); gl.uniform1i(out.u.uScene, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, trail[read]); gl.uniform1i(out.u.uTrail, 1);
+    gl.uniform1f(out.u.uRipple, ripple);
+    gl.uniform1f(out.u.uColor, TRAIL_COLOR);
+    gl.uniform1f(out.u.uBend, TRAIL_BEND);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  resize();
+  sec.classList.add('fx-on');
 })();

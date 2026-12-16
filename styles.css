@@ -443,16 +443,14 @@ ul { list-style: none; }
    Muro: 4 columnas, todas las piezas 4:5; las horizontales (wide) ocupan 2 columnas con el mismo alto.
    Nombre + epígrafe + año siempre a la vista. Índice: nombres en serif grande en columnas por etiqueta. */
 .work-mosaic { position: relative; background: var(--ink); color: var(--paper); padding: 70px 0 110px; min-height: 100svh; }
-.work-bar { position: sticky; top: 56px; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px 20px; flex-wrap: wrap;
-  padding: 18px var(--gutter) 16px; background: linear-gradient(var(--ink) 78%, rgba(11, 11, 12, 0)); }
+.work-bar { position: relative; z-index: 2; scroll-margin-top: 60px; display: flex; justify-content: space-between; align-items: center; gap: 10px 20px; flex-wrap: wrap;
+  padding: 18px var(--gutter) 16px; }
 .work-tabs, .work-views { display: flex; gap: 6px 16px; flex-wrap: wrap; }
 .wtab, .wview { font-family: var(--f-mono); font-size: 13px; text-transform: lowercase; white-space: nowrap; color: #77777d;
   background: none; border: 0; padding: 4px 0; transition: color .15s; }
 .wtab::before, .wview::before { content: '[ '; } .wtab::after, .wview::after { content: ' ]'; }
-.wtab sup { font-size: .7em; margin-left: .2em; vertical-align: .55em; }
 .wtab:hover, .wview:hover { color: #c9c6be; }
 .wtab.on, .wview.on { color: var(--paper); }
-.wtab.on sup { color: var(--lime); }
 
 .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 34px 10px; padding: 14px var(--gutter) 0; transition: opacity .2s; }
 .mosaic.is-switching { opacity: 0; }
@@ -487,7 +485,7 @@ ul { list-style: none; }
 .work-peek img { display: block; width: 100%; height: auto; box-shadow: 0 18px 40px rgba(0, 0, 0, .6); }
 @media (max-width: 700px) {
   .work-mosaic { padding-top: 56px; }
-  .work-bar { top: 48px; padding-block: 12px; }
+  .work-bar { padding-block: 12px; scroll-margin-top: 50px; }
   .work-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
   .work-tabs::-webkit-scrollbar { display: none; }
   .wtab, .wview { font-size: 12px; }
@@ -499,6 +497,30 @@ ul { list-style: none; }
   .work-peek { display: none; }
 }
 @media (hover: none) { .work-peek { display: none; } }
+/* flechita para volver a la barra de filtros: aparece mientras scrolleás Trabajos y la barra quedó arriba (la barra ya no se pega; pedido de Sofía) */
+.work-top { position: fixed; right: clamp(12px, 2.4vw, 32px); bottom: clamp(12px, 2.4vw, 32px); z-index: 40; width: 62px; height: 74px;
+  border: 0; padding: 0; background: url("assets/ui/flecha-sticker.webp") center / contain no-repeat; font-size: 0; color: transparent;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45));
+  opacity: 0; translate: 0 14px; pointer-events: none; transition: opacity .25s, translate .3s var(--ease), scale .25s var(--ease), rotate .25s var(--ease); }
+.work-top.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+.work-top:hover { scale: 1.08; rotate: -4deg; }
+.work-top:active { scale: .94; }
+@media (max-width: 700px) { .work-top { width: 48px; height: 57px; } }
+
+/* ---------- trabajos: efectos tipo lusion.co (dic 2026; motor en script.js, "efectos del muro") ----------
+   Las piezas se dibujan en un canvas pegado detrás de los textos; las de verdad quedan transparentes
+   (para el click y el hover). Solo se activa si el JS pudo arrancar WebGL2 (clase .fx-on). */
+.work-mosaic { isolation: isolate; }
+.fx-canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; margin-bottom: -100vh; z-index: 0; pointer-events: none; }
+.work-mosaic.is-index .fx-canvas { display: none; }
+.work-mosaic.fx-on .work-bar, .work-mosaic.fx-on .mosaic, .work-mosaic.fx-on .work-index { position: relative; z-index: 1; }
+.work-mosaic.fx-on .wc .m { background: transparent; }
+.work-mosaic.fx-on .wc img, .work-mosaic.fx-on .wc video { opacity: 0 !important; }
+.work-mosaic.fx-on .wc .cap > span { flex: 1; }
+.fx-type { font-weight: inherit; }
+.work-mosaic.fx-on .wc .cap em.fx-roll { display: flex; overflow: hidden; white-space: nowrap; height: 1.1em; }
+.fx-col { display: flex; flex-direction: column; flex: none; will-change: transform; }
+.fx-col > span { display: block; height: 1.1em; }
 }
 
 /* ---------- visor de fotos grandes (encima del modal) ---------- */

@@ -71,21 +71,33 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    - Video actual: YouTube `nstePKdipyI` (es un **placeholder** hasta que Sofía suba su reel 2026). Para cambiarlo,
      reemplazar el ID en `index.html` (`#reelPoster`) y `script.js` (busca `nstePKdipyI`, aparece 2 veces).
 4. **Trabajos** (`#trabajos`, `.work-mosaic`, **fondo negro**): **muro parejo + índice** (dic 2026, "opción B", elegida por Sofía
-   después de una review: el mosaico anterior "parecía un feed de redes de agencia"; referencia: dia.studio). Barra pegada arriba (`.work-bar`)
-   con corchetes: filtros `[ todo ] [ motion ] [ diseño ] [ fotografía ]` (cantidad en superíndice) a la izquierda y `[ muro ] [ índice ]`
+   después de una review: el mosaico anterior "parecía un feed de redes de agencia"; referencia: dia.studio). Barra arriba (`.work-bar`, **no se pega** al scrollear:
+   a Sofía no le gustaba encima de las piezas; en su lugar, flechita `#workTop` abajo a la derecha que aparece dentro de Trabajos y te lleva a la barra;
+   es una **flecha-sticker** de papel arrugado con borde negro y blanco `assets/ui/flecha-sticker.webp` (imagen que pasó Sofía, con el fondo negro sacado;
+   15 dic 2026). Antes: una flecha peluda rosa dibujada por Claude con código, que Sofía reemplazó)
+   con corchetes: filtros `[ todo ] [ motion ] [ diseño ] [ fotografía ]` (**sin números**, pedido de Sofía) a la izquierda y `[ muro ] [ índice ]`
    a la derecha (`#workViews`, textos `work.wall` / `work.index`). Cada proyecto tiene `tags: [...]` (puede llevar varias).
-   **Muro** (`#mosaic`, `.wc`): 4 columnas (2 en celular), todas las piezas **4:5 con recorte**; las horizontales (`wide: true`) ocupan
+   **Muro** (`#mosaic`, `.wc`): 4 columnas (2 en celular), todas las piezas **4:5 con recorte** (probé mostrarlas enteras con `contain` y Sofía prefirió el recorte; si a una se le corta el texto, se le hace una miniatura 4:5 aparte, como Dillom); las horizontales (`wide: true`) ocupan
    2 columnas con el mismo alto. Abajo de cada una, siempre visibles: nombre (parte del título antes de " — "), epígrafe en cursiva
    (campo **`kind: { es, en }`** de cada proyecto) y año. Hover: zoom 2 %, el video se reproduce mudo, y las piezas con varias imágenes
    (reels, posters, fotos) pasan rápido (280 ms) por sus portadas (`data-cycle`).
    **Índice** (`#workIndex`): los nombres en Instrument Serif grande, en 3 columnas según la 1.ª etiqueta; con el mouse encima aparece
-   la miniatura al lado del cursor (`#workPeek`). **Orden = el de `PROJECTS`, lo mejor primero** (reordenado dic 2026): Disbelieve, Dillom,
-   Lemon, Núcleo, Challengers, Oney Fame, Balance, Ethel Cain, Ilustración, Ford, La Buena Fortuna, Buenos Aires Extremo 4, y después
-   Humanos Mejorados, Animales SOS, Pagni, Natura, YPF, Bimo, Xertica. (Las notas de abajo que dicen "va después de X"
+   la miniatura al lado del cursor (`#workPeek`). **Orden = el de `PROJECTS`** (15 dic 2026, Sofía eligió los 5 primeros): Lemon, Ford, Challengers, Disbelieve,
+   Humanos Mejorados, y después Dillom, Núcleo, Oney Fame, Balance, Ethel Cain, Ilustración, La Buena Fortuna, Buenos Aires Extremo 4,
+   Animales SOS, Pagni, Natura, Bimo, Xertica, YPF (último, pedido de Sofía). (Las notas de abajo que dicen "va después de X"
    son del orden viejo.) Ya no se usan `small`, `.tile-group` ni las filas de 4 px de `sizeTile()`.
+   Pendiente: decidir si juntar o sacar YPF/Bimo/Xertica (propuesta de Claude, sin respuesta).
    Descartado en la misma ronda: destacados grandes + archivo en lista; collage suelto tipo badbadbadbad.com (arrastrable).
    Lemon en el muro usa `tileCover: assets/lemon/muro.jpg` (cuadro de los 12,3 s con las monedas cayendo, recortado 4:5 sin subtítulo; elegida por Sofía);
    `portada.jpg` sigue siendo el póster del video en el modal.
+   **Efectos tipo lusion.co** (15 dic 2026, aprobados por Sofía después de una página de prueba; bloque "EFECTOS DEL MURO DE TRABAJOS"
+   al final de `script.js`, CSS en "trabajos: efectos tipo lusion.co"): las imágenes/videos del muro se dibujan en un canvas WebGL2
+   (`.fx-canvas`, sticky detrás de los textos; las piezas reales quedan transparentes para click/hover; sin WebGL2 o con reduced-motion no hace nada).
+   (1) **Estela de color** del mouse (líquida, iridiscente rosa→lila→celeste→lima, deforma un poco). (2) **Entrada de cada pieza** copiada del
+   código de Lusion: círculo que crece hasta el rectángulo, zoom hacia atrás, entra corrida y girada; nombre y año se "tipean" con letras al azar,
+   epígrafe cae letra por letra. Se arma **cada vez que entra scrolleando para abajo**; scrolleando para arriba aparece ya armada (pedido de Sofía);
+   arranca un poco armada (`START_AT = 0.15`). (3) Al scrollear rápido, arriba y abajo de la pantalla se estira apenas de costado (ripple de Lusion).
+   Probado y **descartado**: ojo de pez invertido al scrollear ("se ve raro"). No copiado: el hover 3D con profundidad de Lusion (necesita mapas de profundidad).
    Click: pieza de proyecto → **modal** (anterior/siguiente respeta el filtro). Dentro del modal, **click en cualquier imagen
    = visor grande** (`.lightbox`, oscuro, encima del modal; flechas / ← → / deslizar entre las imágenes de ese proyecto; Esc vuelve al modal).
    Videos en el modal: vertical (Lemon) = a la izquierda con el texto al lado (`.has-video`); horizontal (`wide: true`) =
@@ -244,7 +256,7 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
   Para sumar uno: agregar `imgs: [...]` y `tags: [...]` (la 1.ª imagen es su pieza en el mosaico;
   en el modal se ven todas, de a dos).
 - Años de la Escuela Da Vinci en `CV.edu` (dice "[años]"). `cv.pdf` ya no se usa (se sacó el botón).
-- Contacto: `hola@tumail.com`, `@tuusuario`, `/in/tuusuario` (en `index.html`).
+- Contacto: **ya tiene los datos reales** (15 dic 2026, los pasó Sofía): sgarciakatz@gmail.com, Instagram @gekadesignn, LinkedIn /in/sofia-garcia-katz.
 - Publicar: en GitHub Pages por ahora (ver "Git y GitHub"); después Netlify (plugin instalado, sin autorizar).
 
 ## Historial de decisiones (no volver a proponer lo rechazado)
