@@ -21,9 +21,11 @@ const I18N = {
     'work.ph': 'placeholder',
     'work.back': '← trabajos', 'work.projects': 'proyectos', 'work.photos': 'fotos', 'photo.close': 'cerrar ✕',
     'about.title': 'sobre mí',
-    'about.lead': 'Soy Sofía — diseñadora multimedial de Buenos Aires, especializada en motion graphics.',
-    'about.p1': 'Hace 6 años que le doy movimiento a marcas, historias e ideas. Trabajé en mundos muy distintos: 3D para videojuegos, VFX para series y motion para campañas y redes.',
-    'about.p2': 'Mi proceso arranca con una pregunta y termina en algo que me sorprende hasta a mí. Me gustan los equipos creativos donde las ideas chocan y crecen.',
+    'about.lead': '¡Hola! Soy Sofi Geka, motion designer, artista de VFX y exploradora creativa de Buenos Aires.',
+    'about.p1': 'Me muevo entre motion graphics, VFX, modelado 3D, AR, edición de video y diseño, mezclando mundos para darle vida a las ideas. Me encanta experimentar, combinar medios y convertir un «¿y si…?» en un «hagámoslo».',
+    'about.p2': 'Estudié Diseño Multimedial en la Escuela Da Vinci, donde armé una base sólida en diseño y narrativa, y la sigo llevando más lejos a fuerza de curiosidad y experimentación.',
+    'about.p3': 'Ya sea dirigir un concepto desde cero o hacer bailar píxeles al ritmo de un beat, lo mío son las ideas que se mueven, brillan y hacen sentir algo.',
+    'about.p4': 'En resumen: si se puede mover, brillar o transformar, lo hago realidad.',
     'about.edu': 'Educación', 'about.award': 'Premio', 'about.tools': 'Herramientas', 'about.traj': 'Trayectoria', 'about.year': 'año',
     'contact.big': 'hablemos',
     'contact.sub': '¿Un proyecto, una colaboración o solo decir hola? Escribime.',
@@ -49,9 +51,11 @@ const I18N = {
     'work.ph': 'placeholder',
     'work.back': '← work', 'work.projects': 'projects', 'work.photos': 'photos', 'photo.close': 'close ✕',
     'about.title': 'about me',
-    'about.lead': 'I’m Sofía — a multimedia designer from Buenos Aires, specialized in motion graphics.',
-    'about.p1': 'For 6 years I’ve been bringing brands, stories and ideas to life through movement. I’ve worked across very different worlds: 3D for video games, VFX for TV series and motion for campaigns and social media.',
-    'about.p2': 'My process starts with a question and ends with something that surprises even me. I thrive in creative teams where ideas collide and grow.',
+    'about.lead': 'Hi! I’m Sofi Geka, a motion designer, VFX artist, and creative explorer from Buenos Aires.',
+    'about.p1': 'I move between motion graphics, VFX, 3D modeling, AR, video editing, and design, blending worlds to bring ideas to life. I love experimenting, mixing mediums, and turning “what if…” into “let’s do it.”',
+    'about.p2': 'I studied Multimedia Design at Escuela Da Vinci, where I built a solid foundation in design and storytelling, and kept pushing it further through curiosity and experimentation.',
+    'about.p3': 'Whether it’s directing a concept from scratch or making pixels dance to a beat, I’m all about ideas that move, shine, and make people feel something.',
+    'about.p4': 'Basically: if it can move, glow, or transform, I’ll make it happen.',
     'about.edu': 'Education', 'about.award': 'Award', 'about.tools': 'Tools', 'about.traj': 'Career', 'about.year': 'year',
     'contact.big': 'let’s talk',
     'contact.sub': 'A project, a collab or just saying hi? Write me.',
@@ -601,7 +605,6 @@ const CV = {
       ? `<br><a href="${x.url}" target="_blank" rel="noopener">${x.link[lang]}</a>` : ''}</span><i>${x.y}</i></div>`;
     $('#cvEdu').innerHTML = CV.edu.map(entry).join('');
     $('#cvAward').innerHTML = CV.award.map(entry).join('');
-    $('#cvTools').textContent = CV.tools.join(' · ');
     drawPixTitle();
   }
   /* título "sobre mí" pixelado: Anybody bold en un canvas de 40 px de alto, sin grises; el CSS lo agranda sin suavizar */
@@ -1069,7 +1072,7 @@ const CV = {
     const link = e.target.closest?.('a, button');
     if (lbl) { curLabel.textContent = t('cursor.' + lbl.dataset.cursor); cur.classList.add('has-label'); cur.classList.remove('on-link'); }
     else { cur.classList.remove('has-label'); cur.classList.toggle('on-link', !!link); }
-    if (lbl) cur.classList.toggle('is-play', lbl.dataset.cursor === 'play');   // al salir mantiene el estilo mientras se achica
+    if (lbl) cur.classList.toggle('is-play', lbl.dataset.cursor === 'play' || lbl.dataset.cursor === 'view');   // "ver" (trabajos) también va en vidrio; al salir mantiene el estilo mientras se achica
   });
   addEventListener('pointerdown', () => cur.classList.add('is-down'));
   addEventListener('pointerup', () => cur.classList.remove('is-down'));

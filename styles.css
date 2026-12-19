@@ -78,7 +78,7 @@ ul { list-style: none; }
   transition: transform .35s var(--ease);
 }
 .cursor.has-label .cursor-label { transform: translate(-50%, -50%) scale(1) rotate(-8deg); }
-/* sobre el reel, la etiqueta "▶ play" va igual que el botón: vidrio blanco, sin rosa */
+/* sobre el reel ("▶ play") y en trabajos ("ver") la etiqueta va igual que el botón del reel: vidrio blanco, sin rosa */
 .cursor.is-play .cursor-label {
   background: rgba(255, 255, 255, .2); color: #fff; border: 1.5px solid rgba(255, 255, 255, .55);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -551,8 +551,8 @@ ul { list-style: none; }
    trayectoria como un índice (año ancho calado + empresa en cursiva + datos chiquitos) con
    "Trayectoria" en cursiva en relieve, tono sobre tono, detrás. Fondo oscuro. */
 /* colores de la sección en variables: rosa empolvado #dca6b8 con letras oscuras (color que mandó Sofía; antes probó gris grafito #2b2b2e y rosa bebé #f9d6e3) */
-.about { --ab-bg: var(--pink); --ab-fg: #111113; --ab-text: #26262a; --ab-mute: #3a1f2c; --ab-dim: #5a2a40; --ab-rule: rgba(17,17,19,.42);
-  --ab-emb: #f2369a; --ab-link: #1a1416;
+.about { --ab-bg: #a988fb; --ab-fg: #111113; --ab-text: #26262a; --ab-mute: #2a1850; --ab-dim: #3d2770; --ab-rule: rgba(17,17,19,.42);
+  --ab-emb: #b496ff; --ab-link: #1a1416;
   background: var(--ab-bg); color: var(--ab-fg); }
 .ab-wrap { position: relative; max-width: 1320px; margin: 0 auto; }
 .ab-pix { margin: 0; }

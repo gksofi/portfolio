@@ -204,14 +204,19 @@ Pinyon Script, Bagel Fat One, Silkscreen, Rubik Glitch, Major Mono Display, Mono
    Filtro por link: `index.html?c=video|diseno|foto#trabajos`. Link directo a proyecto: `index.html#proyecto-N`.
    **`trabajos.html` ya no se usa**: solo redirige a la home (traduce `?c=motion|posters|foto` viejos).
    Los proyectos inventados (sin `imgs`) se borraron de `PROJECTS`.
-5. **Sobre mí** (`#sobre`, **fondo rosa fuerte** `var(--pink)` #ff3fa4, el mismo de Contacto (lo eligió Sofía el 9 dic 2026, sabiendo que queda pegado a Contacto sin corte), letras oscuras y "Trayectoria" en relieve `#f2369a`. Antes: gris claro `#b9bac0`, gris grafito `#2b2b2e`, rosa bebé `#f9d6e3` y rosa empolvado `#dca6b8`. Pendiente: buscar qué más sumarle. Los colores están en variables `--ab-*` en `.about`; el título pixelado toma el `color` de `.ab-pix`): mezcla de 2 referencias de Sofía (un "Table of contents" con título
+5. **Sobre mí** (`#sobre`, **en prueba (16 dic 2026): fondo lila `#a988fb`** (sacado de una muestra que pasó Sofía), letras oscuras, "Trayectoria" en relieve `#b496ff`. Antes probó violeta `#724e91` y, rosa fuerte `var(--pink)` #ff3fa4 como Contacto, relieve `#f2369a`. Antes: gris claro `#b9bac0`, gris grafito `#2b2b2e`, rosa bebé `#f9d6e3` y rosa empolvado `#dca6b8`. Pendiente: buscar qué más sumarle. Los colores están en variables `--ab-*` en `.about`; el título pixelado toma el `color` de `.ab-pix`): mezcla de 2 referencias de Sofía (un "Table of contents" con título
    pixelado gigante + columnas de índice, y un "About me" oscuro con cursiva en relieve). De arriba a abajo:
    - **"sobre mí" pixelado** (`#pixTitle`, `drawPixTitle()` en script.js): Anybody 800 dibujada en un canvas de 40 px de alto, sin
      grises, y agrandada con `image-rendering: pixelated`. Se redibuja al cambiar de idioma ("about me"). Ojo: el canvas necesita su propio
      `font-variation-settings` (si no, hereda el `'wght' 400` del body y sale finita).
-   - **Bio** (`about.lead/p1/p2` en `I18N`) + Educación / Premio / Herramientas (desde `CV.edu`, `CV.award`, `CV.tools`) y a la derecha
+   - **Bio** (`about.lead/p1/p2/p3/p4` en `I18N`; texto en inglés escrito por Sofía el 16 dic 2026, "Hi! I'm Sofi Geka…";
+     la versión en español la tradujo Claude: a confirmar) + Educación / Premio (desde `CV.edu`, `CV.award`; la fila Herramientas se sacó el 16 dic 2026, pedido de Sofía; `CV.tools` queda sin usar) y a la derecha
      **su retrato como polaroid** (`assets/sobre/retrato.jpg` = su foto en blanco y negro **sin tratamiento**, recortada 4:5; marco blanco
      con borde ancho abajo, "Sofi ✶", torcida 3°, se endereza con hover). Sofía probó un tratamiento sepia/polaroid y **no lo quiso**.
+     **En pausa (16 dic 2026)**: tratamiento tipo transfer (foto difusa con grano gris verdoso sobre papel + marco gótico en tinta roja de sello +
+     "Sofía / García Katz" en Pinyon Script), según una referencia de Sofía. Lo vio y dijo "está raro": **por ahora queda la polaroid**.
+     Archivos de la prueba (sin enlazar): `prueba-retrato.html`, `assets/sobre/retrato-tratado.jpg`, `assets/sobre/marco.png`
+     (máscara hecha de una imagen de marco que pasó Sofía, probablemente de Pinterest: revisar si se puede usar antes de publicarla).
    - **Trayectoria** como índice (`CV.exp`: año ancho calado + empresa en cursiva + datos chiquitos `rows` por idioma), con
      "Trayectoria" en cursiva en relieve tono sobre tono detrás (`.ab-emboss`). Orden pedido por Sofía: **primero la bio, después la trayectoria**.
    Textos sacados de su portfolio viejo (gksofi.github.io/sofi): bio traducida, 5 trabajos (El Observador 2025–hoy, La Nación 2023–24,
